@@ -1,0 +1,44 @@
+# Target: Python 3.12.x (CPU-only machine: 16 GB RAM, no GPU)
+# Lower bounds only. After the first successful install, pin exact versions with:
+#   pip freeze > requirements.lock.txt
+
+# API
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+pydantic-settings>=2.2
+
+# Database
+sqlalchemy>=2.0
+aiosqlite>=0.20
+
+# Retrieval
+chromadb>=0.5
+sentence-transformers>=3.0     # embeddings + cross-encoder reranker (CPU)
+rank-bm25>=0.2.2               # keyword half of hybrid search
+
+# Document parsing (pure Python wheels, no system installs needed on Windows)
+pymupdf>=1.24                  # PDFs, with font sizes for heading detection
+beautifulsoup4>=4.12
+lxml>=5.0
+
+# LLM (OpenAI-compatible client; works with Groq and other compatible providers)
+openai>=1.30
+tenacity>=8.2
+
+# ML / data
+scikit-learn>=1.4
+pandas>=2.2
+numpy>=1.26
+
+# Frontend
+streamlit>=1.35
+httpx>=0.27
+
+# Utilities
+structlog>=24.1
+python-dotenv>=1.0
+
+# Tests
+pytest>=8.0
+pytest-asyncio>=0.23

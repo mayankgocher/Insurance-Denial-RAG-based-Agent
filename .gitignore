@@ -1,0 +1,21 @@
+# Environment and secrets
+.venv/
+.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated artifacts (rebuilt by scripts)
+*.db
+chroma_db/
+data/*.json
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Keep logs/ — the stage logs are part of the review record.

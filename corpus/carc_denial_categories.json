@@ -1,0 +1,1876 @@
+{
+  "1": {
+    "category": "OTHER",
+    "description": "Deductible Amount",
+    "note": "Patient responsibility adjustment, not a denial."
+  },
+  "2": {
+    "category": "OTHER",
+    "description": "Coinsurance Amount",
+    "note": "Patient responsibility adjustment, not a denial."
+  },
+  "3": {
+    "category": "OTHER",
+    "description": "Co-payment Amount",
+    "note": "Patient responsibility adjustment, not a denial."
+  },
+  "4": {
+    "category": "CODING",
+    "description": "The procedure code is inconsistent with the modifier used."
+  },
+  "5": {
+    "category": "CODING",
+    "description": "The procedure code/type of bill is inconsistent with the place of service."
+  },
+  "6": {
+    "category": "CODING",
+    "description": "The procedure/revenue code is inconsistent with the patient's age."
+  },
+  "7": {
+    "category": "CODING",
+    "description": "The procedure/revenue code is inconsistent with the patient's gender."
+  },
+  "8": {
+    "category": "CODING",
+    "description": "The procedure code is inconsistent with the provider type/specialty (taxonomy)."
+  },
+  "9": {
+    "category": "CODING",
+    "description": "The diagnosis is inconsistent with the patient's age."
+  },
+  "10": {
+    "category": "CODING",
+    "description": "The diagnosis is inconsistent with the patient's gender."
+  },
+  "11": {
+    "category": "CODING",
+    "description": "The diagnosis is inconsistent with the procedure."
+  },
+  "12": {
+    "category": "CODING",
+    "description": "The diagnosis is inconsistent with the provider type."
+  },
+  "13": {
+    "category": "MISSING_INFORMATION",
+    "description": "The date of death precedes the date of service.",
+    "note": "Could read as COVERAGE_TERMINATED (eligibility ended at death), but a billing team first corrects the date or the patient record, so it is treated as a data error."
+  },
+  "14": {
+    "category": "MISSING_INFORMATION",
+    "description": "The date of birth follows the date of service.",
+    "note": "Could read as COVERAGE_TERMINATED (wrong member), but the actionable step is correcting invalid demographic data."
+  },
+  "15": {
+    "category": "PRIOR_AUTH",
+    "description": "The authorization number is missing, invalid, or does not apply to the billed services or provider.",
+    "note": "DEACTIVATED 05/01/2018 and not valid on current claims. X12 names no replacement code. Overlaps MISSING_INFORMATION because the auth number itself may just be absent from the claim; a billing team works it in the auth queue."
+  },
+  "16": {
+    "category": "MISSING_INFORMATION",
+    "description": "Claim/service lacks information or has submission/billing error(s)."
+  },
+  "17": {
+    "category": "MISSING_INFORMATION",
+    "description": "Requested information was not provided or was insufficient/incomplete.",
+    "note": "DEACTIVATED 07/01/2009 and not valid on current claims. X12 names no replacement code."
+  },
+  "18": {
+    "category": "DUPLICATE",
+    "description": "Exact duplicate claim/service"
+  },
+  "19": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "This is a work-related injury/illness and thus the liability of the Worker's Compensation Carrier.",
+    "note": "Wrong-payer routing rather than lost eligibility; the action is to rebill the workers' compensation carrier."
+  },
+  "20": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "This injury/illness is covered by the liability carrier.",
+    "note": "Wrong-payer routing; rebill the liability carrier."
+  },
+  "21": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "This injury/illness is the liability of the no-fault carrier.",
+    "note": "Wrong-payer routing; rebill the no-fault carrier."
+  },
+  "22": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "This care may be covered by another payer per coordination of benefits.",
+    "note": "Wrong-payer / COB routing; verify primary coverage and rebill."
+  },
+  "23": {
+    "category": "OTHER",
+    "description": "The impact of prior payer(s) adjudication including payments and/or adjustments."
+  },
+  "24": {
+    "category": "NON_COVERED",
+    "description": "Charges are covered under a capitation agreement/managed care plan.",
+    "note": "Not a benefit exclusion in the strict sense; the service is paid under capitation so it is not separately payable."
+  },
+  "25": {
+    "category": "OTHER",
+    "description": "Payment denied. Your Stop loss deductible has not been met.",
+    "note": "DEACTIVATED 04/01/2008 and not valid on current claims. X12 names no replacement code."
+  },
+  "26": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Expenses incurred prior to coverage."
+  },
+  "27": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Expenses incurred after coverage terminated."
+  },
+  "28": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Coverage not in effect at the time the service was provided.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. Redundant to codes 26 and 27."
+  },
+  "29": {
+    "category": "TIMELY_FILING",
+    "description": "The time limit for filing has expired."
+  },
+  "30": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Payment adjusted because the patient has not met the required eligibility, spend down, waiting, or residency requirements.",
+    "note": "DEACTIVATED 02/01/2006 and not valid on current claims. X12 names no replacement code."
+  },
+  "31": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Patient cannot be identified as our insured.",
+    "note": "Often caused by a mistyped member ID, which would be MISSING_INFORMATION; a billing team works it as an eligibility/member verification."
+  },
+  "32": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Our records indicate the patient is not an eligible dependent."
+  },
+  "33": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Insured has no dependent coverage.",
+    "note": "Could be read as a plan exclusion (NON_COVERED); the action is eligibility verification for the dependent."
+  },
+  "34": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Insured has no coverage for newborns.",
+    "note": "Could be read as a plan exclusion (NON_COVERED); the action is verifying newborn enrollment."
+  },
+  "35": {
+    "category": "NON_COVERED",
+    "description": "Lifetime benefit maximum has been reached.",
+    "note": "Benefit exhaustion rather than an exclusion; nothing further is payable under the plan."
+  },
+  "36": {
+    "category": "OTHER",
+    "description": "Balance does not exceed co-payment amount.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "37": {
+    "category": "OTHER",
+    "description": "Balance does not exceed deductible.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "38": {
+    "category": "PRIOR_AUTH",
+    "description": "Services not provided or authorized by designated (network/primary care) providers.",
+    "note": "DEACTIVATED 01/01/2013 and not valid on current claims. Codes 242 and 243 replace it. Mixes a network issue with an authorization issue; the authorization/referral queue is where a billing team works it."
+  },
+  "39": {
+    "category": "PRIOR_AUTH",
+    "description": "Services denied at the time authorization/pre-certification was requested."
+  },
+  "40": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "Charges do not meet qualifications for emergent/urgent care.",
+    "note": "Clinical-criteria denial; appeal with records supporting the urgency of the presentation."
+  },
+  "41": {
+    "category": "OTHER",
+    "description": "Discount agreed to in Preferred Provider contract.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "42": {
+    "category": "OTHER",
+    "description": "Charges exceed our fee schedule or maximum allowable amount.",
+    "note": "DEACTIVATED 06/01/2007 and not valid on current claims. X12 names no replacement code."
+  },
+  "43": {
+    "category": "OTHER",
+    "description": "Gramm-Rudman reduction.",
+    "note": "DEACTIVATED 07/01/2006 and not valid on current claims. X12 names no replacement code."
+  },
+  "44": {
+    "category": "OTHER",
+    "description": "Prompt-pay discount."
+  },
+  "45": {
+    "category": "OTHER",
+    "description": "Charge exceeds fee schedule/maximum allowable or contracted/legislated fee arrangement."
+  },
+  "46": {
+    "category": "NON_COVERED",
+    "description": "This (these) service(s) is (are) not covered.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. Use code 96."
+  },
+  "47": {
+    "category": "NON_COVERED",
+    "description": "This (these) diagnosis(es) is (are) not covered, missing, or are invalid.",
+    "note": "DEACTIVATED 02/01/2006 and not valid on current claims. X12 names no replacement code. Bundles a coverage exclusion with a coding/data problem; if the diagnosis is missing or invalid the fix is a corrected claim (CODING/MISSING_INFORMATION)."
+  },
+  "48": {
+    "category": "NON_COVERED",
+    "description": "This (these) procedure(s) is (are) not covered.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. Use code 96."
+  },
+  "49": {
+    "category": "NON_COVERED",
+    "description": "This is a non-covered service because it is a routine/preventive exam or a diagnostic/screening procedure done in conjunction with a routine/preventive exam."
+  },
+  "50": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "These are non-covered services because this is not deemed a 'medical necessity' by the payer."
+  },
+  "51": {
+    "category": "NON_COVERED",
+    "description": "These are non-covered services because this is a pre-existing condition.",
+    "note": "Clinically framed but acted on as a benefit exclusion/eligibility limitation, not a medical necessity appeal."
+  },
+  "52": {
+    "category": "OTHER",
+    "description": "The referring/prescribing/rendering provider is not eligible to refer/prescribe/order/perform the service billed.",
+    "note": "DEACTIVATED 02/01/2006 and not valid on current claims. X12 names no replacement code. Provider eligibility/enrollment issue; none of the listed categories covers provider credentialing."
+  },
+  "53": {
+    "category": "NON_COVERED",
+    "description": "Services by an immediate relative or a member of the same household are not covered."
+  },
+  "54": {
+    "category": "NON_COVERED",
+    "description": "Multiple physicians/assistants are not covered in this case.",
+    "note": "Could be worked as a CODING issue (assistant-surgeon modifier) when the roles were billed incorrectly."
+  },
+  "55": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "Procedure/treatment/drug is deemed experimental/investigational by the payer.",
+    "note": "Many payers treat experimental/investigational as a flat exclusion (NON_COVERED); it is appealable with clinical evidence, so it is filed under medical necessity."
+  },
+  "56": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "Procedure/treatment has not been deemed 'proven to be effective' by the payer."
+  },
+  "57": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "Payment denied/reduced because the payer deems the information submitted does not support this level of service, this many services, this length of service, this dosage, or this day's supply.",
+    "note": "DEACTIVATED 06/30/2007 and not valid on current claims. Split into codes 150, 151, 152, 153 and 154."
+  },
+  "58": {
+    "category": "CODING",
+    "description": "Treatment was deemed by the payer to have been rendered in an inappropriate or invalid place of service.",
+    "note": "If the place of service is genuinely wrong it is a coding correction; if the setting itself was not approved it becomes a MEDICAL_NECESSITY argument."
+  },
+  "59": {
+    "category": "CODING",
+    "description": "Processed based on multiple or concurrent procedure rules."
+  },
+  "60": {
+    "category": "CODING",
+    "description": "Charges for outpatient services are not covered when performed within a period of time prior to or after inpatient services.",
+    "note": "Payment-window bundling rule; the outpatient charges belong on the inpatient claim."
+  },
+  "61": {
+    "category": "PRIOR_AUTH",
+    "description": "Adjusted for failure to obtain second surgical opinion",
+    "note": "A pre-service plan requirement rather than a precertification number; worked in the authorization queue."
+  },
+  "62": {
+    "category": "PRIOR_AUTH",
+    "description": "Payment denied/reduced for absence of, or exceeded, pre-certification/authorization.",
+    "note": "DEACTIVATED 04/01/2007 and not valid on current claims. X12 names no replacement code."
+  },
+  "63": {
+    "category": "OTHER",
+    "description": "Correction to a prior claim.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "64": {
+    "category": "OTHER",
+    "description": "Denial reversed per Medical Review.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "65": {
+    "category": "CODING",
+    "description": "Procedure code was incorrect.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "66": {
+    "category": "OTHER",
+    "description": "Blood Deductible."
+  },
+  "67": {
+    "category": "OTHER",
+    "description": "Lifetime reserve days.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "68": {
+    "category": "OTHER",
+    "description": "DRG weight.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "69": {
+    "category": "OTHER",
+    "description": "Day outlier amount."
+  },
+  "70": {
+    "category": "OTHER",
+    "description": "Cost outlier - Adjustment to compensate for additional costs."
+  },
+  "71": {
+    "category": "OTHER",
+    "description": "Primary Payer amount.",
+    "note": "DEACTIVATED 06/30/2000 and not valid on current claims. Use code 23."
+  },
+  "72": {
+    "category": "OTHER",
+    "description": "Coinsurance day.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "73": {
+    "category": "OTHER",
+    "description": "Administrative days.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "74": {
+    "category": "OTHER",
+    "description": "Indirect Medical Education Adjustment."
+  },
+  "75": {
+    "category": "OTHER",
+    "description": "Direct Medical Education Adjustment."
+  },
+  "76": {
+    "category": "OTHER",
+    "description": "Disproportionate Share Adjustment."
+  },
+  "77": {
+    "category": "OTHER",
+    "description": "Covered days.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "78": {
+    "category": "NON_COVERED",
+    "description": "Non-Covered days/Room charge adjustment.",
+    "note": "An inpatient day-count adjustment; often handled as a contractual/statistical adjustment rather than a workable denial."
+  },
+  "79": {
+    "category": "OTHER",
+    "description": "Cost Report days.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "80": {
+    "category": "OTHER",
+    "description": "Outlier days.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "81": {
+    "category": "OTHER",
+    "description": "Discharges.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "82": {
+    "category": "OTHER",
+    "description": "PIP days.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "83": {
+    "category": "OTHER",
+    "description": "Total visits.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "84": {
+    "category": "OTHER",
+    "description": "Capital Adjustment.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "85": {
+    "category": "OTHER",
+    "description": "Patient Interest Adjustment"
+  },
+  "86": {
+    "category": "OTHER",
+    "description": "Statutory Adjustment.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. Duplicative of code 45."
+  },
+  "87": {
+    "category": "OTHER",
+    "description": "Transfer amount.",
+    "note": "DEACTIVATED 01/01/2012 and not valid on current claims. X12 names no replacement code."
+  },
+  "88": {
+    "category": "OTHER",
+    "description": "Adjustment amount represents collection against receivable created in prior overpayment.",
+    "note": "DEACTIVATED 06/30/2007 and not valid on current claims. X12 names no replacement code."
+  },
+  "89": {
+    "category": "OTHER",
+    "description": "Professional fees removed from charges."
+  },
+  "90": {
+    "category": "OTHER",
+    "description": "Ingredient cost adjustment."
+  },
+  "91": {
+    "category": "OTHER",
+    "description": "Dispensing fee adjustment."
+  },
+  "92": {
+    "category": "OTHER",
+    "description": "Claim Paid in full.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "93": {
+    "category": "OTHER",
+    "description": "No Claim level Adjustments.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "94": {
+    "category": "OTHER",
+    "description": "Processed in Excess of charges."
+  },
+  "95": {
+    "category": "PRIOR_AUTH",
+    "description": "Plan procedures not followed.",
+    "note": "Deliberately generic in the standard; in practice it is most often a missing referral or authorization, so it routes to the authorization queue. Check the accompanying remark code before working it."
+  },
+  "96": {
+    "category": "NON_COVERED",
+    "description": "Non-covered charge(s)."
+  },
+  "97": {
+    "category": "CODING",
+    "description": "The benefit for this service is included in the payment/allowance for another service/procedure that has already been adjudicated.",
+    "note": "Bundling denial; verify whether a modifier supports separate reporting before writing it off."
+  },
+  "98": {
+    "category": "OTHER",
+    "description": "The hospital must file the Medicare claim for this inpatient non-physician service.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code. Wrong billing entity rather than wrong payer; the hospital, not this provider, must submit."
+  },
+  "99": {
+    "category": "OTHER",
+    "description": "Medicare Secondary Payer Adjustment Amount.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "100": {
+    "category": "OTHER",
+    "description": "Payment made to patient/insured/responsible party."
+  },
+  "101": {
+    "category": "OTHER",
+    "description": "Predetermination: anticipated payment upon completion of services or claim adjudication."
+  },
+  "102": {
+    "category": "OTHER",
+    "description": "Major Medical Adjustment."
+  },
+  "103": {
+    "category": "OTHER",
+    "description": "Provider promotional discount (e.g., Senior citizen discount)."
+  },
+  "104": {
+    "category": "OTHER",
+    "description": "Managed care withholding."
+  },
+  "105": {
+    "category": "OTHER",
+    "description": "Tax withholding."
+  },
+  "106": {
+    "category": "OTHER",
+    "description": "Patient payment option/election not in effect."
+  },
+  "107": {
+    "category": "MISSING_INFORMATION",
+    "description": "The related or qualifying claim/service was not identified on this claim."
+  },
+  "108": {
+    "category": "OTHER",
+    "description": "Rent/purchase guidelines were not met.",
+    "note": "DME payment-policy denial; may become MEDICAL_NECESSITY if continued need must be documented."
+  },
+  "109": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Claim/service not covered by this payer/contractor.",
+    "note": "Wrong-payer routing; the instruction is to send the claim to the correct payer/contractor."
+  },
+  "110": {
+    "category": "MISSING_INFORMATION",
+    "description": "Billing date predates service date.",
+    "note": "Invalid date data on the claim; corrected claim resolves it."
+  },
+  "111": {
+    "category": "NON_COVERED",
+    "description": "Not covered unless the provider accepts assignment.",
+    "note": "Coverage is conditional on assignment status rather than on the service itself."
+  },
+  "112": {
+    "category": "MISSING_INFORMATION",
+    "description": "Service not furnished directly to the patient and/or not documented.",
+    "note": "Could be NON_COVERED if the service truly was not furnished to the patient; the documentation half is what a billing team can act on."
+  },
+  "113": {
+    "category": "NON_COVERED",
+    "description": "Payment denied because service/procedure was provided outside the United States or as a result of war.",
+    "note": "DEACTIVATED 06/30/2007 and not valid on current claims. Use codes 157, 158 or 159."
+  },
+  "114": {
+    "category": "NON_COVERED",
+    "description": "Procedure/product not approved by the Food and Drug Administration.",
+    "note": "Adjacent to MEDICAL_NECESSITY (experimental/investigational); FDA status is normally a flat plan exclusion."
+  },
+  "115": {
+    "category": "OTHER",
+    "description": "Procedure postponed, canceled, or delayed.",
+    "note": "Often resolved with a discontinued-procedure modifier, which would make it CODING."
+  },
+  "116": {
+    "category": "MISSING_INFORMATION",
+    "description": "The advance indemnification notice signed by the patient did not comply with requirements.",
+    "note": "ABN/notice defect; the document exists but is deficient, so it is worked as a documentation problem."
+  },
+  "117": {
+    "category": "NON_COVERED",
+    "description": "Transportation is only covered to the closest facility that can provide the necessary care."
+  },
+  "118": {
+    "category": "OTHER",
+    "description": "ESRD network support adjustment."
+  },
+  "119": {
+    "category": "NON_COVERED",
+    "description": "Benefit maximum for this time period or occurrence has been reached.",
+    "note": "Benefit exhaustion rather than an exclusion; no further benefit is available this period."
+  },
+  "120": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Patient is covered by a managed care plan.",
+    "note": "DEACTIVATED 06/30/2007 and not valid on current claims. Use code 24. Wrong-payer routing; rebill the managed care plan."
+  },
+  "121": {
+    "category": "OTHER",
+    "description": "Indemnification adjustment - compensation for outstanding member responsibility."
+  },
+  "122": {
+    "category": "OTHER",
+    "description": "Psychiatric reduction."
+  },
+  "123": {
+    "category": "OTHER",
+    "description": "Payer refund due to overpayment.",
+    "note": "DEACTIVATED 06/30/2007 and not valid on current claims. X12 names no replacement code."
+  },
+  "124": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Payer refund amount - not our patient.",
+    "note": "DEACTIVATED 06/30/2007 and not valid on current claims. X12 names no replacement code. Arrives as a refund/recoupment, but the underlying cause is that the member is not covered by this payer."
+  },
+  "125": {
+    "category": "MISSING_INFORMATION",
+    "description": "Submission/billing error(s).",
+    "note": "DEACTIVATED 11/01/2013 and not valid on current claims. X12 names no replacement code."
+  },
+  "126": {
+    "category": "OTHER",
+    "description": "Deductible -- Major Medical",
+    "note": "DEACTIVATED 04/01/2008 and not valid on current claims. Use Group Code PR and code 1."
+  },
+  "127": {
+    "category": "OTHER",
+    "description": "Coinsurance -- Major Medical",
+    "note": "DEACTIVATED 04/01/2008 and not valid on current claims. Use Group Code PR and code 2."
+  },
+  "128": {
+    "category": "CODING",
+    "description": "Newborn's services are covered in the mother's Allowance.",
+    "note": "Bundling into the maternal claim; could be read as NON_COVERED for the separately billed newborn line."
+  },
+  "129": {
+    "category": "MISSING_INFORMATION",
+    "description": "Prior processing information appears incorrect."
+  },
+  "130": {
+    "category": "OTHER",
+    "description": "Claim submission fee."
+  },
+  "131": {
+    "category": "OTHER",
+    "description": "Claim specific negotiated discount."
+  },
+  "132": {
+    "category": "OTHER",
+    "description": "Prearranged demonstration project adjustment."
+  },
+  "133": {
+    "category": "OTHER",
+    "description": "The disposition of this service line is pending further review."
+  },
+  "134": {
+    "category": "OTHER",
+    "description": "Technical fees removed from charges."
+  },
+  "135": {
+    "category": "OTHER",
+    "description": "Interim bills cannot be processed.",
+    "note": "Billing-format/policy rejection; the fix is to submit a final bill rather than to correct data."
+  },
+  "136": {
+    "category": "OTHER",
+    "description": "Failure to follow prior payer's coverage rules.",
+    "note": "The underlying cause sits with the prior payer's adjudication, so this payer's denial is informational to the COB process."
+  },
+  "137": {
+    "category": "OTHER",
+    "description": "Regulatory Surcharges, Assessments, Allowances or Health Related Taxes."
+  },
+  "138": {
+    "category": "TIMELY_FILING",
+    "description": "Appeal procedures not followed or time limits not met.",
+    "note": "DEACTIVATED 05/01/2018 and not valid on current claims. X12 names no replacement code. The deadline missed is the appeal deadline, not the original claim filing deadline; segment it separately if you track appeal timeliness."
+  },
+  "139": {
+    "category": "OTHER",
+    "description": "Contracted funding agreement - Subscriber is employed by the provider of services."
+  },
+  "140": {
+    "category": "MISSING_INFORMATION",
+    "description": "Patient/Insured health identification number and name do not match.",
+    "note": "Presents as an eligibility mismatch but is corrected as a demographic data error."
+  },
+  "141": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Claim spans eligible and ineligible periods of coverage.",
+    "note": "DEACTIVATED 07/01/2012 and not valid on current claims. X12 names no replacement code."
+  },
+  "142": {
+    "category": "OTHER",
+    "description": "Monthly Medicaid patient liability amount."
+  },
+  "143": {
+    "category": "OTHER",
+    "description": "Portion of payment deferred."
+  },
+  "144": {
+    "category": "OTHER",
+    "description": "Incentive adjustment, e.g. preferred product/service."
+  },
+  "145": {
+    "category": "OTHER",
+    "description": "Premium payment withholding",
+    "note": "DEACTIVATED 04/01/2008 and not valid on current claims. Use Group Code CO and code 45."
+  },
+  "146": {
+    "category": "CODING",
+    "description": "Diagnosis was invalid for the date(s) of service reported."
+  },
+  "147": {
+    "category": "OTHER",
+    "description": "Provider contracted/negotiated rate expired or not on file.",
+    "note": "Contracting/credentialing issue; not workable through claim correction."
+  },
+  "148": {
+    "category": "MISSING_INFORMATION",
+    "description": "Information from another provider was not provided or was insufficient/incomplete."
+  },
+  "149": {
+    "category": "NON_COVERED",
+    "description": "Lifetime benefit maximum has been reached for this service/benefit category.",
+    "note": "Benefit exhaustion rather than an exclusion."
+  },
+  "150": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "Payer deems the information submitted does not support this level of service."
+  },
+  "151": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "Payment adjusted because the payer deems the information submitted does not support this many/frequency of services."
+  },
+  "152": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "Payer deems the information submitted does not support this length of service."
+  },
+  "153": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "Payer deems the information submitted does not support this dosage."
+  },
+  "154": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "Payer deems the information submitted does not support this day's supply."
+  },
+  "155": {
+    "category": "OTHER",
+    "description": "Patient refused the service/procedure."
+  },
+  "156": {
+    "category": "OTHER",
+    "description": "Flexible spending account payments.",
+    "note": "DEACTIVATED 10/01/2009 and not valid on current claims. X12 names no replacement code."
+  },
+  "157": {
+    "category": "NON_COVERED",
+    "description": "Service/procedure was provided as a result of an act of war."
+  },
+  "158": {
+    "category": "NON_COVERED",
+    "description": "Service/procedure was provided outside of the United States."
+  },
+  "159": {
+    "category": "NON_COVERED",
+    "description": "Service/procedure was provided as a result of terrorism."
+  },
+  "160": {
+    "category": "NON_COVERED",
+    "description": "Injury/illness was the result of an activity that is a benefit exclusion."
+  },
+  "161": {
+    "category": "OTHER",
+    "description": "Provider performance bonus"
+  },
+  "162": {
+    "category": "OTHER",
+    "description": "State-mandated Requirement for Property and Casualty, see Claim Payment Remarks Code for specific explanation.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P1."
+  },
+  "163": {
+    "category": "MISSING_INFORMATION",
+    "description": "Attachment/other documentation referenced on the claim was not received."
+  },
+  "164": {
+    "category": "MISSING_INFORMATION",
+    "description": "Attachment/other documentation referenced on the claim was not received in a timely fashion.",
+    "note": "A deadline was missed, but it is the documentation deadline rather than the claim filing deadline, so it is not TIMELY_FILING."
+  },
+  "165": {
+    "category": "PRIOR_AUTH",
+    "description": "Referral absent or exceeded.",
+    "note": "DEACTIVATED 05/01/2018 and not valid on current claims. X12 names no replacement code. Referral rather than precertification; grouped with prior auth because both are pre-service approval failures."
+  },
+  "166": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "These services were submitted after this payers responsibility for processing claims under this plan ended.",
+    "note": "Reads like a filing-deadline denial, but the driver is that the payer's responsibility under the plan ended; verify the correct payer."
+  },
+  "167": {
+    "category": "NON_COVERED",
+    "description": "This (these) diagnosis(es) is (are) not covered."
+  },
+  "168": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Service(s) have been considered under the patient's medical plan.",
+    "note": "DEACTIVATED 05/01/2018 and not valid on current claims. X12 names no replacement code. Wrong plan rather than lost eligibility; benefits are not available under this dental plan."
+  },
+  "169": {
+    "category": "OTHER",
+    "description": "Alternate benefit has been provided."
+  },
+  "170": {
+    "category": "NON_COVERED",
+    "description": "Payment is denied when performed/billed by this type of provider.",
+    "note": "Provider-type coverage restriction; could be worked as a provider eligibility/enrollment issue."
+  },
+  "171": {
+    "category": "NON_COVERED",
+    "description": "Payment is denied when performed/billed by this type of provider in this type of facility.",
+    "note": "Provider-type plus setting restriction; verify place of service before appealing."
+  },
+  "172": {
+    "category": "OTHER",
+    "description": "Payment is adjusted when performed/billed by a provider of this specialty.",
+    "note": "A payment adjustment tied to specialty rather than a denial; check the billed taxonomy."
+  },
+  "173": {
+    "category": "MISSING_INFORMATION",
+    "description": "Service/equipment was not prescribed by a physician.",
+    "note": "If a valid order exists, supplying it resolves the denial; if none exists the service is genuinely non-covered."
+  },
+  "174": {
+    "category": "MISSING_INFORMATION",
+    "description": "Service was not prescribed prior to delivery.",
+    "note": "Order-sequence defect; unlike code 173 a late order usually cannot be cured retroactively."
+  },
+  "175": {
+    "category": "MISSING_INFORMATION",
+    "description": "Prescription is incomplete."
+  },
+  "176": {
+    "category": "MISSING_INFORMATION",
+    "description": "Prescription is not current."
+  },
+  "177": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Patient has not met the required eligibility requirements."
+  },
+  "178": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Patient has not met the required spend down requirements."
+  },
+  "179": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Patient has not met the required waiting requirements."
+  },
+  "180": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Patient has not met the required residency requirements."
+  },
+  "181": {
+    "category": "CODING",
+    "description": "Procedure code was invalid on the date of service."
+  },
+  "182": {
+    "category": "CODING",
+    "description": "Procedure modifier was invalid on the date of service."
+  },
+  "183": {
+    "category": "OTHER",
+    "description": "The referring provider is not eligible to refer the service billed.",
+    "note": "Provider eligibility/enrollment issue; not covered by any of the listed denial categories."
+  },
+  "184": {
+    "category": "OTHER",
+    "description": "The prescribing/ordering provider is not eligible to prescribe/order the service billed.",
+    "note": "Provider eligibility/enrollment issue."
+  },
+  "185": {
+    "category": "OTHER",
+    "description": "The rendering provider is not eligible to perform the service billed.",
+    "note": "Provider eligibility/enrollment issue."
+  },
+  "186": {
+    "category": "OTHER",
+    "description": "Level of care change adjustment."
+  },
+  "187": {
+    "category": "OTHER",
+    "description": "Consumer Spending Account payments (includes but is not limited to Flexible Spending Account, Health Savings Account, Health Reimbursement Account, etc.)"
+  },
+  "188": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "This product/procedure is only covered when used according to FDA recommendations.",
+    "note": "Off-label use; some payers treat it as a flat exclusion (NON_COVERED), but it is normally appealable with clinical documentation."
+  },
+  "189": {
+    "category": "CODING",
+    "description": "'Not otherwise classified' or 'unlisted' procedure code (CPT/HCPCS) was billed when there is a specific procedure code for this procedure/service"
+  },
+  "190": {
+    "category": "CODING",
+    "description": "Payment is included in the allowance for a Skilled Nursing Facility (SNF) qualified stay.",
+    "note": "SNF consolidated billing; the charge belongs on the facility claim rather than this one."
+  },
+  "191": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Not a work related injury/illness and thus not the liability of the workers' compensation carrier",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P2. Wrong-payer routing in reverse: rebill the patient's health plan rather than workers' compensation."
+  },
+  "192": {
+    "category": "OTHER",
+    "description": "Non standard adjustment code from paper remittance."
+  },
+  "193": {
+    "category": "OTHER",
+    "description": "Original payment decision is being maintained."
+  },
+  "194": {
+    "category": "CODING",
+    "description": "Anesthesia performed by the operating physician, the assistant surgeon or the attending physician.",
+    "note": "Anesthesia billed by the operating provider is normally bundled; verify the rendering provider and modifiers."
+  },
+  "195": {
+    "category": "OTHER",
+    "description": "Refund issued to an erroneous priority payer for this claim/service."
+  },
+  "196": {
+    "category": "OTHER",
+    "description": "Claim/service denied based on prior payer's coverage determination.",
+    "note": "DEACTIVATED 02/01/2007 and not valid on current claims. Use code 136. The actionable denial lives with the prior payer; resolve there and then rebill."
+  },
+  "197": {
+    "category": "PRIOR_AUTH",
+    "description": "Precertification/authorization/notification/pre-treatment absent."
+  },
+  "198": {
+    "category": "PRIOR_AUTH",
+    "description": "Precertification/notification/authorization/pre-treatment exceeded."
+  },
+  "199": {
+    "category": "CODING",
+    "description": "Revenue code and Procedure code do not match."
+  },
+  "200": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Expenses incurred during lapse in coverage"
+  },
+  "201": {
+    "category": "OTHER",
+    "description": "Patient is responsible for amount of this claim/service through 'set aside arrangement' or other agreement."
+  },
+  "202": {
+    "category": "NON_COVERED",
+    "description": "Non-covered personal comfort or convenience services."
+  },
+  "203": {
+    "category": "CODING",
+    "description": "Discontinued or reduced service.",
+    "note": "Usually resolved with a discontinued/reduced-services modifier; if the service genuinely was not completed it is simply a reduced payment."
+  },
+  "204": {
+    "category": "NON_COVERED",
+    "description": "This service/equipment/drug is not covered under the patient's current benefit plan"
+  },
+  "205": {
+    "category": "OTHER",
+    "description": "Pharmacy discount card processing fee"
+  },
+  "206": {
+    "category": "MISSING_INFORMATION",
+    "description": "National Provider Identifier - missing."
+  },
+  "207": {
+    "category": "MISSING_INFORMATION",
+    "description": "National Provider identifier - Invalid format"
+  },
+  "208": {
+    "category": "MISSING_INFORMATION",
+    "description": "National Provider Identifier - Not matched.",
+    "note": "May also indicate a provider enrollment problem rather than a claim data error; check the NPI on file with the payer."
+  },
+  "209": {
+    "category": "OTHER",
+    "description": "Per regulatory or other agreement."
+  },
+  "210": {
+    "category": "PRIOR_AUTH",
+    "description": "Payment adjusted because pre-certification/authorization not received in a timely fashion",
+    "note": "Timeliness failure, but the deadline is the authorization deadline rather than the claim filing deadline."
+  },
+  "211": {
+    "category": "NON_COVERED",
+    "description": "National Drug Codes (NDC) not eligible for rebate, are not covered."
+  },
+  "212": {
+    "category": "NON_COVERED",
+    "description": "Administrative surcharges are not covered"
+  },
+  "213": {
+    "category": "OTHER",
+    "description": "Non-compliance with the physician self referral prohibition legislation or payer policy."
+  },
+  "214": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Workers' Compensation claim adjudicated as non-compensable.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P4. Wrong-payer routing; this payer is not liable, so bill the health plan or the responsible party."
+  },
+  "215": {
+    "category": "OTHER",
+    "description": "Based on subrogation of a third party settlement"
+  },
+  "216": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "Based on the findings of a review organization or the payer's findings.",
+    "note": "Deliberately generic; the underlying finding is usually clinical, so it routes to clinical appeals. Read the attached remark code before working it."
+  },
+  "217": {
+    "category": "OTHER",
+    "description": "Based on payer reasonable and customary fees.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P5."
+  },
+  "218": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Based on entitlement to benefits.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P6. Entitlement/eligibility determination under workers' compensation rules; verify the compensable claim before rebilling."
+  },
+  "219": {
+    "category": "OTHER",
+    "description": "Based on extent of injury."
+  },
+  "220": {
+    "category": "CODING",
+    "description": "The applicable fee schedule/fee database does not contain the billed code.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P7. Resolved by resubmitting with a code that exists on the applicable fee schedule."
+  },
+  "221": {
+    "category": "OTHER",
+    "description": "Claim is under investigation.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P8."
+  },
+  "222": {
+    "category": "OTHER",
+    "description": "Exceeds the contracted maximum number of hours/days/units by this provider for this period.",
+    "note": "A contract volume cap, explicitly not patient specific, so it is not a benefit maximum or a medical necessity denial."
+  },
+  "223": {
+    "category": "OTHER",
+    "description": "Adjustment code for mandated federal, state or local law/regulation that is not already covered by another code and is mandated before a new code can be created."
+  },
+  "224": {
+    "category": "OTHER",
+    "description": "Patient identification compromised by identity theft.",
+    "note": "Requires identity verification before this and future claims can process; not a routine eligibility rework."
+  },
+  "225": {
+    "category": "OTHER",
+    "description": "Penalty or Interest Payment by Payer"
+  },
+  "226": {
+    "category": "MISSING_INFORMATION",
+    "description": "Information requested from the Billing/Rendering Provider was not provided or not provided timely or was insufficient/incomplete."
+  },
+  "227": {
+    "category": "MISSING_INFORMATION",
+    "description": "Information requested from the patient/insured/responsible party was not provided or was insufficient/incomplete."
+  },
+  "228": {
+    "category": "MISSING_INFORMATION",
+    "description": "Denied for failure of this provider, another provider or the subscriber to supply requested information to a previous payer for their adjudication"
+  },
+  "229": {
+    "category": "OTHER",
+    "description": "Partial charge amount not considered by Medicare due to the initial claim Type of Bill being 12X."
+  },
+  "230": {
+    "category": "CODING",
+    "description": "No available or correlating CPT/HCPCS code to describe this service.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P9."
+  },
+  "231": {
+    "category": "CODING",
+    "description": "Mutually exclusive procedures cannot be done in the same day/setting."
+  },
+  "232": {
+    "category": "OTHER",
+    "description": "Institutional Transfer Amount."
+  },
+  "233": {
+    "category": "NON_COVERED",
+    "description": "Services/charges related to the treatment of a hospital-acquired condition or preventable medical error.",
+    "note": "Payment policy denial that is generally not billable to the patient; track separately from ordinary benefit exclusions."
+  },
+  "234": {
+    "category": "CODING",
+    "description": "This procedure is not paid separately.",
+    "note": "Bundling denial; check whether a modifier supports separate reporting."
+  },
+  "235": {
+    "category": "OTHER",
+    "description": "Sales Tax"
+  },
+  "236": {
+    "category": "CODING",
+    "description": "This procedure or procedure/modifier combination is not compatible with another procedure or procedure/modifier combination provided on the same day according to the National Correct Coding Initiative or workers compensation state regulations/ fee schedule requirements."
+  },
+  "237": {
+    "category": "OTHER",
+    "description": "Legislated/Regulatory Penalty."
+  },
+  "238": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Claim spans eligible and ineligible periods of coverage, this is the reduction for the ineligible period."
+  },
+  "239": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Claim spans eligible and ineligible periods of coverage."
+  },
+  "240": {
+    "category": "CODING",
+    "description": "The diagnosis is inconsistent with the patient's birth weight."
+  },
+  "241": {
+    "category": "OTHER",
+    "description": "Low Income Subsidy (LIS) Co-payment Amount"
+  },
+  "242": {
+    "category": "NON_COVERED",
+    "description": "Services not provided by network/primary care providers.",
+    "note": "An out-of-network denial; there is no network category in this taxonomy, and unlike code 243 no authorization is implied."
+  },
+  "243": {
+    "category": "PRIOR_AUTH",
+    "description": "Services not authorized by network/primary care providers.",
+    "note": "The authorization/referral half of the network problem; pairs with code 242."
+  },
+  "244": {
+    "category": "OTHER",
+    "description": "Payment reduced to zero due to litigation.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P10."
+  },
+  "245": {
+    "category": "OTHER",
+    "description": "Provider performance program withhold."
+  },
+  "246": {
+    "category": "OTHER",
+    "description": "This non-payable code is for required reporting only."
+  },
+  "247": {
+    "category": "OTHER",
+    "description": "Deductible for Professional service rendered in an Institutional setting and billed on an Institutional claim."
+  },
+  "248": {
+    "category": "OTHER",
+    "description": "Coinsurance for Professional service rendered in an Institutional setting and billed on an Institutional claim."
+  },
+  "249": {
+    "category": "OTHER",
+    "description": "This claim has been identified as a readmission.",
+    "note": "Readmission payment policy; the encounter is folded into the prior stay rather than denied as a duplicate."
+  },
+  "250": {
+    "category": "MISSING_INFORMATION",
+    "description": "The attachment/other documentation that was received was the incorrect attachment/document."
+  },
+  "251": {
+    "category": "MISSING_INFORMATION",
+    "description": "The attachment/other documentation that was received was incomplete or deficient."
+  },
+  "252": {
+    "category": "MISSING_INFORMATION",
+    "description": "An attachment/other documentation is required to adjudicate this claim/service."
+  },
+  "253": {
+    "category": "OTHER",
+    "description": "Sequestration - reduction in federal payment"
+  },
+  "254": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Claim received by the dental plan, but benefits not available under this plan.",
+    "note": "Wrong plan rather than lost eligibility; resubmit to the patient's medical plan."
+  },
+  "255": {
+    "category": "OTHER",
+    "description": "The disposition of the related Property & Casualty claim (injury or illness) is pending due to litigation.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P11."
+  },
+  "256": {
+    "category": "NON_COVERED",
+    "description": "Service not payable per managed care contract.",
+    "note": "Contractual non-payment rather than a plan benefit exclusion; check the contract terms before appealing."
+  },
+  "257": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "The disposition of the claim/service is undetermined during the premium payment grace period, per Health Insurance Exchange requirements.",
+    "note": "Eligibility is suspended, not ended; the claim is reversed and corrected once the grace period closes, so hold rather than rebill."
+  },
+  "258": {
+    "category": "NON_COVERED",
+    "description": "Claim/service not covered when patient is in custody/incarcerated.",
+    "note": "Another authority may cover the claim, so it can also be worked as a wrong-payer denial."
+  },
+  "259": {
+    "category": "OTHER",
+    "description": "Additional payment for Dental/Vision service utilization."
+  },
+  "260": {
+    "category": "OTHER",
+    "description": "Processed under Medicaid ACA Enhanced Fee Schedule"
+  },
+  "261": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "The procedure or service is inconsistent with the patient's history.",
+    "note": "Reads like the inconsistency codes in the CODING family, but the conflict is clinical and is rebutted with records rather than a corrected claim."
+  },
+  "262": {
+    "category": "OTHER",
+    "description": "Adjustment for delivery cost."
+  },
+  "263": {
+    "category": "OTHER",
+    "description": "Adjustment for shipping cost."
+  },
+  "264": {
+    "category": "OTHER",
+    "description": "Adjustment for postage cost."
+  },
+  "265": {
+    "category": "OTHER",
+    "description": "Adjustment for administrative cost."
+  },
+  "266": {
+    "category": "OTHER",
+    "description": "Adjustment for compound preparation cost."
+  },
+  "267": {
+    "category": "OTHER",
+    "description": "Claim/service spans multiple months.",
+    "note": "A claim-splitting rule; the fix is rebilling by period, not correcting missing data."
+  },
+  "268": {
+    "category": "OTHER",
+    "description": "The Claim spans two calendar years.",
+    "note": "Same claim-splitting rule as code 267; resubmit one claim per calendar year."
+  },
+  "269": {
+    "category": "NON_COVERED",
+    "description": "Anesthesia not covered for this service/procedure."
+  },
+  "270": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Claim received by the medical plan, but benefits not available under this plan.",
+    "note": "Wrong plan; resubmit to the patient's dental plan."
+  },
+  "271": {
+    "category": "OTHER",
+    "description": "Prior contractual reductions related to a current periodic payment as part of a contractual payment schedule when deferred amounts have been previously reported."
+  },
+  "272": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "Coverage/program guidelines were not met.",
+    "note": "Generic; usually a clinical coverage policy (LCD/NCD-style) failure, but can also be a flat benefit exclusion. Check the paired remark code."
+  },
+  "273": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "Coverage/program guidelines were exceeded.",
+    "note": "Frequency or quantity limit under a coverage policy; overlaps with benefit maximums."
+  },
+  "274": {
+    "category": "NON_COVERED",
+    "description": "Fee/Service not payable per patient Care Coordination arrangement.",
+    "note": "Not payable under the care coordination arrangement rather than excluded from the benefit plan itself."
+  },
+  "275": {
+    "category": "OTHER",
+    "description": "Prior payer's (or payers') patient responsibility (deductible, coinsurance, co-payment) not covered."
+  },
+  "276": {
+    "category": "NON_COVERED",
+    "description": "Services denied by the prior payer(s) are not covered by this payer.",
+    "note": "The root denial belongs to the prior payer; resolving it there is usually the only path to payment here."
+  },
+  "277": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "The disposition of the claim/service is undetermined during the premium payment grace period, per Health Insurance SHOP Exchange requirements.",
+    "note": "Eligibility is suspended, not ended; the claim is reversed and corrected once the grace period closes."
+  },
+  "278": {
+    "category": "OTHER",
+    "description": "Performance program proficiency requirements not met."
+  },
+  "279": {
+    "category": "NON_COVERED",
+    "description": "Services not provided by Preferred network providers.",
+    "note": "Narrow-network denial; there is no network category in this taxonomy."
+  },
+  "280": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Claim received by the medical plan, but benefits not available under this plan.",
+    "note": "Wrong plan; resubmit to the patient's pharmacy plan."
+  },
+  "281": {
+    "category": "OTHER",
+    "description": "Deductible waived per contractual agreement."
+  },
+  "282": {
+    "category": "CODING",
+    "description": "The procedure/revenue code is inconsistent with the type of bill."
+  },
+  "283": {
+    "category": "OTHER",
+    "description": "Attending provider is not eligible to provide direction of care.",
+    "note": "Provider eligibility issue; not covered by any of the listed denial categories."
+  },
+  "284": {
+    "category": "PRIOR_AUTH",
+    "description": "Precertification/authorization/notification/pre-treatment number may be valid but does not apply to the billed services."
+  },
+  "285": {
+    "category": "OTHER",
+    "description": "Appeal procedures not followed",
+    "note": "Procedural appeal failure with no deadline element, unlike codes 138 and 286."
+  },
+  "286": {
+    "category": "TIMELY_FILING",
+    "description": "Appeal time limits not met",
+    "note": "The deadline missed is the appeal deadline, not the original claim filing deadline."
+  },
+  "287": {
+    "category": "PRIOR_AUTH",
+    "description": "Referral exceeded",
+    "note": "Referral rather than precertification; grouped with prior auth as a pre-service approval failure."
+  },
+  "288": {
+    "category": "PRIOR_AUTH",
+    "description": "Referral absent",
+    "note": "Referral rather than precertification; grouped with prior auth as a pre-service approval failure."
+  },
+  "289": {
+    "category": "NON_COVERED",
+    "description": "Services considered under the dental and medical plans, benefits not available.",
+    "note": "Unlike the plan-routing codes, both plans have already considered it, so there is no other payer to bill."
+  },
+  "290": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Claim received by the dental plan, but benefits not available under this plan.",
+    "note": "Wrong plan; the claim has already been forwarded to the medical plan, so do not rebill."
+  },
+  "291": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Claim received by the medical plan, but benefits not available under this plan.",
+    "note": "Wrong plan; the claim has already been forwarded to the dental plan, so do not rebill."
+  },
+  "292": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Claim received by the medical plan, but benefits not available under this plan.",
+    "note": "Wrong plan; the claim has already been forwarded to the pharmacy plan, so do not rebill."
+  },
+  "293": {
+    "category": "OTHER",
+    "description": "Payment made to employer."
+  },
+  "294": {
+    "category": "OTHER",
+    "description": "Payment made to attorney."
+  },
+  "295": {
+    "category": "OTHER",
+    "description": "Pharmacy Direct/Indirect Remuneration (DIR)"
+  },
+  "296": {
+    "category": "PRIOR_AUTH",
+    "description": "Precertification/authorization/notification/pre-treatment number may be valid but does not apply to the provider."
+  },
+  "297": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Claim received by the medical plan, but benefits not available under this plan.",
+    "note": "Wrong plan; resubmit to the patient's vision plan."
+  },
+  "298": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Claim received by the medical plan, but benefits not available under this plan.",
+    "note": "Wrong plan; the claim has already been forwarded to the vision plan, so do not rebill."
+  },
+  "299": {
+    "category": "OTHER",
+    "description": "The billing provider is not eligible to receive payment for the service billed.",
+    "note": "Provider enrollment/eligibility issue; not covered by any of the listed denial categories."
+  },
+  "300": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Claim received by the Medical Plan, but benefits not available under this plan.",
+    "note": "Wrong plan; the claim has already been forwarded to the Behavioral Health Plan, so do not rebill."
+  },
+  "301": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Claim received by the Medical Plan, but benefits not available under this plan.",
+    "note": "Wrong plan; resubmit to the patient's Behavioral Health Plan."
+  },
+  "302": {
+    "category": "PRIOR_AUTH",
+    "description": "Precertification/notification/authorization/pre-treatment time limit has expired.",
+    "note": "A deadline was missed, but it is the authorization window rather than the claim filing window."
+  },
+  "303": {
+    "category": "OTHER",
+    "description": "Prior payer's (or payers') patient responsibility (deductible, coinsurance, co-payment) not covered for Qualified Medicare and Medicaid Beneficiaries."
+  },
+  "304": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Claim received by the medical plan, but benefits not available under this plan.",
+    "note": "Wrong plan; resubmit to the patient's hearing plan."
+  },
+  "305": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Claim received by the medical plan, but benefits not available under this plan.",
+    "note": "Wrong plan; the claim has already been forwarded to the hearing plan, so do not rebill."
+  },
+  "306": {
+    "category": "CODING",
+    "description": "Type of bill is inconsistent with the patient status."
+  },
+  "307": {
+    "category": "OTHER",
+    "description": "Medicare Maximum Fair Price Standard Default Refund Amount Adjustment."
+  },
+  "308": {
+    "category": "OTHER",
+    "description": "Payment is adjusted due to contracted funding agreement between the payer and provider."
+  },
+  "A0": {
+    "category": "OTHER",
+    "description": "Patient refund amount."
+  },
+  "A1": {
+    "category": "OTHER",
+    "description": "Claim/Service denied.",
+    "note": "Deliberately non-specific: X12 says to use it only when no more specific CARC exists, so the actionable reason sits in the accompanying remark code, not here."
+  },
+  "A2": {
+    "category": "OTHER",
+    "description": "Contractual adjustment.",
+    "note": "DEACTIVATED 01/01/2008 and not valid on current claims. Use code 45 with Group Code CO, or another specific adjustment code."
+  },
+  "A3": {
+    "category": "OTHER",
+    "description": "Medicare Secondary Payer liability met.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "A4": {
+    "category": "OTHER",
+    "description": "Medicare Claim PPS Capital Day Outlier Amount.",
+    "note": "DEACTIVATED 04/01/2008 and not valid on current claims. X12 names no replacement code."
+  },
+  "A5": {
+    "category": "OTHER",
+    "description": "Medicare Claim PPS Capital Cost Outlier Amount."
+  },
+  "A6": {
+    "category": "NON_COVERED",
+    "description": "Prior hospitalization or 30 day transfer requirement not met.",
+    "note": "A coverage condition (the qualifying inpatient stay or transfer window) rather than a benefit exclusion; verify the prior stay before appealing."
+  },
+  "A7": {
+    "category": "OTHER",
+    "description": "Presumptive Payment Adjustment",
+    "note": "DEACTIVATED 07/01/2015 and not valid on current claims. X12 names no replacement code."
+  },
+  "A8": {
+    "category": "CODING",
+    "description": "Ungroupable DRG.",
+    "note": "The billed diagnosis/procedure combination will not group; correct the coding on the institutional claim."
+  },
+  "B1": {
+    "category": "NON_COVERED",
+    "description": "Non-covered visits."
+  },
+  "B2": {
+    "category": "OTHER",
+    "description": "Covered visits.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "B3": {
+    "category": "OTHER",
+    "description": "Covered charges.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "B4": {
+    "category": "TIMELY_FILING",
+    "description": "Late filing penalty.",
+    "note": "A payment reduction for late filing rather than an outright denial, unlike code 29."
+  },
+  "B5": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "Coverage/program guidelines were not met or were exceeded.",
+    "note": "DEACTIVATED 05/01/2016 and not valid on current claims. Replaced by codes 272 and 273. Merged both directions of the guideline failure; could also be a flat benefit exclusion."
+  },
+  "B6": {
+    "category": "OTHER",
+    "description": "This payment is adjusted when performed/billed by this type of provider, by this type of provider in this type of facility, or by a provider of this specialty.",
+    "note": "DEACTIVATED 02/01/2006 and not valid on current claims. X12 names no replacement code. Provider-type payment adjustment; split into codes 170, 171 and 172."
+  },
+  "B7": {
+    "category": "OTHER",
+    "description": "This provider was not certified/eligible to be paid for this procedure/service on this date of service.",
+    "note": "Provider certification/enrollment issue; none of the listed categories covers provider credentialing."
+  },
+  "B8": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "Alternative services were available, and should have been utilized.",
+    "note": "A clinical appropriateness judgment about the choice of service; rebutted with records, not a corrected claim."
+  },
+  "B9": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Patient is enrolled in a Hospice.",
+    "note": "Wrong payer/benefit rather than lost eligibility: the hospice is responsible for services related to the terminal condition."
+  },
+  "B10": {
+    "category": "CODING",
+    "description": "Allowed amount has been reduced because a component of the basic procedure/test was paid.",
+    "note": "Component/bundling reduction; check whether the component was separately reportable."
+  },
+  "B11": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "The claim/service has been transferred to the proper payer/processor for processing.",
+    "note": "Wrong payer; the claim has already been routed onward, so do not rebill."
+  },
+  "B12": {
+    "category": "MISSING_INFORMATION",
+    "description": "Services not documented in patient's medical records."
+  },
+  "B13": {
+    "category": "DUPLICATE",
+    "description": "Previously paid.",
+    "note": "Payment may have been issued on an earlier remit; confirm against prior payments before appealing."
+  },
+  "B14": {
+    "category": "CODING",
+    "description": "Only one visit or consultation per physician per day is covered.",
+    "note": "A frequency limit that often presents as a duplicate; check whether a modifier supports the second encounter as distinct."
+  },
+  "B15": {
+    "category": "MISSING_INFORMATION",
+    "description": "This service/procedure requires that a qualifying service/procedure be received and covered.",
+    "note": "The gap is an unadjudicated related claim rather than a missing document; compare with code 107."
+  },
+  "B16": {
+    "category": "CODING",
+    "description": "'New Patient' qualifications were not met.",
+    "note": "Rebill with the established-patient E/M code."
+  },
+  "B17": {
+    "category": "MISSING_INFORMATION",
+    "description": "Payment adjusted because this service was not prescribed by a physician, not prescribed prior to delivery, the prescription is incomplete, or the prescription is not current.",
+    "note": "DEACTIVATED 02/01/2006 and not valid on current claims. X12 names no replacement code. Bundled four distinct order defects; split into codes 173, 174, 175 and 176."
+  },
+  "B18": {
+    "category": "CODING",
+    "description": "This procedure code and modifier were invalid on the date of service.",
+    "note": "DEACTIVATED 03/01/2009 and not valid on current claims. X12 names no replacement code. Split into codes 181 and 182."
+  },
+  "B19": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "Claim/service adjusted because of the finding of a Review Organization.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code. The underlying finding is usually clinical; see code 216, which carries the same ambiguity."
+  },
+  "B20": {
+    "category": "CODING",
+    "description": "Procedure/service was partially or fully furnished by another provider.",
+    "note": "Can present as a duplicate when two providers bill the same service; verify who performed what before appealing."
+  },
+  "B21": {
+    "category": "CODING",
+    "description": "The charges were reduced because the service/care was partially furnished by another physician.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. X12 names no replacement code."
+  },
+  "B22": {
+    "category": "OTHER",
+    "description": "This payment is adjusted based on the diagnosis.",
+    "note": "A payment adjustment driven by diagnosis rather than a denial; not the same as the diagnosis-inconsistency codes."
+  },
+  "B23": {
+    "category": "OTHER",
+    "description": "Procedure billed is not authorized per your Clinical Laboratory Improvement Amendment (CLIA) proficiency test.",
+    "note": "CLIA certification scope, so it is a lab certification issue rather than a prior authorization one despite the word 'authorized'."
+  },
+  "D1": {
+    "category": "MISSING_INFORMATION",
+    "description": "Claim/service denied. Level of subluxation is missing or inadequate.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. Use code 16 and remark codes if necessary."
+  },
+  "D2": {
+    "category": "MISSING_INFORMATION",
+    "description": "Claim lacks the name, strength, or dosage of the drug furnished.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. Use code 16 and remark codes if necessary."
+  },
+  "D3": {
+    "category": "MISSING_INFORMATION",
+    "description": "Claim/service denied because information to indicate if the patient owns the equipment that requires the part or supply was missing.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. Use code 16 and remark codes if necessary."
+  },
+  "D4": {
+    "category": "MISSING_INFORMATION",
+    "description": "Claim/service does not indicate the period of time for which this will be needed.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. Use code 16 and remark codes if necessary."
+  },
+  "D5": {
+    "category": "MISSING_INFORMATION",
+    "description": "Claim/service denied. Claim lacks individual lab codes included in the test.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. Use code 16 and remark codes if necessary."
+  },
+  "D6": {
+    "category": "MISSING_INFORMATION",
+    "description": "Claim/service denied. Claim did not include patient's medical record for the service.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. Use code 16 and remark codes if necessary."
+  },
+  "D7": {
+    "category": "MISSING_INFORMATION",
+    "description": "Claim/service denied. Claim lacks date of patient's most recent physician visit.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. Use code 16 and remark codes if necessary."
+  },
+  "D8": {
+    "category": "MISSING_INFORMATION",
+    "description": "Claim/service denied. Claim lacks indicator that 'x-ray is available for review.'",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. Use code 16 and remark codes if necessary."
+  },
+  "D9": {
+    "category": "MISSING_INFORMATION",
+    "description": "Claim/service denied. Claim lacks invoice or statement certifying the actual cost of the lens, less discounts or the type of intraocular lens used.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. Use code 16 and remark codes if necessary."
+  },
+  "D10": {
+    "category": "MISSING_INFORMATION",
+    "description": "Claim/service denied. Completed physician financial relationship form not on file.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. Use code 17."
+  },
+  "D11": {
+    "category": "MISSING_INFORMATION",
+    "description": "Claim lacks completed pacemaker registration form.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. Use code 17."
+  },
+  "D12": {
+    "category": "MISSING_INFORMATION",
+    "description": "Claim/service denied. Claim does not identify who performed the purchased diagnostic test or the amount you were charged for the test.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. Use code 17."
+  },
+  "D13": {
+    "category": "OTHER",
+    "description": "Claim/service denied. Performed by a facility/supplier in which the ordering/referring physician has a financial interest.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. Use code 17. A self-referral prohibition rather than a documentation gap; see code 213."
+  },
+  "D14": {
+    "category": "MISSING_INFORMATION",
+    "description": "Claim lacks indication that plan of treatment is on file.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. Use code 17."
+  },
+  "D15": {
+    "category": "MISSING_INFORMATION",
+    "description": "Claim lacks indication that service was supervised or evaluated by a physician.",
+    "note": "DEACTIVATED 10/16/2003 and not valid on current claims. Use code 17."
+  },
+  "D16": {
+    "category": "MISSING_INFORMATION",
+    "description": "Claim lacks prior payer payment information.",
+    "note": "DEACTIVATED 06/30/2007 and not valid on current claims. Use code 16 with remark code N4."
+  },
+  "D17": {
+    "category": "MISSING_INFORMATION",
+    "description": "Claim/Service has invalid non-covered days.",
+    "note": "DEACTIVATED 06/30/2007 and not valid on current claims. Use code 16 with the appropriate claim payment remark code."
+  },
+  "D18": {
+    "category": "MISSING_INFORMATION",
+    "description": "Claim/Service has missing diagnosis information.",
+    "note": "DEACTIVATED 06/30/2007 and not valid on current claims. Use code 16 with the appropriate claim payment remark code."
+  },
+  "D19": {
+    "category": "MISSING_INFORMATION",
+    "description": "Claim/Service lacks Physician/Operative or other supporting documentation",
+    "note": "DEACTIVATED 06/30/2007 and not valid on current claims. Use code 16 with the appropriate claim payment remark code."
+  },
+  "D20": {
+    "category": "MISSING_INFORMATION",
+    "description": "Claim/Service missing service/product information.",
+    "note": "DEACTIVATED 06/30/2007 and not valid on current claims. Use code 16 with the appropriate claim payment remark code."
+  },
+  "D21": {
+    "category": "MISSING_INFORMATION",
+    "description": "This (these) diagnosis(es) is (are) missing or are invalid",
+    "note": "DEACTIVATED 06/30/2007 and not valid on current claims. X12 names no replacement code. An invalid diagnosis is a coding correction while a missing one is a data gap; the code covers both."
+  },
+  "D22": {
+    "category": "OTHER",
+    "description": "Reimbursement was adjusted for the reasons to be provided in separate correspondence.",
+    "note": "DEACTIVATED 01/01/2009 and not valid on current claims. X12 names no replacement code. Carries no reason of its own; the explanation arrives outside the remittance."
+  },
+  "D23": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "This dual eligible patient is covered by Medicare Part D per Medicare Retro-Eligibility.",
+    "note": "DEACTIVATED 01/01/2012 and not valid on current claims. X12 names no replacement code. Wrong payer determined retroactively; rebill Part D."
+  },
+  "P1": {
+    "category": "OTHER",
+    "description": "State-mandated Requirement for Property and Casualty, see Claim Payment Remarks Code for specific explanation.",
+    "note": "Carries no reason of its own; the remarks code holds the actual explanation."
+  },
+  "P2": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Not a work related injury/illness and thus not the liability of the workers' compensation carrier",
+    "note": "Wrong-payer routing; rebill the patient's health plan. Replaces deactivated code 191."
+  },
+  "P3": {
+    "category": "OTHER",
+    "description": "Workers' Compensation case settled. Patient is responsible for amount of this claim/service through WC 'Medicare set aside arrangement' or other agreement.",
+    "note": "Balance moves to the patient under the settlement rather than being denied."
+  },
+  "P4": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Workers' Compensation claim adjudicated as non-compensable. This Payer not liable for claim or service/treatment.",
+    "note": "Wrong-payer routing; bill the health plan or responsible party. Replaces deactivated code 214."
+  },
+  "P5": {
+    "category": "OTHER",
+    "description": "Based on payer reasonable and customary fees."
+  },
+  "P6": {
+    "category": "COVERAGE_TERMINATED",
+    "description": "Based on entitlement to benefits.",
+    "note": "An entitlement/eligibility determination; verify the compensable claim before rebilling. Replaces deactivated code 218."
+  },
+  "P7": {
+    "category": "CODING",
+    "description": "The applicable fee schedule/fee database does not contain the billed code.",
+    "note": "Resubmit with a code carried on the jurisdiction fee schedule. Replaces deactivated code 220."
+  },
+  "P8": {
+    "category": "OTHER",
+    "description": "Claim is under investigation.",
+    "note": "Replaces deactivated code 221."
+  },
+  "P9": {
+    "category": "CODING",
+    "description": "No available or correlating CPT/HCPCS code to describe this service.",
+    "note": "Replaces deactivated code 230."
+  },
+  "P10": {
+    "category": "OTHER",
+    "description": "Payment reduced to zero due to litigation.",
+    "note": "Replaces deactivated code 244."
+  },
+  "P11": {
+    "category": "OTHER",
+    "description": "The disposition of the related Property & Casualty claim (injury or illness) is pending due to litigation.",
+    "note": "Replaces deactivated code 255."
+  },
+  "P12": {
+    "category": "OTHER",
+    "description": "Workers' compensation jurisdictional fee schedule adjustment.",
+    "note": "Replaces deactivated code W1."
+  },
+  "P13": {
+    "category": "OTHER",
+    "description": "Payment reduced or denied based on workers' compensation jurisdictional regulations or payment policies, use only if no other code is applicable.",
+    "note": "An explicit catch-all for workers' compensation; the real reason is not encoded here. Replaces deactivated code W2."
+  },
+  "P14": {
+    "category": "CODING",
+    "description": "The Benefit for this Service is included in the payment/allowance for another service/procedure that has been performed on the same day.",
+    "note": "Bundling denial, the Property and Casualty counterpart of code 97. Replaces deactivated code W3."
+  },
+  "P15": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "Workers' Compensation Medical Treatment Guideline Adjustment.",
+    "note": "Treatment-guideline failure; appeal with clinical documentation. Replaces deactivated code W4."
+  },
+  "P16": {
+    "category": "OTHER",
+    "description": "Medical provider not authorized/certified to provide treatment to injured workers in this jurisdiction.",
+    "note": "Provider authorization in the workers' compensation sense (jurisdictional certification), not a prior authorization on the service. Replaces deactivated code W5."
+  },
+  "P17": {
+    "category": "PRIOR_AUTH",
+    "description": "Referral not authorized by attending physician per regulatory requirement.",
+    "note": "A referral requirement rather than a precertification. Replaces deactivated code W6."
+  },
+  "P18": {
+    "category": "CODING",
+    "description": "Procedure is not listed in the jurisdiction fee schedule. An allowance has been made for a comparable service.",
+    "note": "Paid at a comparable service's rate rather than denied; verify the substituted allowance. Replaces deactivated code W7."
+  },
+  "P19": {
+    "category": "OTHER",
+    "description": "Procedure has a relative value of zero in the jurisdiction fee schedule, therefore no payment is due.",
+    "note": "Replaces deactivated code W8."
+  },
+  "P20": {
+    "category": "OTHER",
+    "description": "Service not paid under jurisdiction allowed outpatient facility fee schedule.",
+    "note": "Replaces deactivated code W9."
+  },
+  "P21": {
+    "category": "OTHER",
+    "description": "Payment denied based on the Medical Payments Coverage (MPC) and/or Personal Injury Protection (PIP) Benefits jurisdictional regulations, or payment policies.",
+    "note": "A jurisdictional catch-all denial; the real reason is not encoded here. Replaces deactivated code Y1."
+  },
+  "P22": {
+    "category": "OTHER",
+    "description": "Payment adjusted based on the Medical Payments Coverage (MPC) and/or Personal Injury Protection (PIP) Benefits jurisdictional regulations, or payment policies.",
+    "note": "Replaces deactivated code Y2."
+  },
+  "P23": {
+    "category": "OTHER",
+    "description": "Medical Payments Coverage (MPC) or Personal Injury Protection (PIP) Benefits jurisdictional fee schedule adjustment.",
+    "note": "Replaces deactivated code Y3."
+  },
+  "P24": {
+    "category": "OTHER",
+    "description": "Payment adjusted based on Preferred Provider Organization (PPO)."
+  },
+  "P25": {
+    "category": "OTHER",
+    "description": "Payment adjusted based on Medical Provider Network (MPN)."
+  },
+  "P26": {
+    "category": "OTHER",
+    "description": "Payment adjusted based on Voluntary Provider network (VPN)."
+  },
+  "P27": {
+    "category": "OTHER",
+    "description": "Payment denied based on the Liability Coverage Benefits jurisdictional regulations and/or payment policies.",
+    "note": "A jurisdictional catch-all denial; the real reason is not encoded here."
+  },
+  "P28": {
+    "category": "OTHER",
+    "description": "Payment adjusted based on the Liability Coverage Benefits jurisdictional regulations and/or payment policies."
+  },
+  "P29": {
+    "category": "OTHER",
+    "description": "Liability Benefits jurisdictional fee schedule adjustment."
+  },
+  "P30": {
+    "category": "MISSING_INFORMATION",
+    "description": "Payment denied for exacerbation when supporting documentation was not complete.",
+    "note": "Curable by supplying the documentation, unlike code P31."
+  },
+  "P31": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "Payment denied for exacerbation when treatment exceeds time allowed.",
+    "note": "A duration limit on treatment; appeal with clinical justification."
+  },
+  "P32": {
+    "category": "OTHER",
+    "description": "Payment adjusted due to Apportionment."
+  },
+  "W1": {
+    "category": "OTHER",
+    "description": "Workers' compensation jurisdictional fee schedule adjustment.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P12."
+  },
+  "W2": {
+    "category": "OTHER",
+    "description": "Payment reduced or denied based on workers' compensation jurisdictional regulations or payment policies, use only if no other code is applicable.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P13. An explicit catch-all; the real reason is not encoded here."
+  },
+  "W3": {
+    "category": "CODING",
+    "description": "The Benefit for this Service is included in the payment/allowance for another service/procedure that has been performed on the same day.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P14. Bundling denial."
+  },
+  "W4": {
+    "category": "MEDICAL_NECESSITY",
+    "description": "Workers' Compensation Medical Treatment Guideline Adjustment.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P15."
+  },
+  "W5": {
+    "category": "OTHER",
+    "description": "Medical provider not authorized/certified to provide treatment to injured workers in this jurisdiction.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P16. Jurisdictional provider certification, not a prior authorization on the service."
+  },
+  "W6": {
+    "category": "PRIOR_AUTH",
+    "description": "Referral not authorized by attending physician per regulatory requirement.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P17. A referral requirement rather than a precertification."
+  },
+  "W7": {
+    "category": "CODING",
+    "description": "Procedure is not listed in the jurisdiction fee schedule. An allowance has been made for a comparable service.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P18."
+  },
+  "W8": {
+    "category": "OTHER",
+    "description": "Procedure has a relative value of zero in the jurisdiction fee schedule, therefore no payment is due.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P19."
+  },
+  "W9": {
+    "category": "OTHER",
+    "description": "Service not paid under jurisdiction allowed outpatient facility fee schedule.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P20."
+  },
+  "Y1": {
+    "category": "OTHER",
+    "description": "Payment denied based on Medical Payments Coverage (MPC) or Personal Injury Protection (PIP) Benefits jurisdictional regulations or payment policies, use only if no other code is applicable.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P21. A jurisdictional catch-all denial; the real reason is not encoded here."
+  },
+  "Y2": {
+    "category": "OTHER",
+    "description": "Payment adjusted based on Medical Payments Coverage (MPC) or Personal Injury Protection (PIP) Benefits jurisdictional regulations or payment policies, use only if no other code is applicable.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P22."
+  },
+  "Y3": {
+    "category": "OTHER",
+    "description": "Medical Payments Coverage (MPC) or Personal Injury Protection (PIP) Benefits jurisdictional fee schedule adjustment.",
+    "note": "DEACTIVATED 07/01/2014 and not valid on current claims. Use code P23."
+  }
+}
