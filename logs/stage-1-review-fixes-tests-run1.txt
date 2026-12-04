@@ -1,0 +1,133 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\GenAI\Insurance Denial RAG based Agent
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 91 items
+
+tests/test_claim_builder.py::test_new_patient_claim_is_schema_valid_and_round_trips PASSED [  1%]
+tests/test_claim_builder.py::test_same_spec_same_claim PASSED            [  2%]
+tests/test_claim_builder.py::test_unknown_payer_rejected PASSED          [  3%]
+tests/test_claim_builder.py::test_existing_patient_payer_is_locked PASSED [  4%]
+tests/test_claim_builder.py::test_patient_context_required_for_existing_patient PASSED [  5%]
+tests/test_claim_builder.py::test_timely_filing_extras PASSED            [  6%]
+tests/test_claim_builder.py::test_prior_auth_extras PASSED               [  7%]
+tests/test_claim_builder.py::test_missing_information_blanks_the_rarc_field[N290-ec_RendProvNPI] PASSED [  8%]
+tests/test_claim_builder.py::test_missing_information_blanks_the_rarc_field[M76-ec_PrincipalDiagnosis] PASSED [  9%]
+tests/test_claim_builder.py::test_unknown_rarc_noted_not_blanked PASSED  [ 10%]
+tests/test_claim_builder.py::test_duplicate_frequency PASSED             [ 12%]
+tests/test_claim_builder.py::test_existing_patient_defaults_come_from_their_record PASSED [ 13%]
+tests/test_claim_builder.py::test_received_date_follows_the_anchor_claim FAILED [ 14%]
+tests/test_claim_builder.py::test_carc18_build_is_received_after_every_stored_claim_it_could_duplicate PASSED [ 15%]
+tests/test_claim_builder.py::test_cigna_gap_build_spec_sees_the_patients_real_history PASSED [ 16%]
+tests/test_db.py::test_seeding_loads_every_generated_claim PASSED        [ 17%]
+tests/test_db.py::test_ground_truth_is_not_stored PASSED                 [ 18%]
+tests/test_db.py::test_indexes_exist PASSED                              [ 19%]
+tests/test_db.py::test_stored_fields_match_the_record PASSED             [ 20%]
+tests/test_db.py::test_blank_fields_become_null PASSED                   [ 21%]
+tests/test_db.py::test_main_carc_is_largest_adjustment PASSED            [ 23%]
+tests/test_db.py::test_was_paid_inferred_from_status_for_raw_claims PASSED [ 24%]
+tests/test_db.py::test_patient_claims_query PASSED                       [ 25%]
+tests/test_db.py::test_history_query_for_one_patient_returns_their_visits PASSED [ 26%]
+tests/test_db.py::test_history_query_matches_ground_truth_for_all_procedures PASSED [ 27%]
+tests/test_db.py::test_history_query_ignores_other_families_and_later_visits PASSED [ 28%]
+tests/test_db.py::test_find_claims_filters PASSED                        [ 29%]
+tests/test_db.py::test_load_patient_context PASSED                       [ 30%]
+tests/test_tables.py::test_every_json_code_loaded PASSED                 [ 31%]
+tests/test_tables.py::test_contractual_overrides_applied[131] PASSED     [ 32%]
+tests/test_tables.py::test_contractual_overrides_applied[139] PASSED     [ 34%]
+tests/test_tables.py::test_contractual_overrides_applied[147] PASSED     [ 35%]
+tests/test_tables.py::test_contractual_overrides_applied[222] PASSED     [ 36%]
+tests/test_tables.py::test_contractual_overrides_applied[271] PASSED     [ 37%]
+tests/test_tables.py::test_contractual_overrides_applied[281] PASSED     [ 38%]
+tests/test_tables.py::test_contractual_overrides_applied[308] PASSED     [ 39%]
+tests/test_tables.py::test_contractual_overrides_applied[41] PASSED      [ 40%]
+tests/test_tables.py::test_contractual_overrides_applied[42] PASSED      [ 41%]
+tests/test_tables.py::test_contractual_overrides_applied[45] PASSED      [ 42%]
+tests/test_tables.py::test_contractual_overrides_applied[A2] PASSED      [ 43%]
+tests/test_tables.py::test_known_codes[29-timely_filing] PASSED          [ 45%]
+tests/test_tables.py::test_known_codes[197-prior_auth] PASSED            [ 46%]
+tests/test_tables.py::test_known_codes[50-medical_necessity] PASSED      [ 47%]
+tests/test_tables.py::test_known_codes[16-missing_information] PASSED    [ 48%]
+tests/test_tables.py::test_known_codes[18-duplicate] PASSED              [ 49%]
+tests/test_tables.py::test_known_codes[4-coding_error] PASSED            [ 50%]
+tests/test_tables.py::test_known_codes[97-coding_error] PASSED           [ 51%]
+tests/test_tables.py::test_known_codes[27-patient_eligibility] PASSED    [ 52%]
+tests/test_tables.py::test_known_codes[96-non_covered] PASSED            [ 53%]
+tests/test_tables.py::test_known_codes[204-non_covered] PASSED           [ 54%]
+tests/test_tables.py::test_known_codes[1-other] PASSED                   [ 56%]
+tests/test_tables.py::test_unknown_code_is_other[9999] PASSED            [ 57%]
+tests/test_tables.py::test_unknown_code_is_other[ZZ] PASSED              [ 58%]
+tests/test_tables.py::test_unknown_code_is_other[] PASSED                [ 59%]
+tests/test_tables.py::test_unknown_code_is_other[  ] PASSED              [ 60%]
+tests/test_tables.py::test_unknown_code_is_other[N290] PASSED            [ 61%]
+tests/test_tables.py::test_code_normalisation PASSED                     [ 62%]
+tests/test_tables.py::test_every_json_category_has_a_mapping PASSED      [ 63%]
+tests/test_tables.py::test_ai_note_is_never_in_citable_text PASSED       [ 64%]
+tests/test_tables.py::test_carc_category_matches_ground_truth_for_every_generated_denial PASSED [ 65%]
+tests/test_tables.py::test_rarc_table PASSED                             [ 67%]
+tests/test_tables.py::test_split_rarcs PASSED                            [ 68%]
+tests/test_tables.py::test_procedure_families[27447-knee_replacement] PASSED [ 69%]
+tests/test_tables.py::test_procedure_families[27446-knee_replacement] PASSED [ 70%]
+tests/test_tables.py::test_procedure_families[27130-hip_replacement] PASSED [ 71%]
+tests/test_tables.py::test_procedure_families[27125-hip_replacement] PASSED [ 72%]
+tests/test_tables.py::test_procedure_families[27132-hip_replacement] PASSED [ 73%]
+tests/test_tables.py::test_procedure_families[72148-lumbar_mri] PASSED   [ 74%]
+tests/test_tables.py::test_procedure_families[72149-lumbar_mri] PASSED   [ 75%]
+tests/test_tables.py::test_procedure_families[72158-lumbar_mri] PASSED   [ 76%]
+tests/test_tables.py::test_codes_without_family_are_none[99213] PASSED   [ 78%]
+tests/test_tables.py::test_codes_without_family_are_none[99214] PASSED   [ 79%]
+tests/test_tables.py::test_codes_without_family_are_none[97110] PASSED   [ 80%]
+tests/test_tables.py::test_codes_without_family_are_none[97140] PASSED   [ 81%]
+tests/test_tables.py::test_codes_without_family_are_none[97161] PASSED   [ 82%]
+tests/test_tables.py::test_codes_without_family_are_none[20610] PASSED   [ 83%]
+tests/test_tables.py::test_codes_without_family_are_none[80053] PASSED   [ 84%]
+tests/test_tables.py::test_codes_without_family_are_none[36415] PASSED   [ 85%]
+tests/test_tables.py::test_codes_without_family_are_none[83036] PASSED   [ 86%]
+tests/test_tables.py::test_unknown_cpt PASSED                            [ 87%]
+tests/test_tables.py::test_procedure_and_diagnosis_text PASSED           [ 89%]
+tests/test_tables.py::test_tables_match_the_generator PASSED             [ 90%]
+tests/test_tables.py::test_every_cpt_in_the_data_is_in_the_table PASSED  [ 91%]
+tests/test_tables.py::test_payer_mapping PASSED                          [ 92%]
+tests/test_tables.py::test_every_payer_name_in_the_data_maps PASSED      [ 93%]
+tests/test_tables.py::test_every_category_is_routed PASSED               [ 94%]
+tests/test_tables.py::test_routing_table_matches_claude_md PASSED        [ 95%]
+tests/test_tables.py::test_every_template_is_defined_and_used PASSED     [ 96%]
+tests/test_tables.py::test_templates_render_without_placeholders_or_payer_names PASSED [ 97%]
+tests/test_tables.py::test_necessity_query_text PASSED                   [ 98%]
+tests/test_tables.py::test_settings_defaults_and_env_override PASSED     [100%]
+
+================================== FAILURES ===================================
+_________________ test_received_date_follows_the_anchor_claim _________________
+
+    def test_received_date_follows_the_anchor_claim():
+        """Reusing a stored claim's service date: the build is received 30 days after the stored claim."""
+        proc_day = date(2025, 6, 2)
+        ctx = PatientContext("MBR7", Payer.CIGNA, "Ravi", "Iyer", [
+            PastClaim("C3", "27447", "M17.12", proc_day, "5555555555", "6666666666", 31000.0, date(2025, 7, 20)),
+            # stored duplicate of C3: same date, received later -> it must be the anchor
+            PastClaim("C9", "27447", "M17.12", proc_day, "5555555555", "6666666666", 31000.0, date(2025, 8, 25)),
+        ])
+        built = build_claim(BuildSpec(patient_id="MBR7", payer="Cigna", cpt="27447", carc="18"), ctx)
+        assert built.edi_835["claim"]["pc_ReceivedDate"] == "2025-09-24"       # C9 received + 30
+        assert any("30 days after the existing claim C9" in n for n in built.notes)
+    
+        # Stored claim received early: service + 14 is already later, so it stays.
+        early = PatientContext("MBR7", Payer.CIGNA, "Ravi", "Iyer", [
+            PastClaim("C3", "27447", "M17.12", proc_day, "5555555555", "6666666666", 31000.0, proc_day)])
+        built = build_claim(BuildSpec(patient_id="MBR7", payer="Cigna", cpt="27447", carc="18"), early)
+>       assert built.edi_835["claim"]["pc_ReceivedDate"] == "2025-06-16"
+E       AssertionError: assert '2025-07-02' == '2025-06-16'
+E         
+E         - 2025-06-16
+E         + 2025-07-02
+
+tests\test_claim_builder.py:141: AssertionError
+=================================== PASSES ====================================
+__ test_carc18_build_is_received_after_every_stored_claim_it_could_duplicate __
+---------------------------- Captured stdout call -----------------------------
+CARC-18 builds on stored procedure claims: 454; old default (service + 14) received on/before a stored claim: 241; new default violations: 0
+======================== 1 failed, 90 passed in 1.87s =========================

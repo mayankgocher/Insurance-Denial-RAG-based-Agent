@@ -71,7 +71,7 @@ async def load_patient_context(session: AsyncSession, subscriber_id: str) -> Opt
         first_name=named.patient_first or "",
         last_name=named.patient_last or "",
         claims=[PastClaim(c.claim_id, c.cpt, c.principal_diagnosis, c.service_from,
-                          c.rendering_npi, c.billing_npi, c.amount) for c in claims],
+                          c.rendering_npi, c.billing_npi, c.amount, c.received_date) for c in claims],
     )
 
 

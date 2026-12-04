@@ -98,6 +98,7 @@ class PastClaim:
     rendering_npi: Optional[str]
     billing_npi: Optional[str]
     amount: float
+    received_date: Optional[date] = None
 
 
 @dataclass(frozen=True)
@@ -149,9 +150,7 @@ def build_claim(spec: BuildSpec, patient: Optional[PatientContext] = None) -> Bu
     anchor = _anchor_claim(past, cpt, family)
 
     service_date = spec.service_date or _default_service_date(past, family, anchor, notes)
-    received = spec.received_date or service_date + timedelta(days=DEFAULT_FILING_LAG_DAYS)
-    if spec.received_date is None:
-        notes.append(f"received date defaulted to {DEFAULT_FILING_LAG_DAYS} days after service")
+    received = spec.received_date or _default_received_date(service_date, anchor, notes)
     if received < service_date:
         raise ValueError("received date is before the service date")
 
@@ -236,15 +235,46 @@ def build_claim(spec: BuildSpec, patient: Optional[PatientContext] = None) -> Bu
 # ── defaults ──────────────────────────────────────────────────────────────
 
 def _anchor_claim(past: List[PastClaim], cpt: str, family: Optional[ProcedureFamily]) -> Optional[PastClaim]:
-    """Latest earlier claim with the same CPT; else, for a procedure, the latest in the same family."""
+    """
+    Latest earlier claim with the same CPT; else, for a procedure, the latest in the same family.
+
+    Among claims on the same service date the one received last wins. A stored
+    duplicate shares its original's service date but is received later, and
+    the received-date default below must come after every one of them.
+    """
+    def latest(c: PastClaim):
+        return (c.service_from, c.received_date or date.min, c.claim_id)
+
     same_cpt = [c for c in past if c.cpt == cpt and c.service_from]
     if same_cpt:
-        return max(same_cpt, key=lambda c: (c.service_from, c.claim_id))
+        return max(same_cpt, key=latest)
     if family:
         same_family = [c for c in past if c.cpt and family_for_cpt(c.cpt) == family and c.service_from]
         if same_family:
-            return max(same_family, key=lambda c: (c.service_from, c.claim_id))
+            return max(same_family, key=latest)
     return None
+
+
+ANCHOR_RECEIVED_GAP_DAYS = 30   # a built claim on an anchor's date arrives a month after the stored one
+
+
+def _default_received_date(service_date: date, anchor: Optional[PastClaim], notes: List[str]) -> date:
+    """
+    Normally service + 14 days. But when the build reuses a stored claim's
+    service date, the stored claim may itself have been received on or after
+    that day (it is often filed weeks later). A built claim received *before*
+    the stored one would make the duplicate check miss the original. So the
+    built claim is received at least 30 days after the stored one.
+    """
+    received = service_date + timedelta(days=DEFAULT_FILING_LAG_DAYS)
+    if anchor and anchor.received_date and anchor.service_from == service_date:
+        after_anchor = anchor.received_date + timedelta(days=ANCHOR_RECEIVED_GAP_DAYS)
+        if after_anchor > received:
+            notes.append(f"received date defaulted to {ANCHOR_RECEIVED_GAP_DAYS} days after the existing claim "
+                         f"{anchor.claim_id} was received ({anchor.received_date.isoformat()})")
+            return after_anchor
+    notes.append(f"received date defaulted to {DEFAULT_FILING_LAG_DAYS} days after service")
+    return received
 
 
 def _default_service_date(past: List[PastClaim], family: Optional[ProcedureFamily],

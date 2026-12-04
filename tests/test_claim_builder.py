@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 
@@ -120,6 +120,79 @@ def test_existing_patient_defaults_come_from_their_record():
     ctx2 = PatientContext("MBR7", Payer.CIGNA, "Ravi", "Iyer", ctx.claims[:2])
     built2 = build_claim(BuildSpec(patient_id="MBR7", payer="Cigna", cpt="27447", carc="50"), ctx2)
     assert _hdr(built2)["ec_ServiceDateFrom"] == "2025-03-10"
+
+
+def test_received_date_follows_the_anchor_claim():
+    """Reusing a stored claim's service date: the build is received 30 days after the stored claim."""
+    proc_day = date(2025, 6, 2)
+    ctx = PatientContext("MBR7", Payer.CIGNA, "Ravi", "Iyer", [
+        PastClaim("C3", "27447", "M17.12", proc_day, "5555555555", "6666666666", 31000.0, date(2025, 7, 20)),
+        # stored duplicate of C3: same date, received later -> it must be the anchor
+        PastClaim("C9", "27447", "M17.12", proc_day, "5555555555", "6666666666", 31000.0, date(2025, 8, 25)),
+    ])
+    built = build_claim(BuildSpec(patient_id="MBR7", payer="Cigna", cpt="27447", carc="18"), ctx)
+    assert built.edi_835["claim"]["pc_ReceivedDate"] == "2025-09-24"       # C9 received + 30
+    assert any("30 days after the existing claim C9" in n for n in built.notes)
+
+    # Anchor with no known received date: nothing to stay after, plain service + 14.
+    unknown = PatientContext("MBR7", Payer.CIGNA, "Ravi", "Iyer", [
+        PastClaim("C3", "27447", "M17.12", proc_day, "5555555555", "6666666666", 31000.0)])
+    built = build_claim(BuildSpec(patient_id="MBR7", payer="Cigna", cpt="27447", carc="18"), unknown)
+    assert built.edi_835["claim"]["pc_ReceivedDate"] == "2025-06-16"
+
+    # An explicit received date always wins.
+    built = build_claim(BuildSpec(patient_id="MBR7", payer="Cigna", cpt="27447", carc="18",
+                                  received_date=date(2025, 6, 10)), ctx)
+    assert built.edi_835["claim"]["pc_ReceivedDate"] == "2025-06-10"
+
+    # A different service date is not a reuse of the anchor: plain service + 14.
+    built = build_claim(BuildSpec(patient_id="MBR7", payer="Cigna", cpt="27447", carc="18",
+                                  service_date=date(2025, 10, 1)), ctx)
+    assert built.edi_835["claim"]["pc_ReceivedDate"] == "2025-10-15"
+
+
+async def test_carc18_build_is_received_after_every_stored_claim_it_could_duplicate(seeded_db_url):
+    """
+    Review finding: for every patient with a stored procedure claim, a CARC-18
+    build (which reuses that claim's service date) must be received strictly
+    after every stored claim with the same subscriber + CPT + service date.
+    Otherwise the duplicate check (stage 2), which looks for an earlier claim
+    received earlier, would miss the original.
+    """
+    from sqlalchemy import select
+
+    from app.core.procedures import PROCEDURES
+    from app.db.models import Claim
+
+    family_cpts = sorted(c for c, p in PROCEDURES.items() if p.family)
+    engine = make_engine(seeded_db_url)
+    builds = old_rule_misses = 0
+    bad = []
+    try:
+        async with make_session_factory(engine)() as session:
+            pairs = (await session.execute(
+                select(Claim.subscriber_id, Claim.cpt).where(Claim.cpt.in_(family_cpts))
+                .distinct().order_by(Claim.subscriber_id, Claim.cpt))).all()
+            for sub, cpt in pairs:
+                ctx = await queries.load_patient_context(session, sub)
+                built = build_claim(BuildSpec(patient_id=sub, payer=ctx.payer.value, cpt=cpt, carc="18"), ctx)
+                row = claim_row(built.edi_835, built.edi_837)
+                stored = [c.received_date for c in ctx.claims
+                          if c.cpt == cpt and c.service_from == row["service_from"]]
+                builds += 1
+                assert stored, (sub, cpt)            # the build did reuse a stored claim's date
+                if row["service_from"] + timedelta(days=14) <= max(stored):
+                    old_rule_misses += 1             # what the old default (service + 14) would have got wrong
+                if not row["received_date"] > max(stored):
+                    bad.append((sub, cpt, row["received_date"], max(stored)))
+    finally:
+        await engine.dispose()
+
+    print(f"CARC-18 builds on stored procedure claims: {builds}; "
+          f"old default (service + 14) received on/before a stored claim: {old_rule_misses}; "
+          f"new default violations: {len(bad)}")
+    assert builds > 0
+    assert bad == []
 
 
 def _pair(built):

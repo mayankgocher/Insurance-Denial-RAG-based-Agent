@@ -115,3 +115,34 @@ Builder defaults: service date = the patient's existing claim for that procedure
 - The week arithmetic (`conservative_weeks`, `formal_pt_weeks`) and the verdicts are stage 2. The tests recompute weeks only to prove the query returns the right rows.
 - `GET /patients` needs a "procedure families with history" summary per patient. The query will be written with the API in stage 5.
 - The builder requires one of the four in-corpus payers. Raw claims from other payers are still accepted by `extract.claim_row` (payer key = NULL).
+
+---
+
+## Stage 1 — Review fixes
+
+**Finding (from review):** the builder set `received = service + 14 days`. When a build reuses a stored claim's service date (the "anchor"), that stored claim was often received on or after the built claim's date. The stage-2 duplicate check looks for an earlier claim *received earlier*, so it would miss the original and wrongly return `probable_payer_error` for a CARC-18 build.
+
+### Built
+- `app/core/claim_builder.py`:
+  - `PastClaim` gains `received_date`.
+  - New `_default_received_date`: when the build's service date equals the anchor's and no received date is given, received = the later of (service + 14) and (anchor received + 30). The default used is recorded in `notes`.
+  - `_anchor_claim` breaks ties on the same service date by the latest received date, so a stored duplicate copy (same date, received later than its original) becomes the anchor and the build lands after both.
+- `app/db/queries.py` — `load_patient_context` loads `received_date`.
+- `tests/test_claim_builder.py`:
+  - `test_received_date_follows_the_anchor_claim` (unit): anchor + 30, the duplicate tie-break, no received date on the anchor, an explicit date wins, and a different service date does not trigger the rule.
+  - `test_carc18_build_is_received_after_every_stored_claim_it_could_duplicate` (whole dataset): builds a CARC-18 claim for every (patient, procedure CPT) pair and asserts its received date is strictly after every stored claim with the same subscriber + CPT + service date.
+
+### Deviations from CLAUDE.md / the review request
+| What changed | Why | Evidence |
+|---|---|---|
+| The anchor rule applies only when the build's service date **equals** the anchor's, not whenever an anchor exists | The finding is about a build that reuses the stored claim's date. With an explicit, different service date the build cannot duplicate the anchor, and pushing its received date after the anchor's would distort days-to-file for a timely-filing build | unit test's last case |
+| Tie-break by received date in `_anchor_claim` (not asked for) | Without it the anchor could be the earlier of two same-date claims, and the build could still land before the later one | unit test (C3/C9 case) |
+
+### Test results
+- **91 passed, 0 skipped, 0 failed** — `logs/stage-1-review-fixes-tests.txt` (run with `-rP`, so the dataset-wide test's printed counts are included)
+- Dataset-wide test: **454 CARC-18 builds, 0 violations.** Under the old default, 241 of these 454 would have been received on or before a stored claim.
+- Earlier run, kept as evidence: 90 passed, 1 failed — `logs/stage-1-review-fixes-tests-run1.txt`. The bug was in my new unit test. It expected "service + 14" for an anchor received on its service date, but anchor + 30 is always later in that case. I replaced that case with an anchor that has no received date.
+- Count reconciliation with the review's "191 of 355": 355 is the number of distinct patients with a procedure claim. The test iterates over 454 distinct (patient, CPT) pairs (462 procedure claims, including stored duplicates), which covers every patient — `logs/stage-1-review-fixes-counts.txt`
+
+### Not done / open questions
+- None for this fix. The duplicate check itself is stage 2.

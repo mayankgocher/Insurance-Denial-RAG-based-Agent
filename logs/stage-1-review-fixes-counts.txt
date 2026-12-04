@@ -1,0 +1,8 @@
+﻿procedure-CPT claims (incl. stored duplicates): 462 old-rule misses: 247
+distinct (patient, CPT) pairs: 454
+distinct patients: 355
+  Aetna: claims=109 misses=64
+  Cigna: claims=104 misses=55
+  Medicare Part B: claims=102 misses=50
+  UnitedHealthcare: claims=147 misses=78
+commercial only: 360 misses: 197
