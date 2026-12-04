@@ -1,0 +1,57 @@
+﻿{
+  "claims": 6095,
+  "patients": 400,
+  "denied": 878,
+  "denial_rate": 0.144,
+  "by_payer": {
+    "Cigna": 1402,
+    "Medicare Part B": 1358,
+    "UnitedHealthcare": 1929,
+    "Aetna": 1406
+  },
+  "denials_by_carc": {
+    "16": 161,
+    "197": 150,
+    "18": 155,
+    "4": 44,
+    "27": 41,
+    "50": 80,
+    "29": 219,
+    "204": 6,
+    "97": 16,
+    "96": 6
+  },
+  "denials_by_scenario": {
+    "missing_field": 141,
+    "auth_never_obtained": 104,
+    "no_prior_claim_flagged_duplicate": 20,
+    "modifier_inconsistent": 44,
+    "coverage_terminated": 41,
+    "auth_obtained_not_transmitted": 30,
+    "necessity_criteria_not_met": 66,
+    "necessity_criteria_met": 14,
+    "on_time_denied_anyway": 27,
+    "replacement_flagged_duplicate": 31,
+    "exact_duplicate": 104,
+    "field_present_denied_anyway": 20,
+    "plan_exclusion": 12,
+    "late_no_delay_reason": 146,
+    "late_with_delay_reason": 46,
+    "bundled_service": 16,
+    "auth_on_claim_denied_anyway": 16
+  },
+  "expected_verdicts": {
+    "valid_denial": 473,
+    "probable_payer_error": 109,
+    "needs_human_review": 296
+  },
+  "outcomes": {
+    "paid": 5217,
+    "written_off": 492,
+    "recovered": 252,
+    "pending": 134
+  }
+}
+
+Wrote 6095 claims to data/synthetic_claims.json
+EXIT: 0

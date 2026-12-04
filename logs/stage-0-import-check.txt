@@ -1,0 +1,12 @@
+﻿.\.venv\Scripts\python.exe : D:\Projects\GenAI\Insurance Denial RAG based 
+Agent\.venv\Lib\site-packages\fitz\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in 
+future. Use `import pymupdf` instead.
+At line:1 char:487
++ ... ample .env; .\.venv\Scripts\python.exe -c "import torch, fitz, chroma ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\Projects\Gen...mupdf` instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(
+torch 2.15.0+cpu cuda False
+imports ok
