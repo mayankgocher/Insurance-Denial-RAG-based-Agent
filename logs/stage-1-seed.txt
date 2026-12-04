@@ -1,0 +1,10 @@
+﻿Read 6095 records from data\synthetic_claims.json
+Database: sqlite+aiosqlite:///./denials.db
+Rows in claims table: 6095
+Distinct patients:    400
+Denied claims:        878
+By payer:   AETNA=1406, CIGNA=1402, MEDICARE=1358, UHC=1929
+By outcome: paid=5217, pending=134, recovered=252, written_off=492
+ground_truth column present: False
+OK: every generated claim was loaded.
+EXIT: 0

@@ -61,3 +61,57 @@ Shell: Windows PowerShell 5.1.26100, so logs are written with
 - `LLM_API_KEY` / `LLM_MODEL` in `.env`: user to fill in.
 - `import fitz` prints a FutureWarning (PyMuPDF 2.2 deprecates the `fitz` name). Stage 3 parsers should use `import pymupdf`.
 - The embedding/reranker model downloads have not happened yet; they will happen on first use in stage 3.
+
+---
+
+## Stage 1 — Foundation
+
+### Built
+- `app/core/config.py` — pydantic-settings `Settings` read from `.env`; empty LLM defaults so offline code runs without a key
+- `app/core/enums.py` — `DenialCategory`, `Verdict`, `Payer`, `DocType`, `ProcedureFamily`
+- `app/core/carc.py` — CARC table from `corpus/carc_denial_categories.json`: JSON→enum mapping, the 11 `contractual` overrides, unknown code → `other`, code normalisation (`"029"`→`29`, `"a2"`→`A2`). The AI-written `note` is kept only as `internal_note` and is excluded from `citable_text()`
+- `app/core/rarc.py` — RARC table (N290 → `ec_RendProvNPI`, M76 → `ec_PrincipalDiagnosis`), remark-string splitter
+- `app/core/procedures.py` — CPT → family + our own plain text, diagnosis families and text, conservative-care and formal-PT CPT sets
+- `app/core/payers.py` — payer name → key (case-insensitive; unknown payer → None)
+- `app/core/routing.py` — the 11 query templates and the category → (doc_type, template) routing table; `render_query`
+- `app/core/claim_builder.py` — `BuildSpec` → schema-valid 835 + 837 for `/analysis/build`; pure function, deterministic claim id `BLD-…`; defaults taken from the patient's own record (see below)
+- `app/db/models.py` — `claims` table (flat columns + raw 835/837 JSON; indexes on subscriber_id, payer, carc, cpt). **No ground_truth column**
+- `app/db/extract.py` — 835/837 → row values (validates against the EDI models; `""` → NULL; main CARC = largest adjustment)
+- `app/db/queries.py` — `get_claim`, `get_patient_claims`, `get_conservative_history` (§8 definition), `load_patient_context` (for the builder), `find_claims`
+- `app/db/session.py`, `app/db/seed.py` — async engine/session, table creation, batch insert
+- `scripts/seed_db.py` — loads `data/synthetic_claims.json` into `DATABASE_URL`, prints counts, fails if row count ≠ record count
+- `scripts/show_history.py` — prints one patient's claims and the conservative-care history the medical-necessity check will see
+- `pytest.ini` — `live` marker, skipped by default (`-m "not live"`); asyncio auto mode
+- `tests/test_tables.py`, `tests/test_db.py`, `tests/test_claim_builder.py`, `tests/conftest.py` (dataset generated in-process with seed 42, seeded into a temp SQLite file)
+
+Builder defaults: service date = the patient's existing claim for that procedure (else one week after the last related conservative visit, else 2026-10-01). Diagnosis = the patient's latest diagnosis in the family. Received date = service + 14 days. Authorization is assumed present for a commercial-payer procedure denied for another reason and absent otherwise. Every default used is listed in `BuiltClaim.notes` so the UI can show it.
+
+### Deviations from CLAUDE.md
+| What changed | Why | Evidence |
+|---|---|---|
+| `requirements.txt`: `sqlalchemy>=2.0` → `sqlalchemy[asyncio]>=2.0`; lock file gains `greenlet==3.5.6` | SQLAlchemy 2.1.9 no longer installs `greenlet`, which its asyncio extension needs; the first test run failed at import | `logs/stage-1-tests-run1.txt` line 17; install `logs/stage-1-pip-greenlet.txt` |
+| Builder extra `blank_rarc_field` (default true) for CARC 16, in addition to the RARC | With only a RARC, a built claim would always have the field populated, so a "missing field" case could never be built. Default = the field is empty, which is what the denial claims | `tests/test_claim_builder.py::test_missing_information_blanks_the_rarc_field` |
+| Added `scripts/show_history.py` (not in §14) | Gives the reviewer readable evidence for the history-query acceptance check | `logs/stage-1-history-query.txt` |
+
+### Test results
+- **89 passed, 0 skipped, 0 failed** — `logs/stage-1-tests.txt`
+- Earlier runs, kept as evidence:
+  - run 1: collection error, `greenlet` missing — `logs/stage-1-tests-run1.txt`
+  - run 2: 88 passed, 1 failed (`test_cigna_gap_build_spec_sees_the_patients_real_history`, lines 135–142). The bug was in the test. The chosen Cigna gap procedure claim had its diagnosis blanked by an M76 denial, so the builder (correctly) took the diagnosis from the patient's visits, but the test compared against the blank field. The assertion now checks that the built diagnosis is one of the patient's visit diagnoses — `logs/stage-1-tests-run2.txt`
+- Acceptance checks:
+  - Overrides applied: all 11 codes are `OTHER` in the JSON and `contractual` in the table (`test_contractual_overrides_applied`)
+  - Every category routed, and the table equals §6.6 exactly (`test_every_category_is_routed`, `test_routing_table_matches_claude_md`)
+  - Unknown code → other (`test_unknown_code_is_other`, 5 cases)
+  - Codes without a family → None (`test_codes_without_family_are_none`, 9 codes, plus unknown CPT)
+  - Seeding loads every generated claim: 6,095 rows, 400 patients, 878 denied, the same id set as the file (`test_seeding_loads_every_generated_claim`). Real database: `logs/stage-1-seed.txt`
+  - History query for one patient returns their visits (`test_history_query_for_one_patient_returns_their_visits`). Real database, patient MBR100000000: 11 knee visits, routine E78.5 claims excluded, 13 weeks / 6 formal-PT weeks = ground truth — `logs/stage-1-history-query.txt`
+- Extra checks beyond the acceptance list:
+  - CARC table reproduces `ground_truth.denial_category` for all 878 generated denials
+  - History query rows reproduce `conservative_weeks` and `formal_pt_weeks` for all 462 procedure claims
+  - Code tables equal the generator's own constants
+  - `ground_truth` is not stored in any column or in the raw JSON
+
+### Not done / open questions
+- The week arithmetic (`conservative_weeks`, `formal_pt_weeks`) and the verdicts are stage 2. The tests recompute weeks only to prove the query returns the right rows.
+- `GET /patients` needs a "procedure families with history" summary per patient. The query will be written with the API in stage 5.
+- The builder requires one of the four in-corpus payers. Raw claims from other payers are still accepted by `extract.claim_row` (payer key = NULL).

@@ -9,7 +9,7 @@ pydantic>=2.6
 pydantic-settings>=2.2
 
 # Database
-sqlalchemy>=2.0
+sqlalchemy[asyncio]>=2.0         # [asyncio] pulls in greenlet; SQLAlchemy 2.1 no longer installs it by default
 aiosqlite>=0.20
 
 # Retrieval

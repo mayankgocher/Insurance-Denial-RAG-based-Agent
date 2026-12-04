@@ -1,0 +1,142 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\GenAI\Insurance Denial RAG based Agent
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 89 items
+
+tests/test_claim_builder.py::test_new_patient_claim_is_schema_valid_and_round_trips PASSED [  1%]
+tests/test_claim_builder.py::test_same_spec_same_claim PASSED            [  2%]
+tests/test_claim_builder.py::test_unknown_payer_rejected PASSED          [  3%]
+tests/test_claim_builder.py::test_existing_patient_payer_is_locked PASSED [  4%]
+tests/test_claim_builder.py::test_patient_context_required_for_existing_patient PASSED [  5%]
+tests/test_claim_builder.py::test_timely_filing_extras PASSED            [  6%]
+tests/test_claim_builder.py::test_prior_auth_extras PASSED               [  7%]
+tests/test_claim_builder.py::test_missing_information_blanks_the_rarc_field[N290-ec_RendProvNPI] PASSED [  8%]
+tests/test_claim_builder.py::test_missing_information_blanks_the_rarc_field[M76-ec_PrincipalDiagnosis] PASSED [ 10%]
+tests/test_claim_builder.py::test_unknown_rarc_noted_not_blanked PASSED  [ 11%]
+tests/test_claim_builder.py::test_duplicate_frequency PASSED             [ 12%]
+tests/test_claim_builder.py::test_existing_patient_defaults_come_from_their_record PASSED [ 13%]
+tests/test_claim_builder.py::test_cigna_gap_build_spec_sees_the_patients_real_history FAILED [ 14%]
+tests/test_db.py::test_seeding_loads_every_generated_claim PASSED        [ 15%]
+tests/test_db.py::test_ground_truth_is_not_stored PASSED                 [ 16%]
+tests/test_db.py::test_indexes_exist PASSED                              [ 17%]
+tests/test_db.py::test_stored_fields_match_the_record PASSED             [ 19%]
+tests/test_db.py::test_blank_fields_become_null PASSED                   [ 20%]
+tests/test_db.py::test_main_carc_is_largest_adjustment PASSED            [ 21%]
+tests/test_db.py::test_was_paid_inferred_from_status_for_raw_claims PASSED [ 22%]
+tests/test_db.py::test_patient_claims_query PASSED                       [ 23%]
+tests/test_db.py::test_history_query_for_one_patient_returns_their_visits PASSED [ 24%]
+tests/test_db.py::test_history_query_matches_ground_truth_for_all_procedures PASSED [ 25%]
+tests/test_db.py::test_history_query_ignores_other_families_and_later_visits PASSED [ 26%]
+tests/test_db.py::test_find_claims_filters PASSED                        [ 28%]
+tests/test_db.py::test_load_patient_context PASSED                       [ 29%]
+tests/test_tables.py::test_every_json_code_loaded PASSED                 [ 30%]
+tests/test_tables.py::test_contractual_overrides_applied[131] PASSED     [ 31%]
+tests/test_tables.py::test_contractual_overrides_applied[139] PASSED     [ 32%]
+tests/test_tables.py::test_contractual_overrides_applied[147] PASSED     [ 33%]
+tests/test_tables.py::test_contractual_overrides_applied[222] PASSED     [ 34%]
+tests/test_tables.py::test_contractual_overrides_applied[271] PASSED     [ 35%]
+tests/test_tables.py::test_contractual_overrides_applied[281] PASSED     [ 37%]
+tests/test_tables.py::test_contractual_overrides_applied[308] PASSED     [ 38%]
+tests/test_tables.py::test_contractual_overrides_applied[41] PASSED      [ 39%]
+tests/test_tables.py::test_contractual_overrides_applied[42] PASSED      [ 40%]
+tests/test_tables.py::test_contractual_overrides_applied[45] PASSED      [ 41%]
+tests/test_tables.py::test_contractual_overrides_applied[A2] PASSED      [ 42%]
+tests/test_tables.py::test_known_codes[29-timely_filing] PASSED          [ 43%]
+tests/test_tables.py::test_known_codes[197-prior_auth] PASSED            [ 44%]
+tests/test_tables.py::test_known_codes[50-medical_necessity] PASSED      [ 46%]
+tests/test_tables.py::test_known_codes[16-missing_information] PASSED    [ 47%]
+tests/test_tables.py::test_known_codes[18-duplicate] PASSED              [ 48%]
+tests/test_tables.py::test_known_codes[4-coding_error] PASSED            [ 49%]
+tests/test_tables.py::test_known_codes[97-coding_error] PASSED           [ 50%]
+tests/test_tables.py::test_known_codes[27-patient_eligibility] PASSED    [ 51%]
+tests/test_tables.py::test_known_codes[96-non_covered] PASSED            [ 52%]
+tests/test_tables.py::test_known_codes[204-non_covered] PASSED           [ 53%]
+tests/test_tables.py::test_known_codes[1-other] PASSED                   [ 55%]
+tests/test_tables.py::test_unknown_code_is_other[9999] PASSED            [ 56%]
+tests/test_tables.py::test_unknown_code_is_other[ZZ] PASSED              [ 57%]
+tests/test_tables.py::test_unknown_code_is_other[] PASSED                [ 58%]
+tests/test_tables.py::test_unknown_code_is_other[  ] PASSED              [ 59%]
+tests/test_tables.py::test_unknown_code_is_other[N290] PASSED            [ 60%]
+tests/test_tables.py::test_code_normalisation PASSED                     [ 61%]
+tests/test_tables.py::test_every_json_category_has_a_mapping PASSED      [ 62%]
+tests/test_tables.py::test_ai_note_is_never_in_citable_text PASSED       [ 64%]
+tests/test_tables.py::test_carc_category_matches_ground_truth_for_every_generated_denial PASSED [ 65%]
+tests/test_tables.py::test_rarc_table PASSED                             [ 66%]
+tests/test_tables.py::test_split_rarcs PASSED                            [ 67%]
+tests/test_tables.py::test_procedure_families[27447-knee_replacement] PASSED [ 68%]
+tests/test_tables.py::test_procedure_families[27446-knee_replacement] PASSED [ 69%]
+tests/test_tables.py::test_procedure_families[27130-hip_replacement] PASSED [ 70%]
+tests/test_tables.py::test_procedure_families[27125-hip_replacement] PASSED [ 71%]
+tests/test_tables.py::test_procedure_families[27132-hip_replacement] PASSED [ 73%]
+tests/test_tables.py::test_procedure_families[72148-lumbar_mri] PASSED   [ 74%]
+tests/test_tables.py::test_procedure_families[72149-lumbar_mri] PASSED   [ 75%]
+tests/test_tables.py::test_procedure_families[72158-lumbar_mri] PASSED   [ 76%]
+tests/test_tables.py::test_codes_without_family_are_none[99213] PASSED   [ 77%]
+tests/test_tables.py::test_codes_without_family_are_none[99214] PASSED   [ 78%]
+tests/test_tables.py::test_codes_without_family_are_none[97110] PASSED   [ 79%]
+tests/test_tables.py::test_codes_without_family_are_none[97140] PASSED   [ 80%]
+tests/test_tables.py::test_codes_without_family_are_none[97161] PASSED   [ 82%]
+tests/test_tables.py::test_codes_without_family_are_none[20610] PASSED   [ 83%]
+tests/test_tables.py::test_codes_without_family_are_none[80053] PASSED   [ 84%]
+tests/test_tables.py::test_codes_without_family_are_none[36415] PASSED   [ 85%]
+tests/test_tables.py::test_codes_without_family_are_none[83036] PASSED   [ 86%]
+tests/test_tables.py::test_unknown_cpt PASSED                            [ 87%]
+tests/test_tables.py::test_procedure_and_diagnosis_text PASSED           [ 88%]
+tests/test_tables.py::test_tables_match_the_generator PASSED             [ 89%]
+tests/test_tables.py::test_every_cpt_in_the_data_is_in_the_table PASSED  [ 91%]
+tests/test_tables.py::test_payer_mapping PASSED                          [ 92%]
+tests/test_tables.py::test_every_payer_name_in_the_data_maps PASSED      [ 93%]
+tests/test_tables.py::test_every_category_is_routed PASSED               [ 94%]
+tests/test_tables.py::test_routing_table_matches_claude_md PASSED        [ 95%]
+tests/test_tables.py::test_every_template_is_defined_and_used PASSED     [ 96%]
+tests/test_tables.py::test_templates_render_without_placeholders_or_payer_names PASSED [ 97%]
+tests/test_tables.py::test_necessity_query_text PASSED                   [ 98%]
+tests/test_tables.py::test_settings_defaults_and_env_override PASSED     [100%]
+
+================================== FAILURES ===================================
+__________ test_cigna_gap_build_spec_sees_the_patients_real_history ___________
+
+seeded_db_url = 'sqlite+aiosqlite:///C:/Users/mayan/AppData/Local/Temp/pytest-of-mayan/pytest-32/db0/test.db'
+dataset = [{'was_paid': True, 'outcome': 'paid', 'appeal_submitted': False, 'appeal_outcome': None, ...}, {'was_paid': True, 'ou...tcome': None, ...}, {'was_paid': True, 'outcome': 'paid', 'appeal_submitted': False, 'appeal_outcome': None, ...}, ...]
+
+    async def test_cigna_gap_build_spec_sees_the_patients_real_history(seeded_db_url, dataset):
+        """
+        A Cigna knee/hip patient with >=13 weeks of conservative care but <6 weeks
+        of formal PT, built with their surgery CPT + CARC 50, must land on their
+        real procedure date so the history check sees the same visits.
+        """
+        gap = next(r for r in dataset
+                   if r["ground_truth"].get("patient_payer") == "CIGNA"
+                   and r["ground_truth"].get("procedure_family") in {"knee_replacement", "hip_replacement"}
+                   and r["ground_truth"]["conservative_weeks"] >= 13 and r["ground_truth"]["formal_pt_weeks"] < 6)
+        hdr = gap["edi_837"]["claim_header"]
+        family = ProcedureFamily(gap["ground_truth"]["procedure_family"])
+    
+        engine = make_engine(seeded_db_url)
+        try:
+            async with make_session_factory(engine)() as session:
+                ctx = await queries.load_patient_context(session, hdr["ec_SubscriberID"])
+                built = build_claim(BuildSpec(patient_id=hdr["ec_SubscriberID"], payer="Cigna",
+                                              cpt=gap["edi_837"]["service_lines"][0]["cd_ProcedureCode"],
+                                              carc="50"), ctx)
+                row = claim_row(built.edi_835, built.edi_837)
+                visits = await queries.get_conservative_history(session, row["subscriber_id"], family,
+                                                                row["service_from"])
+        finally:
+            await engine.dispose()
+    
+        assert row["service_from"].isoformat() == hdr["ec_ServiceDateFrom"]
+>       assert row["principal_diagnosis"] == hdr["ec_PrincipalDiagnosis"]
+E       AssertionError: assert 'M17.11' == ''
+E         
+E         + M17.11
+
+tests\test_claim_builder.py:158: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_claim_builder.py::test_cigna_gap_build_spec_sees_the_patients_real_history
+======================== 1 failed, 88 passed in 2.32s =========================

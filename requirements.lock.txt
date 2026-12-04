@@ -24,6 +24,7 @@ flatbuffers==25.12.19
 frozenlist==1.8.0
 fsspec==2026.9.0
 googleapis-common-protos==1.76.0
+greenlet==3.5.6
 grpcio==1.86.0
 h11==0.16.0
 hf-xet==1.8.0

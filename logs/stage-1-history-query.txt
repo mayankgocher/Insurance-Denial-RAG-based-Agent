@@ -1,0 +1,38 @@
+﻿Procedure claim SYN-26-000012: CIGNA · CPT 27447 (total knee replacement (knee arthroplasty)) · family knee_replacement · service 2024-10-09 · dx M17.11 · paid=False carc=50
+Patient MBR100000000
+
+All claims for this patient (16):
+  SYN-26-000001  2024-07-10  cpt=99214  dx=M17.11  paid=False carc=29
+  SYN-26-000005  2024-07-11  cpt=97161  dx=M17.11  paid=True  carc=45
+  SYN-26-000006  2024-07-14  cpt=97110  dx=M17.11  paid=True  carc=45
+  SYN-26-000007  2024-07-19  cpt=97140  dx=M17.11  paid=True  carc=45
+  SYN-26-000008  2024-07-27  cpt=97140  dx=M17.11  paid=True  carc=45
+  SYN-26-000009  2024-08-03  cpt=97110  dx=M17.11  paid=True  carc=45
+  SYN-26-000002  2024-08-07  cpt=99214  dx=M17.11  paid=True  carc=45
+  SYN-26-000010  2024-08-11  cpt=97110  dx=M17.11  paid=True  carc=45
+  SYN-26-000011  2024-08-19  cpt=97110  dx=M17.11  paid=True  carc=45
+  SYN-26-000003  2024-09-04  cpt=99213  dx=M17.11  paid=True  carc=45
+  SYN-26-000004  2024-10-02  cpt=99213  dx=M17.11  paid=True  carc=45
+  SYN-26-000012  2024-10-09  cpt=27447  dx=M17.11  paid=False carc=50
+  SYN-26-000014  2025-07-30  cpt=99213  dx=E78.5   paid=True  carc=45
+  SYN-26-000015  2025-07-30  cpt=36415  dx=E78.5   paid=True  carc=45
+  SYN-26-006075  2025-07-30  cpt=36415  dx=E78.5   paid=False carc=18
+  SYN-26-000013  2026-02-15  cpt=99214  dx=E78.5   paid=True  carc=45
+
+Conservative-care history for knee_replacement before 2024-10-09 (11 visits):
+  SYN-26-000001  2024-07-10  cpt=99214 (office visit)
+  SYN-26-000005  2024-07-11  cpt=97161 (physical therapy evaluation)
+  SYN-26-000006  2024-07-14  cpt=97110 (physical therapy, therapeutic exercise) formal PT
+  SYN-26-000007  2024-07-19  cpt=97140 (physical therapy, manual therapy) formal PT
+  SYN-26-000008  2024-07-27  cpt=97140 (physical therapy, manual therapy) formal PT
+  SYN-26-000009  2024-08-03  cpt=97110 (physical therapy, therapeutic exercise) formal PT
+  SYN-26-000002  2024-08-07  cpt=99214 (office visit)
+  SYN-26-000010  2024-08-11  cpt=97110 (physical therapy, therapeutic exercise) formal PT
+  SYN-26-000011  2024-08-19  cpt=97110 (physical therapy, therapeutic exercise) formal PT
+  SYN-26-000003  2024-09-04  cpt=99213 (office visit)
+  SYN-26-000004  2024-10-02  cpt=99213 (office visit)
+
+Earliest related visit: 2024-07-10; 13 whole weeks before the procedure; formal PT in 6 distinct ISO weeks.
+
+Cross-check against ground_truth in data/synthetic_claims.json (verification only, not stored in the DB):
+{'scenario': 'necessity_criteria_met', 'conservative_weeks': 13, 'formal_pt_weeks': 6, 'expected_verdict': 'probable_payer_error'}

@@ -1,0 +1,18 @@
+﻿.\.venv\Scripts\python.exe : ImportError while loading conftest 'D:\Projects\GenAI\Insurance Denial RAG based 
+Agent\tests\conftest.py'.
+At line:1 char:302
++ ...  } catch {} } }; .\.venv\Scripts\python.exe -m pytest -v 2>&1 | Out-F ...
++                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ImportError whi...s\conftest.py'.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+tests\conftest.py:20: in <module>
+    from app.db.seed import seed_records
+app\db\seed.py:13: in <module>
+    from sqlalchemy.ext.asyncio import AsyncEngine
+.venv\Lib\site-packages\sqlalchemy\ext\asyncio\__init__.py:28: in <module>
+    concurrency._concurrency_shim._initialize()
+.venv\Lib\site-packages\sqlalchemy\util\concurrency.py:83: in _initialize
+    raise ImportError(_ERROR_MESSAGE) from e
+E   ImportError: The SQLAlchemy asyncio module requires that the Python 'greenlet' library is installed.  In order to 
+ensure this dependency is available, use the 'sqlalchemy[asyncio]' install target:  'pip install sqlalchemy[asyncio]'
