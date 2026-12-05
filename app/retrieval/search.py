@@ -56,7 +56,6 @@ PER_TASK = 3                # quota of chunks kept per task
 # relevant passages actually use; the prose template is for the dense half.
 KEY_TERMS: Dict[QueryTemplate, str] = {
     QueryTemplate.FILING: "timely filing limit deadline days submission",
-    QueryTemplate.FILING_GOOD_CAUSE: "time limit filing claims good cause exception late",
     QueryTemplate.PRIOR_AUTH: "prior authorization precertification retroactive authorization number",
     QueryTemplate.NECESSITY_CRITERIA: "medically necessary criteria conservative therapy physical therapy weeks months",
     QueryTemplate.APPEAL: "appeal reconsideration redetermination dispute deadline documentation",
@@ -71,7 +70,6 @@ KEY_TERMS: Dict[QueryTemplate, str] = {
 # Section labels shown to the LLM, e.g. "CLINICAL CRITERIA (Aetna CPB 0660: Knee Arthroplasty)".
 TASK_LABELS: Dict[QueryTemplate, str] = {
     QueryTemplate.FILING: "FILING RULES",
-    QueryTemplate.FILING_GOOD_CAUSE: "MEDICARE FILING RULES",
     QueryTemplate.PRIOR_AUTH: "PRIOR AUTHORIZATION",
     QueryTemplate.NECESSITY_CRITERIA: "CLINICAL CRITERIA",
     QueryTemplate.APPEAL: "APPEAL PROCESS",

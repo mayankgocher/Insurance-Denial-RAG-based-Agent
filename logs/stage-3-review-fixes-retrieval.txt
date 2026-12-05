@@ -1,0 +1,466 @@
+﻿.venv\Scripts\python.exe : 
+At line:1 char:302
++ ... tch {} } }; .venv\Scripts\python.exe -m scripts.inspect_retrieval 2>& ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3031.15it/s]
+
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 105/105 [00:00<00:00, 3290.04it/s]
+Retrieval inspection: 10 example cases
+Models: BAAI/bge-small-en-v1.5 (dense), cross-encoder/ms-marco-MiniLM-L-6-v2 (reranker); loaded in 6.2 s
+Threshold: rerank logit >= 0.0; quota 3 per task; showing the top 5 candidates per task (of up to 20 reranked).
+Markers: [S#] kept and cited as S#; [below] under the threshold; [quota] passed but over the quota.
+
+====================================================================================================
+EXAMPLE 1: aetna_gap_necessity — Aetna knee/hip: long conservative care, little formal PT
+====================================================================================================
+Source:    existing claim SYN-26-000672
+Payer:     AETNA
+CPT:       27132 — conversion to total hip replacement (family: hip_replacement)
+Diagnosis: M16.12 — osteoarthritis of the hip
+CARC:      50 — These are non-covered services because this is not deemed a 'medical necessity' by the payer.
+RARCs:     (none)
+Category:  medical_necessity (from the CARC table)
+
+  Task 1: coverage_policy / NECESSITY_CRITERIA -> status: ok
+    filter:  {"$and": [{"payer": {"$in": ["AETNA", "ALL"]}}, {"doc_type": "coverage_policy"}, {"procedure": "hip_replacement"}]}   (28 chunks match)
+    dense query:   medical necessity criteria for conversion to total hip replacement in osteoarthritis of the hip: required conservative treatment, duration of non-surgical management, physical therapy, imaging findings, documentation
+    keyword query: 27132 50 medically necessary criteria conservative therapy physical therapy weeks months
+    section label: CLINICAL CRITERIA (Aetna CPB 0287: Hip Arthroplasty)
+    1. [S1]    rerank  +4.60 | dense #1 bm25 #1 | aetna__coverage__hip.html | aetna__coverage__hip#0001
+       section: Policy > Medical Necessity
+       text:    Aetna considers an Food and Drug Administration (FDA)-approved metal-on-metal, metal-on-plastic, ceramic-on-plastic, or ceramic-on-ceramic total hip arthroplasty (THA) prosthesis medically necessary f...
+    2. [S2]    rerank  +4.28 | dense #2 bm25 #3 | aetna__coverage__hip.html | aetna__coverage__hip#0003
+       section: Policy > Medical Necessity
+       text:    ... the following criteria are met (see also Additional Note): Member has one or more of the following indications for revision or replacement: Aseptic loosening of one or more prosthetic components c...
+    3. [S3]    rerank  +3.55 | dense #3 bm25 #2 | aetna__coverage__hip.html | aetna__coverage__hip#0002
+       section: Policy > Medical Necessity
+       text:    ... rheumatoid arthritis, or avascular necrosis should have at least 12 weeks of non-surgical treatment documented in the medical record (at least 24 weeks for persons with a relative contraindication...
+    4. [quota] rerank  +2.99 | dense #4 bm25 #4 | aetna__coverage__hip.html | aetna__coverage__hip#0006
+       section: Policy > Related CMS Coverage Guidance
+       text:    This Clinical Policy Bulletin (CPB) supplements but does not replace, modify, or supersede existing Medicare Regulations or applicable National Coverage Determinations (NCDs) or Local Coverage Determi...
+    5. [quota] rerank  +0.51 | dense #5 bm25 #5 | aetna__coverage__hip.html | aetna__coverage__hip#0011
+       section: Applicable CPT / HCPCS / ICD-10 Codes > CPT codes covered if selection criteria are met :
+       text:    27005 Tenotomy, hip flexor(s), open (separate procedure) [By any surgical approach] 27130 Arthroplasty, acetabular and proximal femoral prosthetic replacement (total hip arthroplasty), with or without...
+
+  Task 2: payer_manual / APPEAL -> status: ok
+    filter:  {"$and": [{"payer": {"$in": ["AETNA", "ALL"]}}, {"doc_type": "payer_manual"}]}   (307 chunks match)
+    dense query:   how to appeal a denied claim: appeal levels, filing deadline for the appeal, required documentation
+    keyword query: 27132 50 appeal reconsideration redetermination dispute deadline documentation
+    section label: APPEAL PROCESS (Aetna: Provider manual)
+    1. [S4]    rerank  +0.36 | dense #1 bm25 #3 | aetna__manual.pdf p.17 | aetna__manual#0055
+       section: Provider manual > claims and more > Claim status transaction > Provider portal
+       text:    A claim must be in Finalized status before you can dispute it. To dispute a claim on our provider portal, complete a “Claim Status” transaction and select the claim you want. Select the “Dispute Claim...
+    2. [below] rerank  -0.79 | dense #6 bm25 #5 | aetna__manual.pdf p.62 | aetna__manual#0214
+       section: Provider manual > Medicare > Access to facilities and records > Special requirements for member appeals
+       text:    Providers must fully, accurately, and timely cooperate with member appeals, including those submitted to Quality Improvement Organizations (QIOs). All non-compliance, including failure to submit requi...
+    3. [below] rerank  -0.81 | dense #5 bm25 #4 | aetna__manual.pdf p.44 | aetna__manual#0140
+       section: Provider manual > Complaints and appeals
+       text:    We have a formal complaint and appeal policy for physicians, health care professionals and facilities. The complaint and appeal process has one level of appeal. Physician, health care professional and...
+    4. [below] rerank  -1.56 | dense #9 bm25 #7 | aetna__manual.pdf p.53 | aetna__manual#0179
+       section: Provider manual > Medicare > Aetna Medicare Advantage plans > and Medicare PDP member grievance and appeal rights
+       text:    Medicare beneficiaries enrolled in MA, MAPD or PDP plans members are entitled to specific CMSmandated appeal and grievance rights. We have departments dedicated to processing all member appeals and gr...
+    5. [below] rerank  -2.45 | dense #3 bm25 #2 | aetna__manual.pdf p.29 | aetna__manual#0096
+       section: Provider manual > Claims and billing > Disagree with a claim decision? > Claim dispute requirements
+       text:    All claim(s) disputes must meet the following requirements: • Must be submitted in writing and include the Provider and Practitioner Complaint and Appeals Form if submitted by fax or mail. • Must be s...
+
+  Task 3: cms_manual / APPEAL -> status: no_documents
+    filter:  {"$and": [{"payer": {"$in": ["AETNA", "ALL"]}}, {"doc_type": "cms_manual"}]}   (0 chunks match)
+    dense query:   how to appeal a denied claim: appeal levels, filing deadline for the appeal, required documentation
+    keyword query: 27132 50 appeal reconsideration redetermination dispute deadline documentation
+    note: No cms_manual documents for Aetna in the corpus.
+
+  Retrieval time: 2.28 s; chunks handed to the LLM: 4
+
+====================================================================================================
+EXAMPLE 2: cigna_gap_necessity — Cigna knee/hip: same history pattern, denied as not necessary
+====================================================================================================
+Source:    built claim BLD-1F86409A4C from {'patient_id': 'MBR100000078', 'payer': 'CIGNA', 'cpt': '27447', 'carc': '50'}
+Payer:     CIGNA
+CPT:       27447 — total knee replacement (knee arthroplasty) (family: knee_replacement)
+Diagnosis: M17.12 — osteoarthritis of the knee
+CARC:      50 — These are non-covered services because this is not deemed a 'medical necessity' by the payer.
+RARCs:     (none)
+Category:  medical_necessity (from the CARC table)
+
+  Task 1: coverage_policy / NECESSITY_CRITERIA -> status: ok
+    filter:  {"$and": [{"payer": {"$in": ["CIGNA", "ALL"]}}, {"doc_type": "coverage_policy"}, {"procedure": "knee_replacement"}]}   (25 chunks match)
+    dense query:   medical necessity criteria for total knee replacement (knee arthroplasty) in osteoarthritis of the knee: required conservative treatment, duration of non-surgical management, physical therapy, imaging findings, documentation
+    keyword query: 27447 50 medically necessary criteria conservative therapy physical therapy weeks months
+    section label: CLINICAL CRITERIA (Cigna CMM-311: Knee Replacement/Arthroplasty - V1.0.2026 - Effective 08/04/2026)
+    1. [S1]    rerank  +5.36 | dense #1 bm25 #2 | cigna__coverage__knee.pdf p.14 | cigna__coverage__knee#0014
+       section: Total Knee Replacement
+       text:    Guideline Page Total Knee Replacement Indications > CMM.JT.IN.311 v1.0.2026 Total knee replacement is considered medically necessary for ANY of the following conditions when ALL of the associated crit...
+    2. [S2]    rerank  +4.35 | dense #10 bm25 #8 | cigna__coverage__knee.pdf p.15 | cigna__coverage__knee#0015
+       section: Total Knee Replacement > Total Knee Replacement Indications > CMM.JT.IN.311 > Osteoarthritis (OA) or Avascular Necrosis (AVN)
+       text:    • Imaging or arthroscopic findings show EITHER of the following: ◦ severe unicompartmental (medial, lateral, or patellofemoral), bicompartmental, or tricompartmental osteoarthritis as evidenced by ANY...
+    3. [S3]    rerank  +4.29 | dense #8 bm25 #5 | cigna__coverage__knee.pdf p.11 | cigna__coverage__knee#0011
+       section: Partial Knee Replacement > Partial Knee Replacement Indications > CMM.JT.IN.311 > Patellofemoral Unicompartmental Replacement Following a Total Knee Replacement
+       text:    Patellofemoral unicompartmental replacement is considered medically necessary when ALL of the following criteria have been met: • Procedure is performed to manage protracted anterior knee pain and/or ...
+    4. [quota] rerank  +3.17 | dense #6 bm25 #3 | cigna__coverage__knee.pdf p.10 | cigna__coverage__knee#0010
+       section: Partial Knee Replacement > Partial Knee Replacement Indications > CMM.JT.IN.311 > Partial Knee Replacement - Unicompartmental (Medial, Lateral, or Patellofemoral)
+       text:    Partial knee replacement (medial, lateral, or patellofemoral) is considered medically necessary when ALL of the following criteria have been met: • Imaging or arthroscopic findings show EITHER of the ...
+    5. [quota] rerank  +2.92 | dense #4 bm25 #- | cigna__coverage__knee.pdf p.8 | cigna__coverage__knee#0007
+       section: General Guidelines > General Guidelines > CMM.JT.GG.311 > Application of Guideline
+       text:    • The determination of medical necessity for the performance of knee replacement (partial or total) is always made on a case-by-case basis. • For indications and non-indications of trochleoplasty usin...
+
+  Task 2: payer_manual / APPEAL -> status: ok
+    filter:  {"$and": [{"payer": {"$in": ["CIGNA", "ALL"]}}, {"doc_type": "payer_manual"}]}   (284 chunks match)
+    dense query:   how to appeal a denied claim: appeal levels, filing deadline for the appeal, required documentation
+    keyword query: 27447 50 appeal reconsideration redetermination dispute deadline documentation
+    section label: APPEAL PROCESS (2025 Cigna Healthcare Medicare Advantage Participating Provider Manual; Cigna: Appeals and Disputes Policy and Procedures)
+    1. [S4]    rerank  +3.24 | dense #1 bm25 #4 | cigna__manual.pdf p.19 | cigna__manual#0050
+       section: IN-NETWORK PROVIDER MANUAL > Provider Claims Dispute Process and Appeals > Provider Claims Dispute Process
+       text:    An appeal is a request for Cigna Healthcare to review a previously made decision related to medical necessity, clinical guidelines, or prior authorization and referral requirements. Cigna Healthcare o...
+    2. [S5]    rerank  +1.98 | dense #4 bm25 #- | cigna__manual__appeals.html | cigna__manual__appeals#0002
+       section: Why Submit an Appeal
+       text:    The payment appeal process is different from routine requests for follow-up inquiries on claim processing errors or missing claim information. Most claim issues can be remedied quickly by providing re...
+    3. [S6]    rerank  +1.23 | dense #9 bm25 #11 | cigna__manual__appeals.html | cigna__manual__appeals#0004
+       section: How to Submit an Appeal
+       text:    Fill out the Request for Health Care Provider Payment Review form [PDF]. The form will help to fully document the circumstances around the appeal request and will also help to ensure a timely review o...
+    4. [quota] rerank  +1.23 | dense #3 bm25 #- | cigna__manual__filing.html | cigna__manual__filing#0003
+       section: When to File Your Claims
+       text:    Filing a claim as soon as possible is the best way to facilitate prompt payment. If you're unable to file a claim right away, please make sure the claim is submitted accordingly. If you are... | submi...
+    5. [below] rerank  -0.68 | dense #10 bm25 #6 | cigna__manual__appeals.html | cigna__manual__appeals#0006
+       section: How to Submit an Appeal > Other Types of Appeals > Termination Appeals
+       text:    On occasion, Cigna Healthcare deems it necessary to terminate a health care provider's participation. Appeal rights are offered to health care providers terminated due to Quality of Care or Quality of...
+
+  Task 3: cms_manual / APPEAL -> status: no_documents
+    filter:  {"$and": [{"payer": {"$in": ["CIGNA", "ALL"]}}, {"doc_type": "cms_manual"}]}   (0 chunks match)
+    dense query:   how to appeal a denied claim: appeal levels, filing deadline for the appeal, required documentation
+    keyword query: 27447 50 appeal reconsideration redetermination dispute deadline documentation
+    note: No cms_manual documents for Cigna in the corpus.
+
+  Retrieval time: 2.28 s; chunks handed to the LLM: 6
+
+====================================================================================================
+EXAMPLE 3: auth_on_claim_denied — Prior auth on the claim, denied anyway
+====================================================================================================
+Source:    existing claim SYN-26-000276
+Payer:     AETNA
+CPT:       27132 — conversion to total hip replacement (family: hip_replacement)
+Diagnosis: M16.11 — osteoarthritis of the hip
+CARC:      197 — Precertification/authorization/notification/pre-treatment absent.
+RARCs:     (none)
+Category:  prior_auth (from the CARC table)
+
+  Task 1: payer_manual / PRIOR_AUTH -> status: below_threshold
+    filter:  {"$and": [{"payer": {"$in": ["AETNA", "ALL"]}}, {"doc_type": "payer_manual"}]}   (307 chunks match)
+    dense query:   prior authorization requirements for conversion to total hip replacement, retroactive authorization, resubmitting a claim with the authorization number
+    keyword query: 27132 197 prior authorization precertification retroactive authorization number
+    note: No specific guidance found in Aetna's documents (payer_manual).
+    1. [below] rerank  -1.76 | dense #1 bm25 #3 | aetna__manual.pdf p.70 | aetna__manual#0242
+       section: Provider manual > Aetna Behavioral Health > Clinical management and delivery > Prior authorization
+       text:    Prior authorization is the process of determining the eligibility for coverage of the proposed level of care and place of service. Prior authorization occurs before inpatient admissions and select amb...
+    2. [below] rerank  -2.95 | dense #6 bm25 #19 | aetna__manual.pdf p.15 | aetna__manual#0050
+       section: Provider manual > claims and more > Patient cost estimator > Rules for electronic submission
+       text:    You can submit claims electronically using the Health Insurance Potability and Accountability Act (HIPAA) ASC X12N 837 format for professional claims, the ASC X12N 837 format for institutional claims,...
+    3. [below] rerank  -3.24 | dense #- bm25 #10 | aetna__manual.pdf p.15 | aetna__manual#0051
+       section: Provider manual > claims and more > Authorization adds, inquiries
+       text:    and updates The Authorization Request and Authorization Inquiry transactions are an easy way to request or check the status of an authorization. Benefits include: • Access to all submitted authorizati...
+    4. [below] rerank  -3.83 | dense #12 bm25 #17 | aetna__manual.pdf p.7 | aetna__manual#0011
+       section: Provider manual > provider manual > Changes and updates > Provider identification numbers
+       text:    To comply with HIPAA regulations, providers who are required to have an NPI should include their NPIs on HIPAA standard transactions. The HIPAA standard transactions are: • Claims • Eligibility and be...
+    5. [below] rerank  -3.87 | dense #2 bm25 #1 | aetna__manual.pdf p.34 | aetna__manual#0109
+       section: Provider manual > Utilization management > utilization management issues
+       text:    ... grievance, or in dealing with any of the levels of the grievance or appeals process, subject to the applicable rules described in 42 CFR 422 Subpart M. To meet the CMS definition of appointed repr...
+
+  Retrieval time: 1.06 s; chunks handed to the LLM: 0
+
+====================================================================================================
+EXAMPLE 4: uhc_necessity — UHC medical-necessity denial (criteria not public)
+====================================================================================================
+Source:    existing claim SYN-26-000243
+Payer:     UHC
+CPT:       27447 — total knee replacement (knee arthroplasty) (family: knee_replacement)
+Diagnosis: M17.0 — osteoarthritis of the knee
+CARC:      50 — These are non-covered services because this is not deemed a 'medical necessity' by the payer.
+RARCs:     (none)
+Category:  medical_necessity (from the CARC table)
+
+  Task 1: coverage_policy / NECESSITY_CRITERIA -> status: ok
+    filter:  {"$and": [{"payer": {"$in": ["UHC", "ALL"]}}, {"doc_type": "coverage_policy"}, {"procedure": "knee_replacement"}]}   (24 chunks match)
+    dense query:   medical necessity criteria for total knee replacement (knee arthroplasty) in osteoarthritis of the knee: required conservative treatment, duration of non-surgical management, physical therapy, imaging findings, documentation
+    keyword query: 27447 50 medically necessary criteria conservative therapy physical therapy weeks months
+    section label: CLINICAL CRITERIA (UnitedHealthcare: Surgery of the Knee – Commercial and Individual Exchange Medical Policy)
+    1. [S1]    rerank  +3.49 | dense #1 bm25 #2 | uhc__coverage__knee.pdf p.1 | uhc__coverage__knee#0001
+       section: Surgery of the Knee > Coverage Rationale
+       text:    Surgery of the knee is proven and medically necessary in certain circumstances. For medical necessity clinical coverage criteria, refer to the: InterQual® CP: Procedures: o Arthroscopy or Arthroscopic...
+    2. [below] rerank  -0.83 | dense #9 bm25 #8 | uhc__coverage__knee.pdf p.3 | uhc__coverage__knee#0008
+       section: Surgery of the Knee > Applicable Codes
+       text:    The following list(s) of procedure and/or diagnosis codes is provided for reference purposes only and may not be all inclusive. Listing of a code in this policy does not imply that the service describ...
+    3. [below] rerank  -1.22 | dense #10 bm25 #5 | uhc__coverage__knee.pdf p.3 | uhc__coverage__knee#0007
+       section: Surgery of the Knee > Definitions
+       text:    ... with a diameter of more than 1.5 cm Grade IV: Exposed subchondral bone head (Slattery and Kweon, 2018) Radiographic Findings of Osteoarthritis: Narrowing of joint space, osteophyte formation, subc...
+    4. [below] rerank  -1.41 | dense #5 bm25 #13 | uhc__coverage__knee.pdf p.6 | uhc__coverage__knee#0015
+       section: Surgery of the Knee > Clinical Evidence > Collagen Meniscus Implant
+       text:    ... and paucity of clinical data. They noted that the evidence for their chondroprotective effects and prevention of secondary osteoarthritis remains inconclusive. First, there was a high volume of co...
+    5. [below] rerank  -1.47 | dense #16 bm25 #10 | uhc__coverage__knee.pdf p.4 | uhc__coverage__knee#0009
+       section: Surgery of the Knee > Applicable Codes
+       text:    ... for removal of loose body or foreign body (e.g., osteochondritis dissecans fragmentation, chondral fragmentation) 29875 Arthroscopy, knee, surgical; synovectomy, limited (e.g., plica or shelf rese...
+
+  Task 2: payer_manual / APPEAL -> status: ok
+    filter:  {"$and": [{"payer": {"$in": ["UHC", "ALL"]}}, {"doc_type": "payer_manual"}]}   (2036 chunks match)
+    dense query:   how to appeal a denied claim: appeal levels, filing deadline for the appeal, required documentation
+    keyword query: 27447 50 appeal reconsideration redetermination dispute deadline documentation
+    section label: APPEAL PROCESS (2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage)
+    1. [S2]    rerank  +3.71 | dense #11 bm25 #1 | uhc__manual.pdf p.352 | uhc__manual#1416
+       section: Oxford commercial supplement > Radiology and cardiology procedures > Claims recovery, appeals, disputes and grievances > Claim reconsideration > 3. Time frame for submitting a reconsideration or appeal
+       text:    • Claim reconsideration and appeal process If you disagree with the way a claim was processed, or need to submit corrected information, you must file your reconsideration and/or appeal request of an ...
+    2. [below] rerank  -0.08 | dense #- bm25 #8 | uhc__manual.pdf p.301 | uhc__manual#1191
+       section: New Mexico supplement > New Mexico Employer-sponsored, Individual and Exchange plans: Provider grievance process > Appeals
+       text:    ... law • The date the provider received the carrier’s written disposition of the grievance or the date by which the carrier was required to provide a written disposition if no disposition was receive...
+    3. [below] rerank  -0.30 | dense #9 bm25 #- | uhc__manual.pdf p.443 | uhc__manual#1841
+       section: UMR and UHSS supplement > Our claims process > How to submit your reconsideration or appeal > Time frame
+       text:    You must submit your claim reconsideration and/or appeal to us within 12 months (or as required by law or your Agreement), from the date of the original EOB or denial. The 2-step process allows for a ...
+    4. [below] rerank  -0.30 | dense #7 bm25 #- | uhc__manual.pdf p.364 | uhc__manual#1477
+       section: Oxford commercial supplement > Radiology and cardiology procedures > How to submit your reconsideration or appeal > Time frame
+       text:    You must submit your claim reconsideration and/or appeal to us within 12 months (or as required by law or your Agreement), from the date of the original EOB or denial. The 2-step process allows for a ...
+    5. [below] rerank  -0.64 | dense #13 bm25 #2 | uhc__manual.pdf p.149 | uhc__manual#0542
+       section: Chapter 10: Our claims process > 5. Claim reconsideration and appeals process
+       text:    The claim reconsideration and appeal process is for when you disagree with the payment or denial of an individual claim. You must submit your reconsideration and appeal to us within 12 months from the...
+
+  Task 3: cms_manual / APPEAL -> status: no_documents
+    filter:  {"$and": [{"payer": {"$in": ["UHC", "ALL"]}}, {"doc_type": "cms_manual"}]}   (0 chunks match)
+    dense query:   how to appeal a denied claim: appeal levels, filing deadline for the appeal, required documentation
+    keyword query: 27447 50 appeal reconsideration redetermination dispute deadline documentation
+    note: No cms_manual documents for UnitedHealthcare in the corpus.
+
+  Retrieval time: 2.49 s; chunks handed to the LLM: 2
+
+====================================================================================================
+EXAMPLE 5: medicare_late_filing — Medicare claim filed after 12 months
+====================================================================================================
+Source:    existing claim SYN-26-000072
+Payer:     MEDICARE
+CPT:       97140 — physical therapy, manual therapy (family: none -> no coverage-policy search)
+Diagnosis: M16.11 — osteoarthritis of the hip
+CARC:      29 — The time limit for filing has expired.
+RARCs:     (none)
+Category:  timely_filing (from the CARC table)
+
+  Task 1: payer_manual / FILING -> status: no_documents
+    filter:  {"$and": [{"payer": {"$in": ["MEDICARE", "ALL"]}}, {"doc_type": "payer_manual"}]}   (0 chunks match)
+    dense query:   timely filing limit and claim submission deadline, exceptions and delay reason codes
+    keyword query: 97140 29 timely filing limit deadline days submission
+    note: No payer_manual documents for Medicare (CMS) in the corpus.
+
+  Task 2: cms_manual / FILING -> status: ok
+    filter:  {"$and": [{"payer": {"$in": ["MEDICARE", "ALL"]}}, {"doc_type": "cms_manual"}]}   (819 chunks match)
+    dense query:   timely filing limit and claim submission deadline, exceptions and delay reason codes
+    keyword query: 97140 29 timely filing limit deadline days submission
+    section label: FILING RULES (Medicare Claims Processing Manual, Chapter 1 - General Billing Requirements; Medicare Claims Processing Manual, Chapter 29 - Appeals of Claims Decisions)
+    1. [S1]    rerank  +2.60 | dense #2 bm25 #13 | cms__manual__ch01-billing.pdf p.183 | cms__manual__ch01-billing#0336
+       section: Medicare Claims Processing Manual > Chapter 1 - General Billing Requirements > Leave of Absence “Carve-Out” Example > 70 - Time Limitations for Filing Part A and Part B Claims
+       text:    (Rev. 2140, Issued: 01-21-11, Effective: 01-01-10, Implementation: 02-22-11) Medicare regulations at 42 CFR 424.44 define the timely filing period for Medicare fee for service claims. In general, such...
+    2. [S2]    rerank  +2.04 | dense #18 bm25 #5 | cms__manual__ch01-billing.pdf p.190 | cms__manual__ch01-billing#0356
+       section: Medicare Claims Processing Manual > Chapter 1 - General Billing Requirements > • Home health Requests for Anticipated Payment (RAPs) - Since by regulation > 70.7 - Exceptions Allowing Extension of Time Limit
+       text:    ... (Rev. 12909; Issued: 10-24-24; Effective: 11-26-24; Implementation: 11-26-24) Medicare regulations at 42 C.F.R. §424.44(b) allow for the following exceptions to the 1 calendar year time limit for ...
+    3. [S3]    rerank  +1.99 | dense #5 bm25 #7 | cms__manual__ch29-appeals.pdf p.16 | cms__manual__ch29-appeals#0029
+       section: Medicare Claims Processing Manual > Chapter 29 - Appeals of Claims Decisions > 240.2 - Conditions and Examples That May Establish Good Cause for Late Filing by Beneficiaries > A. Conditions
+       text:    Good cause may be found when the record clearly shows, or the beneficiary alleges, that the delay in filing was due to one of the following: • Circumstances beyond the beneficiary’s control, including...
+    4. [quota] rerank  +1.94 | dense #8 bm25 #3 | cms__manual__ch29-appeals.pdf p.16 | cms__manual__ch29-appeals#0026
+       section: Medicare Claims Processing Manual > Chapter 29 - Appeals of Claims Decisions > for Filing Appeals > B. Extension of Time Limit for Filing a Request for Redetermination
+       text:    The time limit for filing a request for redetermination may be extended in certain situations. Generally, providers, physicians or other suppliers are expected to file appeal requests on a timely basi...
+    5. [quota] rerank  +1.75 | dense #7 bm25 #1 | cms__manual__ch29-appeals.pdf p.49 | cms__manual__ch29-appeals#0129
+       section: Medicare Claims Processing Manual > Chapter 29 - Appeals of Claims Decisions > 310.2 - Time Limit for Filing a Request for Redetermination
+       text:    ... with the contractor, the filing date is the date of filing at such office, as evidenced by the receiving office’s date stamp on the request. If the party has mailed or filed in person the request ...
+
+  Retrieval time: 1.36 s; chunks handed to the LLM: 3
+
+====================================================================================================
+EXAMPLE 6: cigna_on_time_late_filing — Cigna on-time claim denied for late filing
+====================================================================================================
+Source:    existing claim SYN-26-000958
+Payer:     CIGNA
+CPT:       99214 — office visit (family: none -> no coverage-policy search)
+Diagnosis: Z00.00 — the documented condition
+CARC:      29 — The time limit for filing has expired.
+RARCs:     (none)
+Category:  timely_filing (from the CARC table)
+
+  Task 1: payer_manual / FILING -> status: ok
+    filter:  {"$and": [{"payer": {"$in": ["CIGNA", "ALL"]}}, {"doc_type": "payer_manual"}]}   (284 chunks match)
+    dense query:   timely filing limit and claim submission deadline, exceptions and delay reason codes
+    keyword query: 99214 29 timely filing limit deadline days submission
+    section label: FILING RULES (Cigna: Claims Submission, Payments, and Filing)
+    1. [S1]    rerank  +4.89 | dense #1 bm25 #1 | cigna__manual__filing.html | cigna__manual__filing#0004
+       section: When to File Your Claims > Deadline Exceptions
+       text:    There are some exceptions to these deadlines. These include: Applicable law requires a longer filing period Provider agreement specifically allows for additional time In Coordination of Benefits situa...
+    2. [S2]    rerank  +1.14 | dense #2 bm25 #2 | cigna__manual__filing.html | cigna__manual__filing#0003
+       section: When to File Your Claims
+       text:    Filing a claim as soon as possible is the best way to facilitate prompt payment. If you're unable to file a claim right away, please make sure the claim is submitted accordingly. If you are... | submi...
+    3. [below] rerank  -2.14 | dense #3 bm25 #4 | cigna__manual.pdf p.13 | cigna__manual#0022
+       section: IN-NETWORK PROVIDER MANUAL > Claim Submission and ERA/EFT > Timely Filing
+       text:    As a Cigna Healthcare in-network provider, you have agreed to submit all claims within the time frames outlined in your provider agreement.
+    4. [below] rerank  -3.59 | dense #12 bm25 #3 | cigna__manual__filing.html | cigna__manual__filing#0007
+       section: Clean Claim Requirements > Types of clinical documentation that may be requested include:
+       text:    Emergency room notes Facility notes Anesthesia notes and time Facility/MD notes Operative notes Radiology interpretation and report Lab results MD office notes This policy is not designed to limit our...
+    5. [below] rerank  -3.69 | dense #4 bm25 #12 | cigna__manual.pdf p.13 | cigna__manual#0021
+       section: IN-NETWORK PROVIDER MANUAL > Claim Submission and ERA/EFT > Florida Custodial Care Claims
+       text:    Florida providers must request prior authorization when a Dual Eligible Special Needs Plan (D-SNP) customer requires admission to a nursing facility. Claims submission Claims can be submitted electron...
+
+  Task 2: cms_manual / FILING -> status: no_documents
+    filter:  {"$and": [{"payer": {"$in": ["CIGNA", "ALL"]}}, {"doc_type": "cms_manual"}]}   (0 chunks match)
+    dense query:   timely filing limit and claim submission deadline, exceptions and delay reason codes
+    keyword query: 99214 29 timely filing limit deadline days submission
+    note: No cms_manual documents for Cigna in the corpus.
+
+  Retrieval time: 1.04 s; chunks handed to the LLM: 2
+
+====================================================================================================
+EXAMPLE 7: exact_duplicate — Exact duplicate
+====================================================================================================
+Source:    existing claim SYN-26-005961
+Payer:     AETNA
+CPT:       97140 — physical therapy, manual therapy (family: none -> no coverage-policy search)
+Diagnosis: M17.12 — osteoarthritis of the knee
+CARC:      18 — Exact duplicate claim/service
+RARCs:     (none)
+Category:  duplicate (from the CARC table)
+
+  Task 1: payer_manual / DUPLICATE -> status: below_threshold
+    filter:  {"$and": [{"payer": {"$in": ["AETNA", "ALL"]}}, {"doc_type": "payer_manual"}]}   (307 chunks match)
+    dense query:   duplicate claims, replacement and corrected claims, claim frequency codes
+    keyword query: 97140 18 duplicate claim replacement corrected frequency code
+    note: No specific guidance found in Aetna's documents (payer_manual).
+    1. [below] rerank  -3.45 | dense #2 bm25 #10 | aetna__manual.pdf p.23 | aetna__manual#0079
+       section: Provider manual > Claims and billing > Member billing > Claims and billing guidelines
+       text:    Physicians and other health care professionals must use CMS Healthcare Common Procedure Coding System (HCPCS Level II) and the required procedural codes of the American Medical Association’s (AMA’s) C...
+    2. [below] rerank  -3.52 | dense #5 bm25 #- | aetna__manual.pdf p.24 | aetna__manual#0080
+       section: Provider manual > Claims and billing > Member billing > Claims and billing guidelines > Claims submission tips
+       text:    To ensure accurate and timely claims payment: • Review rejection reports from your vendor • Correct and resubmit rejected claims electronically through your vendor • Ensure the member and patient name...
+    3. [below] rerank  -4.11 | dense #7 bm25 #2 | aetna__manual.pdf p.17 | aetna__manual#0055
+       section: Provider manual > claims and more > Claim status transaction > Provider portal
+       text:    A claim must be in Finalized status before you can dispute it. To dispute a claim on our provider portal, complete a “Claim Status” transaction and select the claim you want. Select the “Dispute Claim...
+    4. [below] rerank  -4.16 | dense #9 bm25 #1 | aetna__manual.pdf p.16 | aetna__manual#0053
+       section: Provider manual > claims and more > Claim submissions
+       text:    You can submit all claims electronically and get reimbursed faster than submitting paper claims. By submitting claim electronically, you can: • Submit batch claims and check which files you’ve submitt...
+    5. [below] rerank  -4.75 | dense #4 bm25 #12 | aetna__manual.pdf p.27 | aetna__manual#0093
+       section: Provider manual > Claims and billing > Claims payment policy — rebundling
+       text:    We rebundle claims to the primary procedure codes for those services considered part of, incidental to, or inclusive of the primary procedure. Rebundling allows for other adjustments such as inappropr...
+
+  Retrieval time: 1.14 s; chunks handed to the LLM: 0
+
+====================================================================================================
+EXAMPLE 8: duplicate_no_prior — Flagged duplicate, no earlier claim
+====================================================================================================
+Source:    existing claim SYN-26-000901
+Payer:     AETNA
+CPT:       83036 — lab test (family: none -> no coverage-policy search)
+Diagnosis: E78.5 — the documented condition
+CARC:      18 — Exact duplicate claim/service
+RARCs:     (none)
+Category:  duplicate (from the CARC table)
+
+  Task 1: payer_manual / DUPLICATE -> status: below_threshold
+    filter:  {"$and": [{"payer": {"$in": ["AETNA", "ALL"]}}, {"doc_type": "payer_manual"}]}   (307 chunks match)
+    dense query:   duplicate claims, replacement and corrected claims, claim frequency codes
+    keyword query: 83036 18 duplicate claim replacement corrected frequency code
+    note: No specific guidance found in Aetna's documents (payer_manual).
+    1. [below] rerank  -3.45 | dense #2 bm25 #10 | aetna__manual.pdf p.23 | aetna__manual#0079
+       section: Provider manual > Claims and billing > Member billing > Claims and billing guidelines
+       text:    Physicians and other health care professionals must use CMS Healthcare Common Procedure Coding System (HCPCS Level II) and the required procedural codes of the American Medical Association’s (AMA’s) C...
+    2. [below] rerank  -3.52 | dense #5 bm25 #- | aetna__manual.pdf p.24 | aetna__manual#0080
+       section: Provider manual > Claims and billing > Member billing > Claims and billing guidelines > Claims submission tips
+       text:    To ensure accurate and timely claims payment: • Review rejection reports from your vendor • Correct and resubmit rejected claims electronically through your vendor • Ensure the member and patient name...
+    3. [below] rerank  -4.11 | dense #7 bm25 #2 | aetna__manual.pdf p.17 | aetna__manual#0055
+       section: Provider manual > claims and more > Claim status transaction > Provider portal
+       text:    A claim must be in Finalized status before you can dispute it. To dispute a claim on our provider portal, complete a “Claim Status” transaction and select the claim you want. Select the “Dispute Claim...
+    4. [below] rerank  -4.16 | dense #9 bm25 #1 | aetna__manual.pdf p.16 | aetna__manual#0053
+       section: Provider manual > claims and more > Claim submissions
+       text:    You can submit all claims electronically and get reimbursed faster than submitting paper claims. By submitting claim electronically, you can: • Submit batch claims and check which files you’ve submitt...
+    5. [below] rerank  -4.75 | dense #4 bm25 #12 | aetna__manual.pdf p.27 | aetna__manual#0093
+       section: Provider manual > Claims and billing > Claims payment policy — rebundling
+       text:    We rebundle claims to the primary procedure codes for those services considered part of, incidental to, or inclusive of the primary procedure. Rebundling allows for other adjustments such as inappropr...
+
+  Retrieval time: 1.16 s; chunks handed to the LLM: 0
+
+====================================================================================================
+EXAMPLE 9: missing_field — Missing information (field really empty)
+====================================================================================================
+Source:    existing claim SYN-26-000019
+Payer:     UHC
+CPT:       99213 — office visit (family: none -> no coverage-policy search)
+Diagnosis: M16.0 — osteoarthritis of the hip
+CARC:      16 — Claim/service lacks information or has submission/billing error(s).
+RARCs:     N290
+Category:  missing_information (from the CARC table)
+
+  Task 1: payer_manual / CORRECTED_CLAIM -> status: ok
+    filter:  {"$and": [{"payer": {"$in": ["UHC", "ALL"]}}, {"doc_type": "payer_manual"}]}   (2036 chunks match)
+    dense query:   submitting a corrected claim for missing or invalid information, claim frequency code
+    keyword query: 99213 16 N290 corrected claim resubmission frequency code replacement missing invalid
+    section label: CORRECTED CLAIMS (2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage)
+    1. [S1]    rerank  +6.43 | dense #1 bm25 #2 | uhc__manual.pdf p.143 | uhc__manual#0520
+       section: Chapter 10: Our claims process > 2. Claim submissions > Corrected (replacement) claim submissions
+       text:    If services were missed or incorrect on your initial submission, please do not submit a second original claim as it may reject, deny or generate incorrect claim payments. Please submit a corrected (re...
+    2. [S2]    rerank  +4.43 | dense #2 bm25 #1 | uhc__manual.pdf p.160 | uhc__manual#0587
+       section: Chapter 10: Our claims process > Corrected (replacement) claim submissions > • A paper claim with frequency code 7 in box 22 in the left-justified position
+       text:    • Corrected claims must contain the original claim number in the appropriate Original Reference Number field • A claim filed with a different bill type from the original claim is not a corrected claim...
+    3. [S3]    rerank  +3.28 | dense #5 bm25 #5 | uhc__manual.pdf p.160 | uhc__manual#0586
+       section: Chapter 10: Our claims process > Corrected (replacement) claim submissions > • Paper claims > Timely filing of corrected claims
+       text:    Your Agreement requires that all information necessary to process a claim must be received by UnitedHealthcare within a specified number of days from the date of service, date of discharge or last dat...
+    4. [quota] rerank  +1.93 | dense #3 bm25 #4 | uhc__manual.pdf p.160 | uhc__manual#0585
+       section: Chapter 10: Our claims process > Corrected (replacement) claim submissions > • Paper claims
+       text:    – Enter frequency code 7 in box 22 for professional and box 64 for facility claims in the left-justified position – Include the original claim number in the Original Reference Number box
+    5. [quota] rerank  +1.67 | dense #10 bm25 #17 | uhc__manual.pdf p.143 | uhc__manual#0518
+       section: Chapter 10: Our claims process > 2. Claim submissions > Initial Claim Submissions
+       text:    Initial claim submissions should be inclusive of the services you would like to be considered for payment and should follow CMS, state and national correct coding requirements. Claims should be filed ...
+
+  Retrieval time: 1.13 s; chunks handed to the LLM: 3
+
+====================================================================================================
+EXAMPLE 10: plan_exclusion — Plan exclusion
+====================================================================================================
+Source:    existing claim SYN-26-000116
+Payer:     UHC
+CPT:       99213 — office visit (family: none -> no coverage-policy search)
+Diagnosis: M54.16 — low back pain / lumbar radiculopathy
+CARC:      204 — This service/equipment/drug is not covered under the patient's current benefit plan
+RARCs:     (none)
+Category:  non_covered (from the CARC table)
+
+  Task 1: payer_manual / EXCLUSIONS -> status: ok
+    filter:  {"$and": [{"payer": {"$in": ["UHC", "ALL"]}}, {"doc_type": "payer_manual"}]}   (2036 chunks match)
+    dense query:   services excluded from coverage, non-covered services
+    keyword query: 99213 204 excluded exclusions non-covered services not covered
+    section label: EXCLUSIONS (2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage)
+    1. [S1]    rerank  +2.53 | dense #4 bm25 #- | uhc__manual.pdf p.168 | uhc__manual#0611
+       section: Chapter 11: Compensation > Charging members > Charging members for noncovered services > • Provided notice through an article on UHCprovider.com, including clinical protocols and/or medical policies
+       text:    • Determined that the planned service or item is not covered and have communicated that determination In addition to the consent requirements, if you know or have reason to suspect that a commercial m...
+    2. [S2]    rerank  +2.39 | dense #- bm25 #2 | uhc__manual.pdf p.242 | uhc__manual#0924
+       section: Capitation and/or delegation supplement > Medical management > Transplant services/case management > • Authorization and management of all non-transplant related services (i.e., medically necessary, covered services
+       text:    for the member) is the delegated medical group’s/IPA’s responsibility. Non-transplant-related services include those services needed to treat the member’s underlying disease and maintain the member un...
+    3. [S3]    rerank  +1.77 | dense #14 bm25 #17 | uhc__manual.pdf p.168 | uhc__manual#0610
+       section: Chapter 11: Compensation > Charging members > Charging members for noncovered services > • An estimate of the charges for that service • A statement of reason for your belief the service may not be covered
+       text:    • When we determine the planned services are not covered services, a statement that we have determined the service is not covered and that the member knows our determination and agrees to be responsib...
+    4. [quota] rerank  +1.75 | dense #2 bm25 #5 | uhc__manual.pdf p.338 | uhc__manual#1367
+       section: Oxford commercial supplement > Radiology and cardiology procedures > Emergencies and urgent care > Out-of-country resident members > NJ Small Group/PPO FP and Liberty
+       text:    Services provided outside of the United States are excluded unless the covered member is outside of the United States for one of the following reasons: • Travel, provided the travel is for a reason ot...
+    5. [quota] rerank  +1.46 | dense #3 bm25 #- | uhc__manual.pdf p.115 | uhc__manual#0385
+       section: Chapter 7: Medical management > Medical management denials/adverse determinations > Denials, delays or modifications > • Due to extraordinary, exigent or other nonroutine circumstances and is in the member’s interest
+       text:    – Delay in delivery – Access to an approved service postponed for a specified period or until a specified date will occur. This is not the same as a modification. A written notification in the denial ...
+
+  Retrieval time: 1.19 s; chunks handed to the LLM: 3
+
+====================================================================================================
+SUMMARY
+====================================================================================================
+aetna_gap_necessity          AETNA     medical_necessity    kept 4  (2.28 s)  NECESSITY_CRITERIA:ok:3 / APPEAL:ok:1 / APPEAL:no_documents:0
+cigna_gap_necessity          CIGNA     medical_necessity    kept 6  (2.28 s)  NECESSITY_CRITERIA:ok:3 / APPEAL:ok:3 / APPEAL:no_documents:0
+auth_on_claim_denied         AETNA     prior_auth           kept 0  (1.06 s)  PRIOR_AUTH:below_threshold:0
+uhc_necessity                UHC       medical_necessity    kept 2  (2.49 s)  NECESSITY_CRITERIA:ok:1 / APPEAL:ok:1 / APPEAL:no_documents:0
+medicare_late_filing         MEDICARE  timely_filing        kept 3  (1.36 s)  FILING:no_documents:0 / FILING:ok:3
+cigna_on_time_late_filing    CIGNA     timely_filing        kept 2  (1.04 s)  FILING:ok:2 / FILING:no_documents:0
+exact_duplicate              AETNA     duplicate            kept 0  (1.14 s)  DUPLICATE:below_threshold:0
+duplicate_no_prior           AETNA     duplicate            kept 0  (1.16 s)  DUPLICATE:below_threshold:0
+missing_field                UHC       missing_information  kept 3  (1.13 s)  CORRECTED_CLAIM:ok:3
+plan_exclusion               UHC       non_covered          kept 3  (1.19 s)  EXCLUSIONS:ok:3
+
+Payer check over every reranked candidate (260): OK, none from another payer
+Reranker scores: min -11.38, quartiles -6.49 / -3.67 / -0.62, max +6.43; 54 of 260 at or above 0.0

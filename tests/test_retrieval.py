@@ -289,7 +289,18 @@ def test_task_without_documents_returns_nothing_and_is_dropped(client):
         RetrievalRequest(DenialCategory.TIMELY_FILING, Payer.AETNA, cpt="27447", carc="29"))
     cms = [t for t in res.tasks if t.task.doc_type == DocType.CMS_MANUAL][0]
     assert cms.status == "no_documents" and cms.subset_size == 0
-    assert all(label.split(" (")[0] != "MEDICARE FILING RULES" for label, _ in res.sections())
+    kept = [c for _, chunks in res.sections() for c in chunks]
+    assert kept and all(c.metadata["doc_type"] == "payer_manual" for c in kept)
+
+
+def test_medicare_timely_filing_searches_cms_manual_with_filing_query(client):
+    """After the stage-3 review: the cms_manual task uses FILING and finds the claim filing limit."""
+    res = _retriever(client, min_score=-100).retrieve(
+        RetrievalRequest(DenialCategory.TIMELY_FILING, Payer.MEDICARE, cpt="97140", carc="29"))
+    manual, cms = res.tasks
+    assert manual.status == "no_documents"                     # Medicare has no payer manual
+    assert cms.task.template == QueryTemplate.FILING and cms.status == "ok"
+    assert "12 months" in cms.kept[0].text
 
 
 def test_threshold_never_pads_with_weak_chunks(client):

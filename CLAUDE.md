@@ -277,7 +277,7 @@ nothing falls through. Tasks whose filter matches no documents (e.g.
 
 | Category | Tasks |
 |---|---|
-| timely_filing | payer_manual: FILING · cms_manual: FILING_GOOD_CAUSE |
+| timely_filing | payer_manual: FILING · cms_manual: FILING |
 | prior_auth | payer_manual: PRIOR_AUTH |
 | medical_necessity | coverage_policy: NECESSITY_CRITERIA · payer_manual: APPEAL · cms_manual: APPEAL |
 | missing_information | payer_manual: CORRECTED_CLAIM |
@@ -294,7 +294,6 @@ is a filter):
 
 ```
 FILING             "timely filing limit and claim submission deadline, exceptions and delay reason codes"
-FILING_GOOD_CAUSE  "time limit for filing claims and good cause exceptions for late filing"
 PRIOR_AUTH         "prior authorization requirements for {procedure_text}, retroactive authorization, resubmitting a claim with the authorization number"
 NECESSITY_CRITERIA "medical necessity criteria for {procedure_text} in {diagnosis_text}: required conservative treatment, duration of non-surgical management, physical therapy, imaging findings, documentation"
 APPEAL             "how to appeal a denied claim: appeal levels, filing deadline for the appeal, required documentation"
@@ -305,6 +304,11 @@ EXCLUSIONS         "services excluded from coverage, non-covered services"
 ELIGIBILITY        "member eligibility verification, coverage termination, billing the correct payer"
 CONTRACT           "fee schedule, contracted rates, payment disputes"
 ```
+
+(Changed after the stage 3 review: timely_filing's `cms_manual` task originally
+used a separate FILING_GOOD_CAUSE template. It pulled the Chapter 29 deadlines for
+filing *appeals*; FILING on `cms_manual` returns Chapter 1 §70, the 12-month claim
+filing limit, and §70.7, its exceptions. FILING_GOOD_CAUSE was removed.)
 
 The **code's own meaning** is not retrieved — it comes straight from the CARC
 and RARC tables and is always included in the LLM context, cited as

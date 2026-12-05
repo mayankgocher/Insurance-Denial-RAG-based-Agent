@@ -29,7 +29,6 @@ from app.core.procedures import UNKNOWN_DIAGNOSIS_TEXT, UNKNOWN_PROCEDURE_TEXT
 
 class QueryTemplate(str, Enum):
     FILING = "FILING"
-    FILING_GOOD_CAUSE = "FILING_GOOD_CAUSE"
     PRIOR_AUTH = "PRIOR_AUTH"
     NECESSITY_CRITERIA = "NECESSITY_CRITERIA"
     APPEAL = "APPEAL"
@@ -43,7 +42,6 @@ class QueryTemplate(str, Enum):
 
 QUERY_TEMPLATES: Dict[QueryTemplate, str] = {
     QueryTemplate.FILING: "timely filing limit and claim submission deadline, exceptions and delay reason codes",
-    QueryTemplate.FILING_GOOD_CAUSE: "time limit for filing claims and good cause exceptions for late filing",
     QueryTemplate.PRIOR_AUTH: ("prior authorization requirements for {procedure_text}, retroactive authorization, "
                                "resubmitting a claim with the authorization number"),
     QueryTemplate.NECESSITY_CRITERIA: ("medical necessity criteria for {procedure_text} in {diagnosis_text}: "
@@ -69,8 +67,12 @@ class RetrievalTask:
 
 _T, _D = QueryTemplate, DocType
 ROUTING_TABLE: Dict[DenialCategory, Tuple[RetrievalTask, ...]] = {
+    # Both timely-filing tasks use the FILING query. On cms_manual it finds the claim filing
+    # limit (Medicare Claims Processing Manual ch. 1 §70) and its exceptions (§70.7). A separate
+    # "good cause" query was dropped after stage 3: it pulled the ch. 29 deadlines for filing
+    # *appeals*, which do not apply to a late claim (logs/stage-3-medicare-filing-probe.txt).
     DenialCategory.TIMELY_FILING: (RetrievalTask(_D.PAYER_MANUAL, _T.FILING),
-                                   RetrievalTask(_D.CMS_MANUAL, _T.FILING_GOOD_CAUSE)),
+                                   RetrievalTask(_D.CMS_MANUAL, _T.FILING)),
     DenialCategory.PRIOR_AUTH: (RetrievalTask(_D.PAYER_MANUAL, _T.PRIOR_AUTH),),
     DenialCategory.MEDICAL_NECESSITY: (RetrievalTask(_D.COVERAGE_POLICY, _T.NECESSITY_CRITERIA),
                                        RetrievalTask(_D.PAYER_MANUAL, _T.APPEAL),

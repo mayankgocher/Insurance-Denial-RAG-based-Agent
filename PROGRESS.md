@@ -309,3 +309,36 @@ Builder defaults: service date = the patient's existing claim for that procedure
    - Some CMS paths carry a stale parent, e.g. "Leave of Absence 'Carve-Out' Example > 70 - Time Limitations…".
    - Page numbers and chunk text are unaffected.
 6. **Not done here (later stages):** the context sent to the LLM (`format_context()` exists, but redaction and prompts are stage 4), and the retrieval eval set (§14 "Later").
+
+---
+
+## Stage 3 — review fixes
+
+Review decision (stage 3, open question 1): option (a) as a **replacement**. In the timely_filing route, `cms_manual: FILING_GOOD_CAUSE` becomes `cms_manual: FILING`, and the FILING_GOOD_CAUSE template is removed. The 0.0 reranker threshold stays; it will be tuned with an eval set after stage 4.
+
+### Built
+- `app/core/routing.py` — timely_filing tasks are now `payer_manual: FILING · cms_manual: FILING`; `FILING_GOOD_CAUSE` removed from `QueryTemplate` and `QUERY_TEMPLATES`, with a comment giving the reason
+- `app/retrieval/search.py` — removed the FILING_GOOD_CAUSE key terms and the "MEDICARE FILING RULES" label (the CMS task is labelled "FILING RULES" like the payer-manual one)
+- `CLAUDE.md` §6.6 — routing table and template list updated, with a note on the change
+- `tests/test_tables.py` — `test_routing_table_matches_claude_md` expects the new route
+- `tests/test_retrieval.py` — `test_task_without_documents_returns_nothing_and_is_dropped` no longer refers to the removed label; new `test_medicare_timely_filing_searches_cms_manual_with_filing_query` (tiny corpus: the CMS task uses FILING and its first kept chunk has the "12 months" rule)
+- `scripts/probe_medicare_filing.py` — **deleted**: it compared the two templates and cannot run once FILING_GOOD_CAUSE is gone. Its output, the evidence for this decision, stays in `logs/stage-3-medicare-filing-probe.txt`
+
+### Deviations from CLAUDE.md
+| What changed | Why | Evidence |
+|---|---|---|
+| None beyond the reviewed change above (CLAUDE.md §6.6 was updated to match) | | |
+
+### Test results
+- **216 passed, 0 skipped, 0 failed** — `logs/stage-3-review-fixes-tests.txt` (215 before, +1 new test; routing tests l.221–222, new Medicare test l.143)
+- `scripts/inspect_retrieval.py` rerun — `logs/stage-3-review-fixes-retrieval.txt` (the stage 3 log `logs/stage-3-retrieval.txt` is kept unchanged as the before state). The index was not rebuilt; only the query side changed.
+- **Medicare late-filing example (l.236–275) now keeps §70:**
+  - S1 = `cms__manual__ch01-billing#0336`, "70 - Time Limitations for Filing Part A and Part B Claims", p.183, rerank +2.60 (l.257)
+  - S2 = `cms__manual__ch01-billing#0356`, "70.7 - Exceptions Allowing Extension of Time Limit", p.190, +2.04 (l.260)
+  - S3 = `cms__manual__ch29-appeals#0029`, "240.2 … Good Cause for Late Filing by Beneficiaries > A. Conditions", p.16, +1.99 (l.263)
+- Cigna on-time late filing: unchanged (same FILING query on the Cigna payer manual; its CMS task has no documents and is dropped)
+- Payer check over all 260 candidates: OK (l.465). Reranker scores: 54 of 260 at or above 0.0 (before: 61), because the Medicare task's chunks now score lower against the FILING query than the Chapter 29 chunks did against the good-cause query
+
+### Not done / open questions
+- S3 in the Medicare case is still a Chapter 29 appeals passage (good cause for *beneficiaries'* late appeals), which passes the threshold and fills the third slot. Stage 1 extraction must take the filing limit from §70 (S1), not from S3. Threshold or quota tuning with the eval set may remove it.
+- Stage 3 open questions 2–6 (Aetna prior-auth/duplicate below threshold, UHC supplements, Cigna partial-knee chunk, heading heuristics) are unchanged.

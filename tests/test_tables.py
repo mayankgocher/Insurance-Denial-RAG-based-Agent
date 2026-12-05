@@ -185,7 +185,7 @@ def test_every_category_is_routed():
 def test_routing_table_matches_claude_md():
     T, D = routing.QueryTemplate, DocType
     expected = {
-        "timely_filing": [(D.PAYER_MANUAL, T.FILING), (D.CMS_MANUAL, T.FILING_GOOD_CAUSE)],
+        "timely_filing": [(D.PAYER_MANUAL, T.FILING), (D.CMS_MANUAL, T.FILING)],
         "prior_auth": [(D.PAYER_MANUAL, T.PRIOR_AUTH)],
         "medical_necessity": [(D.COVERAGE_POLICY, T.NECESSITY_CRITERIA), (D.PAYER_MANUAL, T.APPEAL),
                               (D.CMS_MANUAL, T.APPEAL)],
