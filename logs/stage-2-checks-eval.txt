@@ -1,0 +1,83 @@
+﻿Denied claims evaluated: 878
+
+duplicate  (no LLM needed): 155/155 agree (100.0%)
+  expected \ predicted              valid_denial  probable_payer_error    needs_human_review
+  valid_denial                               104                     0                     0
+  probable_payer_error                         0                    51                     0
+  needs_human_review                           0                     0                     0
+
+missing_information  (no LLM needed): 161/161 agree (100.0%)
+  expected \ predicted              valid_denial  probable_payer_error    needs_human_review
+  valid_denial                               141                     0                     0
+  probable_payer_error                         0                    20                     0
+  needs_human_review                           0                     0                     0
+
+prior_auth  (no LLM needed): 150/150 agree (100.0%)
+  expected \ predicted              valid_denial  probable_payer_error    needs_human_review
+  valid_denial                               134                     0                     0
+  probable_payer_error                         0                    16                     0
+  needs_human_review                           0                     0                     0
+
+coding_error  (no check -> review): 60/60 agree (100.0%)
+  expected \ predicted              valid_denial  probable_payer_error    needs_human_review
+  valid_denial                                 0                     0                     0
+  probable_payer_error                         0                     0                     0
+  needs_human_review                           0                     0                    60
+
+medical_necessity  (hand-supplied thresholds): 80/80 agree (100.0%)
+  expected \ predicted              valid_denial  probable_payer_error    needs_human_review
+  valid_denial                                24                     0                     0
+  probable_payer_error                         0                     4                     0
+  needs_human_review                           0                     0                    52
+
+non_covered  (no check -> review): 12/12 agree (100.0%)
+  expected \ predicted              valid_denial  probable_payer_error    needs_human_review
+  valid_denial                                 0                     0                     0
+  probable_payer_error                         0                     0                     0
+  needs_human_review                           0                     0                    12
+
+patient_eligibility  (no check -> review): 41/41 agree (100.0%)
+  expected \ predicted              valid_denial  probable_payer_error    needs_human_review
+  valid_denial                                 0                     0                     0
+  probable_payer_error                         0                     0                     0
+  needs_human_review                           0                     0                    41
+
+timely_filing  (hand-supplied thresholds): 219/219 agree (100.0%)
+  expected \ predicted              valid_denial  probable_payer_error    needs_human_review
+  valid_denial                                70                     0                     0
+  probable_payer_error                         0                    18                     0
+  needs_human_review                           0                     0                   131
+
+Disagreements: 0
+
+Example reason lines (first of each category/scenario):
+  [missing_information/missing_field] valid_denial — ec_RendProvNPI (RARC N290) is empty on the claim
+  [prior_auth/auth_never_obtained] valid_denial — no authorization number on the claim
+  [duplicate/no_prior_claim_flagged_duplicate] probable_payer_error — no earlier claim with the same member, procedure, service date and rendering provider
+  [coding_error/modifier_inconsistent] needs_human_review — coding denials need a coder to review the code and modifier combination
+  [patient_eligibility/coverage_terminated] needs_human_review — member eligibility cannot be checked from the claim history
+  [prior_auth/auth_obtained_not_transmitted] valid_denial — no authorization number on the claim
+  [medical_necessity/necessity_criteria_not_met] valid_denial — 3 weeks of conservative care, 2 weeks of formal PT; policy requires at least 6 weeks of conservative care (Cigna spine imaging (hand-supplied))
+  [medical_necessity/necessity_criteria_met] needs_human_review — 10 weeks of conservative care, 3 weeks of formal PT; no coverage-policy text found in the payer's documents
+  [timely_filing/on_time_denied_anyway] probable_payer_error — filed 87 days after service, within the 90-day limit (Cigna filing page (hand-supplied))
+  [duplicate/replacement_flagged_duplicate] probable_payer_error — claim is a replacement (frequency 7), which is meant to repeat the original
+  [duplicate/exact_duplicate] valid_denial — earlier claim SYN-26-004029 (received 2024-09-07) has the same member, procedure, service date and rendering provider
+  [missing_information/field_present_denied_anyway] probable_payer_error — ec_RendProvNPI (RARC N290) is populated on the claim
+  [non_covered/plan_exclusion] needs_human_review — plan-level benefit coverage cannot be checked: member plan documents are not public and the claim does not identify the plan
+  [timely_filing/late_no_delay_reason] needs_human_review — filed 97 days after service; the payer's documents do not state a filing limit
+  [timely_filing/late_with_delay_reason] needs_human_review — filed 111 days after service; limit 90 days (Cigna filing page (hand-supplied)); delay reason code 1 on the claim, so an exception may apply
+  [coding_error/bundled_service] needs_human_review — coding denials need a coder to review the code and modifier combination
+  [prior_auth/auth_on_claim_denied_anyway] probable_payer_error — authorization number AUTH83990759 is on the claim
+
+Recovery estimates for 878 denials (claim excluded from its own cohort):
+  payer+carc+cpt    300  (34.2%)
+  payer+carc        530  (60.4%)
+  carc               36  (4.1%)
+  none               12  (1.4%)
+  small sample (n < 20): 467 (53.2%)
+Example labels:
+  payer+carc+cpt   SYN-26-000740: 60% (6 of 10 similar claims; same payer, denial code and procedure), small sample
+  payer+carc       SYN-26-002341: 25% (9 of 36 similar claims; same payer and denial code)
+  carc             SYN-26-000413: 55% (22 of 40 similar claims; same denial code, all payers)
+  none             SYN-26-005723: no estimate: too few similar claims (fewer than 8 finished denials)
+EXIT: 0

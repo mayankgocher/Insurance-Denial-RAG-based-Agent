@@ -52,6 +52,25 @@ async def get_conservative_history(session: AsyncSession, subscriber_id: str,
     return list((await session.scalars(stmt)).all())
 
 
+async def find_prior_duplicate(session: AsyncSession, *, subscriber_id: str, cpt: str, service_from: date,
+                               rendering_npi: str, received_before: date,
+                               exclude_claim_id: Optional[str] = None) -> Optional[Claim]:
+    """
+    The earliest-received claim with the same subscriber, CPT, service date and
+    rendering NPI that the payer received strictly before `received_before`.
+    The duplicate check's definition (CLAUDE.md §8).
+    """
+    stmt = (select(Claim)
+            .where(Claim.subscriber_id == subscriber_id, Claim.cpt == cpt,
+                   Claim.service_from == service_from, Claim.rendering_npi == rendering_npi,
+                   Claim.received_date < received_before)
+            .order_by(Claim.received_date, Claim.claim_id)
+            .limit(1))
+    if exclude_claim_id:
+        stmt = stmt.where(Claim.claim_id != exclude_claim_id)
+    return (await session.scalars(stmt)).first()
+
+
 async def load_patient_context(session: AsyncSession, subscriber_id: str) -> Optional[PatientContext]:
     """
     Everything the claim builder needs about an existing patient, or None if

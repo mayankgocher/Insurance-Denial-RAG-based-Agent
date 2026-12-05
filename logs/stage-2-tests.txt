@@ -1,0 +1,224 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\GenAI\Insurance Denial RAG based Agent
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 156 items
+
+tests/test_checks.py::test_timely_filing_verdicts[facts0-rules0-needs_human_review] PASSED [  0%]
+tests/test_checks.py::test_timely_filing_verdicts[facts1-None-needs_human_review] PASSED [  1%]
+tests/test_checks.py::test_timely_filing_verdicts[facts2-rules2-needs_human_review] PASSED [  1%]
+tests/test_checks.py::test_timely_filing_verdicts[facts3-rules3-valid_denial] PASSED [  2%]
+tests/test_checks.py::test_timely_filing_verdicts[facts4-rules4-valid_denial] PASSED [  3%]
+tests/test_checks.py::test_timely_filing_verdicts[facts5-rules5-probable_payer_error] PASSED [  3%]
+tests/test_checks.py::test_timely_filing_verdicts[facts6-rules6-probable_payer_error] PASSED [  4%]
+tests/test_checks.py::test_timely_filing_verdicts[facts7-rules7-needs_human_review] PASSED [  5%]
+tests/test_checks.py::test_timely_filing_reason_line PASSED              [  5%]
+tests/test_checks.py::test_timely_filing_gather PASSED                   [  6%]
+tests/test_checks.py::test_prior_auth PASSED                             [  7%]
+tests/test_checks.py::test_history_weeks_arithmetic PASSED               [  7%]
+tests/test_checks.py::test_medical_necessity_verdicts[facts0-rules0-needs_human_review] PASSED [  8%]
+tests/test_checks.py::test_medical_necessity_verdicts[facts1-rules1-needs_human_review] PASSED [  8%]
+tests/test_checks.py::test_medical_necessity_verdicts[facts2-rules2-needs_human_review] PASSED [  9%]
+tests/test_checks.py::test_medical_necessity_verdicts[facts3-None-needs_human_review] PASSED [ 10%]
+tests/test_checks.py::test_medical_necessity_verdicts[facts4-rules4-needs_human_review] PASSED [ 10%]
+tests/test_checks.py::test_medical_necessity_verdicts[facts5-rules5-needs_human_review] PASSED [ 11%]
+tests/test_checks.py::test_medical_necessity_verdicts[facts6-rules6-valid_denial] PASSED [ 12%]
+tests/test_checks.py::test_medical_necessity_verdicts[facts7-rules7-probable_payer_error] PASSED [ 12%]
+tests/test_checks.py::test_medical_necessity_verdicts[facts8-rules8-probable_payer_error] PASSED [ 13%]
+tests/test_checks.py::test_medical_necessity_verdicts[facts9-rules9-valid_denial] PASSED [ 14%]
+tests/test_checks.py::test_medical_necessity_verdicts[facts10-rules10-probable_payer_error] PASSED [ 14%]
+tests/test_checks.py::test_medical_necessity_verdicts[facts11-rules11-valid_denial] PASSED [ 15%]
+tests/test_checks.py::test_medical_necessity_reason_line PASSED          [ 16%]
+tests/test_checks.py::test_medical_necessity_gather_uses_the_history PASSED [ 16%]
+tests/test_checks.py::test_new_patient_medical_necessity_is_review PASSED [ 17%]
+tests/test_checks.py::test_duplicate_verdicts[facts0-valid_denial] PASSED [ 17%]
+tests/test_checks.py::test_duplicate_verdicts[facts1-probable_payer_error] PASSED [ 18%]
+tests/test_checks.py::test_duplicate_verdicts[facts2-probable_payer_error] PASSED [ 19%]
+tests/test_checks.py::test_duplicate_verdicts[facts3-probable_payer_error] PASSED [ 19%]
+tests/test_checks.py::test_duplicate_verdicts[facts4-needs_human_review] PASSED [ 20%]
+tests/test_checks.py::test_duplicate_verdicts[facts5-needs_human_review] PASSED [ 21%]
+tests/test_checks.py::test_duplicate_gather_finds_the_original PASSED    [ 21%]
+tests/test_checks.py::test_built_duplicate_finds_the_stored_claim PASSED [ 22%]
+tests/test_checks.py::test_missing_information_verdicts[statuses0-valid_denial] PASSED [ 23%]
+tests/test_checks.py::test_missing_information_verdicts[statuses1-probable_payer_error] PASSED [ 23%]
+tests/test_checks.py::test_missing_information_verdicts[statuses2-needs_human_review] PASSED [ 24%]
+tests/test_checks.py::test_missing_information_verdicts[statuses3-needs_human_review] PASSED [ 25%]
+tests/test_checks.py::test_missing_information_verdicts[statuses4-needs_human_review] PASSED [ 25%]
+tests/test_checks.py::test_missing_information_verdicts[statuses5-valid_denial] PASSED [ 26%]
+tests/test_checks.py::test_missing_information_gather_reads_the_raw_837 PASSED [ 26%]
+tests/test_checks.py::test_no_check_categories_are_review[non_covered] PASSED [ 27%]
+tests/test_checks.py::test_no_check_categories_are_review[patient_eligibility] PASSED [ 28%]
+tests/test_checks.py::test_no_check_categories_are_review[coding_error] PASSED [ 28%]
+tests/test_checks.py::test_no_check_categories_are_review[contractual] PASSED [ 29%]
+tests/test_checks.py::test_no_check_categories_are_review[other] PASSED  [ 30%]
+tests/test_checks.py::test_non_covered_says_what_to_check PASSED         [ 30%]
+tests/test_checks.py::test_no_llm_checks_match_ground_truth_100_percent PASSED [ 31%]
+tests/test_checks.py::test_threshold_checks_match_ground_truth_with_hand_supplied_rules PASSED [ 32%]
+tests/test_checks.py::test_all_denials_match_ground_truth PASSED         [ 32%]
+tests/test_checks.py::test_pipeline_code_never_imports_the_eval_module PASSED [ 33%]
+tests/test_claim_builder.py::test_new_patient_claim_is_schema_valid_and_round_trips PASSED [ 33%]
+tests/test_claim_builder.py::test_same_spec_same_claim PASSED            [ 34%]
+tests/test_claim_builder.py::test_unknown_payer_rejected PASSED          [ 35%]
+tests/test_claim_builder.py::test_existing_patient_payer_is_locked PASSED [ 35%]
+tests/test_claim_builder.py::test_patient_context_required_for_existing_patient PASSED [ 36%]
+tests/test_claim_builder.py::test_timely_filing_extras PASSED            [ 37%]
+tests/test_claim_builder.py::test_prior_auth_extras PASSED               [ 37%]
+tests/test_claim_builder.py::test_missing_information_blanks_the_rarc_field[N290-ec_RendProvNPI] PASSED [ 38%]
+tests/test_claim_builder.py::test_missing_information_blanks_the_rarc_field[M76-ec_PrincipalDiagnosis] PASSED [ 39%]
+tests/test_claim_builder.py::test_unknown_rarc_noted_not_blanked PASSED  [ 39%]
+tests/test_claim_builder.py::test_duplicate_frequency PASSED             [ 40%]
+tests/test_claim_builder.py::test_existing_patient_defaults_come_from_their_record PASSED [ 41%]
+tests/test_claim_builder.py::test_received_date_follows_the_anchor_claim PASSED [ 41%]
+tests/test_claim_builder.py::test_carc18_build_is_received_after_every_stored_claim_it_could_duplicate PASSED [ 42%]
+tests/test_claim_builder.py::test_cigna_gap_build_spec_sees_the_patients_real_history PASSED [ 42%]
+tests/test_db.py::test_seeding_loads_every_generated_claim PASSED        [ 43%]
+tests/test_db.py::test_ground_truth_is_not_stored PASSED                 [ 44%]
+tests/test_db.py::test_indexes_exist PASSED                              [ 44%]
+tests/test_db.py::test_stored_fields_match_the_record PASSED             [ 45%]
+tests/test_db.py::test_blank_fields_become_null PASSED                   [ 46%]
+tests/test_db.py::test_main_carc_is_largest_adjustment PASSED            [ 46%]
+tests/test_db.py::test_was_paid_inferred_from_status_for_raw_claims PASSED [ 47%]
+tests/test_db.py::test_patient_claims_query PASSED                       [ 48%]
+tests/test_db.py::test_history_query_for_one_patient_returns_their_visits PASSED [ 48%]
+tests/test_db.py::test_history_query_matches_ground_truth_for_all_procedures PASSED [ 49%]
+tests/test_db.py::test_history_query_ignores_other_families_and_later_visits PASSED [ 50%]
+tests/test_db.py::test_find_claims_filters PASSED                        [ 50%]
+tests/test_db.py::test_load_patient_context PASSED                       [ 51%]
+tests/test_stats.py::test_most_specific_level_used_when_it_has_8 PASSED  [ 51%]
+tests/test_stats.py::test_falls_back_to_payer_carc_then_carc PASSED      [ 52%]
+tests/test_stats.py::test_no_estimate_below_8_everywhere PASSED          [ 53%]
+tests/test_stats.py::test_pending_and_paid_claims_are_excluded PASSED    [ 53%]
+tests/test_stats.py::test_small_sample_flag[8-True] PASSED               [ 54%]
+tests/test_stats.py::test_small_sample_flag[19-True] PASSED              [ 55%]
+tests/test_stats.py::test_small_sample_flag[20-False] PASSED             [ 55%]
+tests/test_stats.py::test_small_sample_flag[50-False] PASSED             [ 56%]
+tests/test_stats.py::test_claim_can_be_excluded_from_its_own_cohort PASSED [ 57%]
+tests/test_stats.py::test_percent_rounds_half_up PASSED                  [ 57%]
+tests/test_stats.py::test_carc_code_is_normalised PASSED                 [ 58%]
+tests/test_stats.py::test_no_payer_or_cpt_goes_straight_to_carc PASSED   [ 58%]
+tests/test_stats.py::test_estimates_on_the_generated_data PASSED         [ 59%]
+tests/test_tables.py::test_every_json_code_loaded PASSED                 [ 60%]
+tests/test_tables.py::test_contractual_overrides_applied[131] PASSED     [ 60%]
+tests/test_tables.py::test_contractual_overrides_applied[139] PASSED     [ 61%]
+tests/test_tables.py::test_contractual_overrides_applied[147] PASSED     [ 62%]
+tests/test_tables.py::test_contractual_overrides_applied[222] PASSED     [ 62%]
+tests/test_tables.py::test_contractual_overrides_applied[271] PASSED     [ 63%]
+tests/test_tables.py::test_contractual_overrides_applied[281] PASSED     [ 64%]
+tests/test_tables.py::test_contractual_overrides_applied[308] PASSED     [ 64%]
+tests/test_tables.py::test_contractual_overrides_applied[41] PASSED      [ 65%]
+tests/test_tables.py::test_contractual_overrides_applied[42] PASSED      [ 66%]
+tests/test_tables.py::test_contractual_overrides_applied[45] PASSED      [ 66%]
+tests/test_tables.py::test_contractual_overrides_applied[A2] PASSED      [ 67%]
+tests/test_tables.py::test_known_codes[29-timely_filing] PASSED          [ 67%]
+tests/test_tables.py::test_known_codes[197-prior_auth] PASSED            [ 68%]
+tests/test_tables.py::test_known_codes[50-medical_necessity] PASSED      [ 69%]
+tests/test_tables.py::test_known_codes[16-missing_information] PASSED    [ 69%]
+tests/test_tables.py::test_known_codes[18-duplicate] PASSED              [ 70%]
+tests/test_tables.py::test_known_codes[4-coding_error] PASSED            [ 71%]
+tests/test_tables.py::test_known_codes[97-coding_error] PASSED           [ 71%]
+tests/test_tables.py::test_known_codes[27-patient_eligibility] PASSED    [ 72%]
+tests/test_tables.py::test_known_codes[96-non_covered] PASSED            [ 73%]
+tests/test_tables.py::test_known_codes[204-non_covered] PASSED           [ 73%]
+tests/test_tables.py::test_known_codes[1-other] PASSED                   [ 74%]
+tests/test_tables.py::test_unknown_code_is_other[9999] PASSED            [ 75%]
+tests/test_tables.py::test_unknown_code_is_other[ZZ] PASSED              [ 75%]
+tests/test_tables.py::test_unknown_code_is_other[] PASSED                [ 76%]
+tests/test_tables.py::test_unknown_code_is_other[  ] PASSED              [ 76%]
+tests/test_tables.py::test_unknown_code_is_other[N290] PASSED            [ 77%]
+tests/test_tables.py::test_code_normalisation PASSED                     [ 78%]
+tests/test_tables.py::test_every_json_category_has_a_mapping PASSED      [ 78%]
+tests/test_tables.py::test_ai_note_is_never_in_citable_text PASSED       [ 79%]
+tests/test_tables.py::test_carc_category_matches_ground_truth_for_every_generated_denial PASSED [ 80%]
+tests/test_tables.py::test_rarc_table PASSED                             [ 80%]
+tests/test_tables.py::test_split_rarcs PASSED                            [ 81%]
+tests/test_tables.py::test_procedure_families[27447-knee_replacement] PASSED [ 82%]
+tests/test_tables.py::test_procedure_families[27446-knee_replacement] PASSED [ 82%]
+tests/test_tables.py::test_procedure_families[27130-hip_replacement] PASSED [ 83%]
+tests/test_tables.py::test_procedure_families[27125-hip_replacement] PASSED [ 83%]
+tests/test_tables.py::test_procedure_families[27132-hip_replacement] PASSED [ 84%]
+tests/test_tables.py::test_procedure_families[72148-lumbar_mri] PASSED   [ 85%]
+tests/test_tables.py::test_procedure_families[72149-lumbar_mri] PASSED   [ 85%]
+tests/test_tables.py::test_procedure_families[72158-lumbar_mri] PASSED   [ 86%]
+tests/test_tables.py::test_codes_without_family_are_none[99213] PASSED   [ 87%]
+tests/test_tables.py::test_codes_without_family_are_none[99214] PASSED   [ 87%]
+tests/test_tables.py::test_codes_without_family_are_none[97110] PASSED   [ 88%]
+tests/test_tables.py::test_codes_without_family_are_none[97140] PASSED   [ 89%]
+tests/test_tables.py::test_codes_without_family_are_none[97161] PASSED   [ 89%]
+tests/test_tables.py::test_codes_without_family_are_none[20610] PASSED   [ 90%]
+tests/test_tables.py::test_codes_without_family_are_none[80053] PASSED   [ 91%]
+tests/test_tables.py::test_codes_without_family_are_none[36415] PASSED   [ 91%]
+tests/test_tables.py::test_codes_without_family_are_none[83036] PASSED   [ 92%]
+tests/test_tables.py::test_unknown_cpt PASSED                            [ 92%]
+tests/test_tables.py::test_procedure_and_diagnosis_text PASSED           [ 93%]
+tests/test_tables.py::test_tables_match_the_generator PASSED             [ 94%]
+tests/test_tables.py::test_every_cpt_in_the_data_is_in_the_table PASSED  [ 94%]
+tests/test_tables.py::test_payer_mapping PASSED                          [ 95%]
+tests/test_tables.py::test_every_payer_name_in_the_data_maps PASSED      [ 96%]
+tests/test_tables.py::test_every_category_is_routed PASSED               [ 96%]
+tests/test_tables.py::test_routing_table_matches_claude_md PASSED        [ 97%]
+tests/test_tables.py::test_every_template_is_defined_and_used PASSED     [ 98%]
+tests/test_tables.py::test_templates_render_without_placeholders_or_payer_names PASSED [ 98%]
+tests/test_tables.py::test_necessity_query_text PASSED                   [ 99%]
+tests/test_tables.py::test_settings_defaults_and_env_override PASSED     [100%]
+
+=================================== PASSES ====================================
+______________ test_no_llm_checks_match_ground_truth_100_percent ______________
+---------------------------- Captured stdout call -----------------------------
+
+Checks needing no LLM vs ground truth:
+  duplicate: 155/155 agree
+    expected=probable_payer_error   predicted=probable_payer_error   n=51
+    expected=valid_denial           predicted=valid_denial           n=104
+  missing_information: 161/161 agree
+    expected=probable_payer_error   predicted=probable_payer_error   n=20
+    expected=valid_denial           predicted=valid_denial           n=141
+  prior_auth: 150/150 agree
+    expected=probable_payer_error   predicted=probable_payer_error   n=16
+    expected=valid_denial           predicted=valid_denial           n=134
+______ test_threshold_checks_match_ground_truth_with_hand_supplied_rules ______
+---------------------------- Captured stdout call -----------------------------
+
+Timely filing and medical necessity (hand-supplied corpus thresholds) vs ground truth:
+  medical_necessity: 80/80 agree
+    expected=needs_human_review     predicted=needs_human_review     n=52
+    expected=probable_payer_error   predicted=probable_payer_error   n=4
+    expected=valid_denial           predicted=valid_denial           n=24
+  timely_filing: 219/219 agree
+    expected=needs_human_review     predicted=needs_human_review     n=131
+    expected=probable_payer_error   predicted=probable_payer_error   n=18
+    expected=valid_denial           predicted=valid_denial           n=70
+_____________________ test_all_denials_match_ground_truth _____________________
+---------------------------- Captured stdout call -----------------------------
+
+All 878 denials vs ground truth:
+  coding_error: 60/60 agree
+    expected=needs_human_review     predicted=needs_human_review     n=60
+  duplicate: 155/155 agree
+    expected=probable_payer_error   predicted=probable_payer_error   n=51
+    expected=valid_denial           predicted=valid_denial           n=104
+  medical_necessity: 80/80 agree
+    expected=needs_human_review     predicted=needs_human_review     n=52
+    expected=probable_payer_error   predicted=probable_payer_error   n=4
+    expected=valid_denial           predicted=valid_denial           n=24
+  missing_information: 161/161 agree
+    expected=probable_payer_error   predicted=probable_payer_error   n=20
+    expected=valid_denial           predicted=valid_denial           n=141
+  non_covered: 12/12 agree
+    expected=needs_human_review     predicted=needs_human_review     n=12
+  patient_eligibility: 41/41 agree
+    expected=needs_human_review     predicted=needs_human_review     n=41
+  prior_auth: 150/150 agree
+    expected=probable_payer_error   predicted=probable_payer_error   n=16
+    expected=valid_denial           predicted=valid_denial           n=134
+  timely_filing: 219/219 agree
+    expected=needs_human_review     predicted=needs_human_review     n=131
+    expected=probable_payer_error   predicted=probable_payer_error   n=18
+    expected=valid_denial           predicted=valid_denial           n=70
+__ test_carc18_build_is_received_after_every_stored_claim_it_could_duplicate __
+---------------------------- Captured stdout call -----------------------------
+CARC-18 builds on stored procedure claims: 454; old default (service + 14) received on/before a stored claim: 241; new default violations: 0
+============================ 156 passed in 22.81s =============================

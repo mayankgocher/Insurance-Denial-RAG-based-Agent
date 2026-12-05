@@ -14,6 +14,7 @@ from typing import Any, Dict, List, Optional
 from app.core.carc import normalize_code
 from app.core.payers import payer_key
 from app.core.rarc import split_rarcs
+from app.db.models import Claim
 from app.models.edi_835 import EDI835
 from app.models.edi_837 import EDI837
 
@@ -99,6 +100,11 @@ def claim_row(edi_835: Dict[str, Any], edi_837: Dict[str, Any], *, was_paid: Opt
         "raw_835": e835.model_dump(),
         "raw_837": e837.model_dump(),
     }
+
+
+def orm_to_row(claim: Claim) -> Dict[str, Any]:
+    """A stored `Claim` -> the same dict shape `claim_row` returns, so checks take one input type."""
+    return {col.name: getattr(claim, col.name) for col in Claim.__table__.columns}
 
 
 def row_from_record(record: Dict[str, Any]) -> Dict[str, Any]:

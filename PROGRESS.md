@@ -146,3 +146,57 @@ Builder defaults: service date = the patient's existing claim for that procedure
 
 ### Not done / open questions
 - None for this fix. The duplicate check itself is stage 2.
+
+---
+
+## Stage 2 — Checks and statistics
+
+### Built
+- `app/checks/types.py` — `ExtractedRules`, the interface Stage 1 will fill: `coverage_found`, `filing_limit_days`, `min_weeks`, `min_formal_pt_weeks`, `source`. It is keyword-only. Also one frozen facts dataclass per check, and `VerdictResult` (verdict, one-line reason, actions, caveats; `.line` gives `verdict — reason`)
+- `app/checks/timely_filing.py`, `prior_auth.py`, `medical_necessity.py`, `duplicate.py`, `missing_information.py` — each has `gather` (pipeline step 2, facts) and `decide` (step 5, verdict), following the §8 table
+- `app/checks/no_check.py` — the other five categories → `needs_human_review`, with a pointer to what to check (non-covered uses the §13 wording)
+- `app/checks/runner.py` — `gather_facts(session, row)` runs only the check for the claim's own category; `decide(facts, rules)`
+- `app/db/queries.py` — `find_prior_duplicate` (same subscriber + CPT + service date + rendering NPI, received strictly earlier)
+- `app/db/extract.py` — `orm_to_row`, so stored, posted and built claims all reach the checks as the same dict
+- `app/stats/recovery.py` — §9 fallback chain (payer+CARC+CPT → payer+CARC → CARC → none) with a minimum of 8 finished denials. The count is always returned with the rate, `small_sample` is set when n < 20, and percentages round half up
+- `app/eval/checks_eval.py` — **evaluation only**. It reads ground truth and holds the hand-supplied thresholds (exactly the §5 "corpus states" table). A test checks that no pipeline module imports it or reads `ground_truth`
+- `scripts/eval_checks.py` — prints full confusion matrices for all 878 denials and the spread of recovery estimates over the fallback levels
+
+### Deviations from CLAUDE.md
+| What changed | Why | Evidence |
+|---|---|---|
+| **Interpretation, please confirm:** a null `min_formal_pt_weeks` means "no formal-PT requirement" and is not checked. Only a null `min_weeks` triggers review | §8 says "thresholds null → review". Read literally for both fields, every Cigna and lumbar-MRI case would be reviewed, because those policies state a duration but no separate formal-PT minimum. That contradicts §12's expected Cigna gap result (`probable_payer_error`) and the generator's ground truth. Risk: if Stage 1 fails to extract Aetna's PT rule, an Aetna claim would be judged on weeks alone. Stage 4 should make the extraction prompt distinguish "not required" from "not found" | `logs/stage-2-checks-eval.txt` (medical_necessity 80/80); `tests/test_checks.py::test_medical_necessity_verdicts` |
+| Recovery estimate can exclude the claim being analysed (`exclude_claim_id`) | For a stored, finished claim, its own outcome is what is being estimated; counting it leaks the answer into the estimate | `test_claim_can_be_excluded_from_its_own_cohort` |
+| Extra review branches not in §8: timely filing with a missing date; medical necessity for a CPT with no procedure family; duplicate with a match key missing, or frequency other than 1/7 (e.g. 8 void); missing information with a mix of a populated known RARC and an unknown RARC | Each is a case where the facts cannot support a verdict. A blank frequency is treated as original (1) | unit tests in `tests/test_checks.py` |
+| Timely filing: exactly at the limit counts as on time (`days > limit` → valid) | Follows §8 literally ("days > limit") | `test_timely_filing_verdicts` (90 vs 90) |
+| Added `scripts/eval_checks.py` and `app/eval/` | Readable confusion matrices for the reviewer; keeps ground-truth code out of the pipeline | `logs/stage-2-checks-eval.txt` |
+
+### Test results
+- **156 passed, 0 skipped, 0 failed** — `logs/stage-2-tests.txt` (with `-rP`, so the confusion counts printed by the tests are in the log)
+- Earlier run, kept as evidence: 149 passed, 7 failed — `logs/stage-2-tests-run1.txt`. All 7 were my unit tests calling `ExtractedRules(True, 12, 6)` positionally, which put 12 into `filing_limit_days` instead of `min_weeks`. The ground-truth tests already passed in that run. Fix: `ExtractedRules` is now keyword-only, so that mistake raises a `TypeError` instead of silently using a wrong threshold. The calls were rewritten with keywords.
+- **Acceptance: checks that need no LLM vs `ground_truth.expected_verdict` (100% required)**
+
+  | Category | Agree | expected valid → valid | expected payer_error → payer_error | Off-diagonal |
+  |---|---|---|---|---|
+  | prior_auth | 150/150 | 134 | 16 | 0 |
+  | duplicate | 155/155 | 104 | 51 | 0 |
+  | missing_information | 161/161 | 141 | 20 | 0 |
+
+- Timely filing and medical necessity, with hand-supplied thresholds (Cigna 90 days, Medicare 365, Aetna/UHC not stated; Aetna 12 weeks + 6 PT, Cigna 13 weeks, lumbar 6 weeks, UHC knee/hip not stated, UHC lumbar and Medicare no coverage document):
+  - timely_filing: 219/219 (70 valid, 18 payer error, 131 review)
+  - medical_necessity: 80/80 (24 valid, 4 payer error, 52 review)
+  - Unit tests cover every branch, including the gap pattern (13 weeks / 3 weeks PT): an Aetna-style rule gives `valid_denial`, a Cigna-style rule gives `probable_payer_error`
+- All 878 denials: 878/878 agree; the other categories (coding 60, eligibility 41, non-covered 12) are all `needs_human_review`, as expected — `logs/stage-2-checks-eval.txt`
+- Statistics tests: the level used when it has 8; fallback to payer+carc and to carc; no estimate below 8 everywhere; pending and paid claims excluded; small-sample boundaries at 8, 19, 20, 50; self-exclusion; half-up rounding (1 of 8 → 13%); CARC normalisation
+- Recovery estimates on the real data (878 denials, self excluded):
+  - payer+carc+cpt: 300 (34.2%)
+  - payer+carc: 530 (60.4%)
+  - carc: 36 (4.1%)
+  - none: 12 (1.4%)
+  - small sample: 467 (53.2%). §9 expected about 60%; the difference may come from excluding the claim itself and from counting all 878 denials
+
+### Not done / open questions
+- **Confirm the null-PT interpretation above** (it changes how a §8 rule is read).
+- Stage 4: extraction must give weeks, not months (Cigna "3 months" → 13 weeks here, the generator's value). If the LLM writes 12, patients with exactly 12 weeks flip from `valid_denial` to `probable_payer_error` under Cigna.
+- Only 4 medical-necessity denials in the data are `probable_payer_error`, so that branch has little real-data coverage (the unit tests cover it).
+- Verdict thresholds come from `app/eval` only in tests and evaluation; in the pipeline they will come from Stage-1 extraction (stage 4/5).
