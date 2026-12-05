@@ -1,0 +1,99 @@
+﻿
+== BAAI/bge-small-en-v1.5
+.venv\Scripts\python.exe : 
+At line:1 char:389
++ ... failed.txt; .venv\Scripts\python.exe -m scripts.download_models 2>&1  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF 
+Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: 
+UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your 
+machine does not support them in C:\Users\mayan\.cache\huggingface\hub\models--BAAI--bge-small-en-v1.5. Caching files 
+will still work but in a degraded version that might require more space on your disk. This warning can be disabled by 
+setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see 
+https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In 
+order to activate developer mode, see this article: 
+https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+
+Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 26.63it/s]
+Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 26.56it/s]
+local path: C:\Users\mayan\.cache\huggingface\hub\models--BAAI--bge-small-en-v1.5\snapshots\5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+  1_Pooling\config.json  0.00 MB
+  config.json  0.00 MB
+  config_sentence_transformers.json  0.00 MB
+  model.safetensors  133.47 MB
+  modules.json  0.00 MB
+  README.md  0.09 MB
+  sentence_bert_config.json  0.00 MB
+  special_tokens_map.json  0.00 MB
+  tokenizer.json  0.71 MB
+  tokenizer_config.json  0.00 MB
+  vocab.txt  0.23 MB
+total 134.5 MB, 0.9 s
+
+== cross-encoder/ms-marco-MiniLM-L-6-v2
+
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]D:\Projects\GenAI\Insurance Denial RAG based 
+Agent\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses 
+symlinks by default to efficiently store duplicated files but your machine does not support them in 
+C:\Users\mayan\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more 
+space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment 
+variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In 
+order to activate developer mode, see this article: 
+https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+'[WinError 10054] An existing connection was forcibly closed by the remote host' thrown while requesting GET https://hu
+ggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/xet-read-token/233902d25c440f23af6f7d6e94d2946bac0bee0a
+Retrying in 1s [Retry 1/5].
+D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: 
+UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your 
+machine does not support them in C:\Users\mayan\.cache\huggingface\hub\models--cross-encoder--ms-marco-MiniLM-L-6-v2. 
+Caching files will still work but in a degraded version that might require more space on your disk. This warning can 
+be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see 
+https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In 
+order to activate developer mode, see this article: 
+https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+
+Fetching 7 files:  14%|█▍        | 1/7 [03:35<21:31, 215.18s/it]
+  attempt 1/15 failed: RemoteProtocolError: Server disconnected without sending a response.
+  attempt 2/15 failed: IncompleteSnapshotError: The cached snapshot for 'cross-encoder/ms-marco-MiniLM-L-6-v2' (revision 'main', commit 233902d25c440f23af6f7d6e94d2946bac0bee0a) is incomplete: 4 file(s) are m
+  attempt 3/15 failed: IncompleteSnapshotError: The cached snapshot for 'cross-encoder/ms-marco-MiniLM-L-6-v2' (revision 'main', commit 233902d25c440f23af6f7d6e94d2946bac0bee0a) is incomplete: 4 file(s) are m
+  attempt 4/15 failed: IncompleteSnapshotError: The cached snapshot for 'cross-encoder/ms-marco-MiniLM-L-6-v2' (revision 'main', commit 233902d25c440f23af6f7d6e94d2946bac0bee0a) is incomplete: 4 file(s) are m
+  attempt 5/15 failed: IncompleteSnapshotError: The cached snapshot for 'cross-encoder/ms-marco-MiniLM-L-6-v2' (revision 'main', commit 233902d25c440f23af6f7d6e94d2946bac0bee0a) is incomplete: 4 file(s) are m
+  attempt 6/15 failed: IncompleteSnapshotError: The cached snapshot for 'cross-encoder/ms-marco-MiniLM-L-6-v2' (revision 'main', commit 233902d25c440f23af6f7d6e94d2946bac0bee0a) is incomplete: 4 file(s) are m
+
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]'[WinError 10054] An existing connection was forcibly closed by 
+the remote host' thrown while requesting HEAD https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/23390
+2d25c440f23af6f7d6e94d2946bac0bee0a/tokenizer.json
+Retrying in 1s [Retry 1/5].
+'[WinError 10054] An existing connection was forcibly closed by the remote host' thrown while requesting HEAD https://h
+uggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/tokenizer_config.js
+on
+Retrying in 1s [Retry 1/5].
+'[WinError 10054] An existing connection was forcibly closed by the remote host' thrown while requesting HEAD https://h
+uggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/tokenizer.json
+Retrying in 2s [Retry 2/5].
+
+Fetching 7 files:  43%|████▎     | 3/7 [00:03<00:05,  1.31s/it]
+  attempt 7/15 failed: RemoteProtocolError: Server disconnected without sending a response.
+
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+Fetching 7 files:  86%|████████▌ | 6/7 [00:00<00:00,  8.48it/s]
+Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00,  9.17it/s]
+local path: C:\Users\mayan\.cache\huggingface\hub\models--cross-encoder--ms-marco-MiniLM-L-6-v2\snapshots\233902d25c440f23af6f7d6e94d2946bac0bee0a
+  config.json  0.00 MB
+  model.safetensors  90.87 MB
+  README.md  0.00 MB
+  special_tokens_map.json  0.00 MB
+  tokenizer.json  0.71 MB
+  tokenizer_config.json  0.00 MB
+  vocab.txt  0.23 MB
+total 91.8 MB, 362.3 s

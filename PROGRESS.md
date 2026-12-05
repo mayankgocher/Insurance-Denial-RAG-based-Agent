@@ -200,3 +200,112 @@ Builder defaults: service date = the patient's existing claim for that procedure
 - Stage 4: extraction must give weeks, not months (Cigna "3 months" → 13 weeks here, the generator's value). If the LLM writes 12, patients with exactly 12 weeks flip from `valid_denial` to `probable_payer_error` under Cigna.
 - Only 4 medical-necessity denials in the data are `probable_payer_error`, so that branch has little real-data coverage (the unit tests cover it).
 - Verdict thresholds come from `app/eval` only in tests and evaluation; in the pipeline they will come from Stage-1 extraction (stage 4/5).
+
+---
+
+## Stage 3 — Ingestion and retrieval
+
+### Built
+- `app/retrieval/documents.py` — file name → metadata (§5 table: payer, doc_type, procedure or `"none"`); `Section` and `ParsedDocument` types
+- `app/retrieval/sections.py` — turns heading/text events into sections; drop rules (references, bibliographies, tables of contents, policy history, transmittals, per-file boilerplate); `fold_small_sections` for PDF pseudo-headings
+- `app/retrieval/parse_html.py` — BeautifulSoup parser. Removes script/style/nav/header/footer and reads `<main>` if present. Headings become markers; table cells are joined with `|`. Aetna bulletins keep only Policy, the code lists and Appendix. Cigna pages drop site boilerplate.
+- `app/retrieval/parse_pdf.py` — PyMuPDF (`import pymupdf`):
+  - drops repeated header/footer lines (margin + ≥3 pages), dot-leader TOC lines and rotated side text
+  - detects headings from font size and boldness, with levels by size
+  - keeps running chapter headers as level-0 headings
+- `app/retrieval/chunker.py` — chunks within a section:
+  - target 400 words, maximum 500 including overlap, 50-word overlap
+  - paragraph splits, then sentence splits, then word splits
+  - breadcrumb prefix on every chunk
+  - chunks under 5 words dropped
+  - `code_chunks()`: one chunk per CARC code, using the official description only (never the AI-written `note`)
+- `app/retrieval/models.py` — `Embedder` and `Reranker` interfaces:
+  - bge-small: normalised embeddings, with the BGE query instruction on queries
+  - cross-encoder: raw logits
+  - both load from the local Hugging Face cache first
+- `app/retrieval/index.py` — Chroma persistent client with telemetry off, collections `policies` and `codes`, cosine space. We pass our own embeddings, so Chroma never downloads its default model.
+- `app/retrieval/search.py` — `Retriever`. Each task applies its filter first (payer IN (claim payer, ALL), doc_type, procedure family for coverage), then:
+  - dense top 20 plus BM25+ top 20 over the same filtered subset
+  - RRF (k=60) → top 20, reranked against that task's own query
+  - threshold: logit ≥ 0.0; quota: 3 per task
+  - S# ids assigned across tasks, plus labelled sections and `format_context()`
+  - task statuses: `ok`, `below_threshold` (message "No specific guidance found in <payer>'s documents"), `no_documents` (dropped), `no_procedure_family` (coverage search skipped)
+  - `search_codes()` for the free-text path (§10.4)
+- `scripts/download_models.py` — fetches both models with retries and prints files and sizes
+- `scripts/build_index.py` — parses, chunks, embeds and stores. Prints per-file statistics, dropped sections and files with zero headings, then re-reads the stored index and checks it.
+- `scripts/pick_examples.py` — the §12 example cases → `data/examples.json` (pulled forward; see deviations)
+- `scripts/inspect_retrieval.py` — for each example: the claim facts, then per task the filter, queries and top 5 candidates. Each candidate shows file, page, chunk id, section, rerank/dense/BM25 ranks and its first 200 characters, plus whether it was kept. Ends with a summary, a payer cross-check and the score spread.
+- `scripts/probe_medicare_filing.py` — evidence for open question 1 below (changes nothing)
+- `tests/test_retrieval.py` (51 tests) — offline tests on a tiny corpus written at test time (PDFs drawn with PyMuPDF), with fake embedder and reranker
+- `tests/retrieval_fixtures.py` — that tiny corpus and the fake models
+- `tests/test_corpus_parsing.py` (8 tests) — parsing and chunking of the real corpus; offline, needs no models
+
+### Deviations from CLAUDE.md
+| What changed | Why | Evidence |
+|---|---|---|
+| Aetna bulletins also keep **Appendix** (§5 says Policy + code lists) | The Policy criteria point to it ("Kellgren-Lawrence Grade 3 or 4 (see Appendix)"). It is short (1–2 tables per bulletin). | `logs/stage-3-build-index.txt` l.224–229 (top-level sections indexed: Policy 27, code lists 34+8, Appendix 3) |
+| More sections dropped than §5 lists: tables of contents, "Policy History", CMS "Transmittals", Cigna web boilerplate ("Interested in getting credentialed?", "Related Resources", …), Aetna hip "Glossary of Terms" (outside the Aetna allow-list) | None of them states a rule; TOCs and revision histories match every query weakly | `logs/stage-3-build-index.txt` l.24–38 |
+| **BM25+** instead of plain BM25 (Okapi); only chunks containing a query term are ranked | In a small filtered subset, Okapi gives a term found in half the chunks an IDF of 0, so the exact CPT code scored nothing (seen in the tiny-corpus test) | `tests/test_retrieval.py::test_bm25_ranks_exact_cpt_code_first` |
+| PDF headings: (a) a size counts as a heading size only if under 15% of the document's characters use it; (b) a "heading" introducing under 30 words is folded into its enclosing section as an inline label; (c) running chapter headers ("Chapter 10: Our claims process") become level-0 headings | (a) In the eviCore PDFs 9pt reference text outweighs the 12pt body. (b) Bold table labels in the UHC guide otherwise create hundreds of 5-word sections; folding happens only into the enclosing section, so nothing crosses a real section. (c) The UHC chapter titles appear in the body only in the TOC; without this, sections carried a stale chapter (first run: corrected claims under "Chapter 8: …pharmacy") | first run `logs/stage-3-retrieval-run1.txt` l.399–400; fixed `logs/stage-3-build-index.txt` l.19 and `tests/test_corpus_parsing.py::test_uhc_guide_sections_carry_their_real_chapter` |
+| A small last piece of a section is folded into the chunk before it, so new text in a chunk can reach 450 words (target 400); body + overlap never exceeds 500 | Avoids 20-word tail chunks | `tests/test_corpus_parsing.py::test_chunk_sizes_within_limits` |
+| `scripts/pick_examples.py` built now (CLAUDE.md lists it under §12 frontend) | Stage 3 acceptance needs "each example case". `data/*.json` is git-ignored, so the chosen cases are printed to a log. | `logs/stage-3-examples.txt` |
+| Models load from the local cache first, and the download script retries | Connections to huggingface.co were reset repeatedly on this network | `logs/stage-3-model-download-run{1..4}-failed.txt`, `logs/stage-3-model-download.txt` l.66–99 |
+
+### Test results
+- **215 passed, 0 skipped, 0 failed** — `logs/stage-3-tests.txt`. That is 156 from earlier stages plus 59 new: 51 in `test_retrieval.py` and 8 in `test_corpus_parsing.py`. No test needs the network or the models.
+- **Not saved:** while writing the new tests I ran them 4 times with failures, and those outputs were seen only in the terminal:
+  - a section-label `KeyError` in the test
+  - the quota test, and the BM25 Okapi zero-IDF problem → BM25+
+  - a chunk-size bound that forgot tail folding
+  - a wrong expectation in the running-title test
+
+  Each was fixed in code or in the test before the saved run.
+- **Model download:** `logs/stage-3-model-download.txt`.
+  - bge-small-en-v1.5: 134.5 MB. Its files were fetched during runs 3–4 and the final run found them cached.
+  - ms-marco-MiniLM-L-6-v2: 91.8 MB, after 7 failed attempts in the final run.
+- **Index build:** `logs/stage-3-build-index.txt` (first build, before the chapter fix: `-run1`).
+  - 15 files, 3,744 policy chunks and 407 CARC code chunks; embedding took 248 s on CPU.
+  - Words per chunk min/median/max 5/82/440. Most sections in these documents are short and chunks never cross sections, so the median is well below the 200–400 target. 29 chunks are over 400 words.
+  - Zero files without detected headings.
+- **Acceptance checks:**
+  - *No chunk ever crosses payers.*
+    - Every stored chunk's payer matches its file (build log l.226).
+    - Every one of the 260 reranked candidates across all example tasks has the claim's payer or ALL (`logs/stage-3-retrieval.txt`, "Payer check").
+    - Tests: `test_filter_first_no_chunk_crosses_payers` (4 payers × 10 categories) and `test_chunk_payer_always_matches_its_file`.
+  - *Aetna Background/References absent.*
+    - 0 Aetna coverage chunks under Background or References; the indexed top-level sections are only Policy, the code lists and Appendix (build log l.227–228).
+    - Tests: `test_aetna_background_and_references_are_not_indexed`, `test_known_background_text_absent`.
+    - No chunk anywhere sits under a References or Bibliography heading (l.229).
+  - *Live script:* `logs/stage-3-retrieval.txt`, covering 10 example cases.
+    - Retrieval takes 1.3–3.1 s per claim on CPU after the models load.
+    - Reranker scores: min −11.38, median −3.64, max +6.55; 61 of 260 candidates are at or above 0.0.
+- **What the example cases retrieved:**
+  - Aetna hip: the Policy "Medical Necessity" chunks, including the 12-week / half formal-PT rule (`aetna__coverage__hip#0002`, S3).
+  - Cigna knee: the total-knee OA criteria with "at least three (3) months" of non-surgical management (`cigna__coverage__knee#0015`, S2).
+  - UHC knee: the "refer to InterQual" coverage rationale.
+  - Cigna filing: the "When to File" page (90 days) and its exceptions.
+  - UHC missing information: the corrected-claim (frequency code 7) section of Chapter 10.
+
+### Not done / open questions
+1. **Needs your decision (routing, §6.6). Medicare late filing does not reach the claim filing limit.**
+   - What happens:
+     - For a Medicare CARC-29 claim, the routed `payer_manual: FILING` task finds nothing, because Medicare has no payer manual.
+     - `cms_manual: FILING_GOOD_CAUSE` keeps three Chapter 29 passages about the deadline for filing *appeals*.
+     - Chapter 1 §70 "Time Limitations for Filing Part A and Part B Claims" passes the threshold (+3.77) but ranks 11th and misses the quota.
+   - Comparison: the existing FILING template run on `cms_manual` ranks §70 first and §70.7 (exceptions) second (`logs/stage-3-medicare-filing-probe.txt`).
+   - Without §70, Stage 1 cannot extract the 12-month limit, so the Medicare late-filing example would go to review instead of `valid_denial`.
+   - Options:
+     - (a) add `cms_manual: FILING` to timely_filing in the routing table (it only matches Medicare);
+     - (b) leave it and handle it in threshold/eval tuning.
+2. **Aetna prior auth and duplicate return no guidance at threshold 0.0.**
+   - Prior auth: the Aetna manual's general precertification passage (`aetna__manual#0108`, p.33) scores −6.44 against the long templated query.
+   - Duplicate: the Aetna manual has no duplicate-claims guidance at all (only 3 incidental uses of "duplicate").
+   - Both verdicts are deterministic (§8), so only the explanation is affected.
+   - §7 says to tune the threshold later with the eval set; not tuned here.
+3. **UHC guide supplements can outrank the main chapters.** For the UHC appeal task, the top kept chunk is from the *Oxford commercial supplement* (p.352). The section path names the supplement, so it is visible. A later fix could filter supplements by plan.
+4. **For stage 4: Cigna knee S3 is the wrong procedure.** S3 (`cigna__coverage__knee#0011`) is the patellofemoral *partial* replacement criteria, which uses the same "three (3) months" wording. The extraction prompt must take the rule from the section matching the claim's procedure.
+5. **Heading detection is heuristic.**
+   - Some bold bullet lines become section names, e.g. "• Determine authorization/notification requirements…" in the UHC guide.
+   - Some CMS paths carry a stale parent, e.g. "Leave of Absence 'Carve-Out' Example > 70 - Time Limitations…".
+   - Page numbers and chunk text are unaffected.
+6. **Not done here (later stages):** the context sent to the LLM (`format_context()` exists, but redaction and prompts are stage 4), and the retrieval eval set (§14 "Later").

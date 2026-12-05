@@ -1,0 +1,22 @@
+﻿Wrote 10 examples to data\examples.json
+
+aetna_gap_necessity          AETNA     CPT 27132 (conversion to total hip replacement) CARC 50   expected valid_denial          candidates   3  SYN-26-000672
+                             16 weeks of conservative care but 0 weeks of formal PT; Aetna requires half of >=12 weeks as formal PT. Same history pattern as the Cigna case.
+cigna_gap_necessity          CIGNA     CPT 27447 (total knee replacement (knee arthroplasty)) CARC 50   expected probable_payer_error  candidates   4  build {'patient_id': 'MBR100000078', 'payer': 'CIGNA', 'cpt': '27447', 'carc': '50'}
+                             13 weeks of provider-directed care, 5 weeks formal PT; Cigna asks for >=3 months of care with no separate PT minimum, so the denial looks wrong.
+auth_on_claim_denied         AETNA     CPT 27132 (conversion to total hip replacement) CARC 197  expected probable_payer_error  candidates  16  SYN-26-000276
+                             CARC 197 although the claim carries an authorization number.
+uhc_necessity                UHC       CPT 27447 (total knee replacement (knee arthroplasty)) CARC 50   expected needs_human_review    candidates   7  SYN-26-000243
+                             UHC's knee/hip policies defer to InterQual, which is not in the corpus: abstain.
+medicare_late_filing         MEDICARE  CPT 97140 (physical therapy, manual therapy) CARC 29   expected valid_denial          candidates  38  SYN-26-000072
+                             CARC 29 on a Medicare claim filed late with no delay reason.
+cigna_on_time_late_filing    CIGNA     CPT 99214 (office visit) CARC 29   expected probable_payer_error  candidates  10  SYN-26-000958
+                             Filed within Cigna's 90-day limit, denied with CARC 29 anyway.
+exact_duplicate              AETNA     CPT 97140 (physical therapy, manual therapy) CARC 18   expected valid_denial          candidates 104  SYN-26-005961
+                             An identical earlier claim exists: valid denial.
+duplicate_no_prior           AETNA     CPT 83036 (lab test) CARC 18   expected probable_payer_error  candidates  20  SYN-26-000901
+                             CARC 18 but no matching earlier claim exists.
+missing_field                UHC       CPT 99213 (office visit) CARC 16   expected valid_denial          candidates 141  SYN-26-000019
+                             CARC 16 with a RARC pointing at a field that is empty on the claim.
+plan_exclusion               UHC       CPT 99213 (office visit) CARC 204  expected needs_human_review    candidates  12  SYN-26-000116
+                             Benefit-plan exclusion: plan documents are not public, so human review.

@@ -1,0 +1,137 @@
+﻿.venv\Scripts\python.exe : Traceback (most recent call last):
+At line:1 char:302
++ ... tch {} } }; .venv\Scripts\python.exe -m scripts.download_models 2>&1  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpx2\_transports\default.py", 
+line 95, in map_httpcore_exceptions
+    yield
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpx2\_transports\default.py", 
+line 246, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based 
+Agent\.venv\Lib\site-packages\httpcore2\_sync\connection_pool.py", line 251, in handle_request
+    raise exc from None
+  File "D:\Projects\GenAI\Insurance Denial RAG based 
+Agent\.venv\Lib\site-packages\httpcore2\_sync\connection_pool.py", line 233, in handle_request
+    response = connection.handle_request(pool_request.request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpcore2\_sync\connection.py", 
+line 96, in handle_request
+    raise exc
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpcore2\_sync\connection.py", 
+line 76, in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpcore2\_sync\connection.py", 
+line 142, in _connect
+    stream = stream.start_tls(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpcore2\_backends\sync.py", line 
+155, in start_tls
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpcore2\_exceptions.py", line 16, 
+in map_exceptions
+    raise to_exc(exc) from exc
+httpcore2.ConnectError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Projects\GenAI\Insurance Denial RAG based 
+Agent\.venv\Lib\site-packages\huggingface_hub\_snapshot_download.py", line 280, in snapshot_download
+    repo_info = api.repo_info(repo_id=repo_id, repo_type=repo_type, revision=revision)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based 
+Agent\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\huggingface_hub\hf_api.py", line 
+3551, in repo_info
+    return method(
+           ^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based 
+Agent\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\huggingface_hub\hf_api.py", line 
+3230, in model_info
+    r = get_session().get(path, headers=headers, timeout=timeout, params=params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpx2\_client.py", line 1112, in 
+get
+    return self.request(
+           ^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpx2\_client.py", line 793, in 
+request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpx2\_client.py", line 976, in 
+send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpx2\_client.py", line 1004, in 
+_send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpx2\_client.py", line 1039, in 
+_send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpx2\_client.py", line 1072, in 
+_send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpx2\_transports\default.py", 
+line 245, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpx2\_transports\default.py", 
+line 112, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx2.ConnectError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\scripts\download_models.py", line 38, in <module>
+    main()
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\scripts\download_models.py", line 27, in main
+    path = Path(snapshot_download(name, allow_patterns=["*.json", "*.txt", "*.safetensors", "*.model",
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based 
+Agent\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\huggingface_hub\utils\_http.py", 
+line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based 
+Agent\.venv\Lib\site-packages\huggingface_hub\_snapshot_download.py", line 353, in snapshot_download
+    _raise_if_incomplete_snapshot(
+  File "D:\Projects\GenAI\Insurance Denial RAG based 
+Agent\.venv\Lib\site-packages\huggingface_hub\_snapshot_download.py", line 599, in _raise_if_incomplete_snapshot
+
+== BAAI/bge-small-en-v1.5
+local path: C:\Users\mayan\.cache\huggingface\hub\models--BAAI--bge-small-en-v1.5\snapshots\5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+  tokenizer.json  0.71 MB
+total 0.7 MB, 0.1 s
+
+== cross-encoder/ms-marco-MiniLM-L-6-v2
+    raise IncompleteSnapshotError(
+huggingface_hub.errors.IncompleteSnapshotError: The cached snapshot for 'cross-encoder/ms-marco-MiniLM-L-6-v2' 
+(revision 'main', commit 233902d25c440f23af6f7d6e94d2946bac0bee0a) is incomplete: 6 file(s) are missing (README.md, 
+model.safetensors, special_tokens_map.json, ... (3 more)). The Hub could not be reached (ConnectError: [WinError 
+10054] An existing connection was forcibly closed by the remote host). Re-run the download with network access to 
+complete the snapshot.

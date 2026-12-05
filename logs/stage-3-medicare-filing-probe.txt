@@ -1,0 +1,42 @@
+﻿.venv\Scripts\python.exe : 
+At line:1 char:302
++ ... tch {} } }; .venv\Scripts\python.exe -m scripts.probe_medicare_filing ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3166.17it/s]
+
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 105/105 [00:00<00:00, 3444.49it/s]
+
+== ROUTED (CLAUDE.md §6.6): cms_manual / FILING_GOOD_CAUSE
+   query: time limit for filing claims and good cause exceptions for late filing
+    1. KEPT   +6.55  cms__manual__ch29-appeals#0027   p.16  240.1 - Good Cause
+    2. KEPT   +6.20  cms__manual__ch29-appeals#0030   p.17  B. Examples
+    3. KEPT   +5.95  cms__manual__ch29-appeals#0026   p.16  B. Extension of Time Limit for Filing a Request for Redetermination
+    4.        +5.19  cms__manual__ch29-appeals#0025   p.16  A. Time Limits for Each Level of Appeal
+    5.        +4.84  cms__manual__ch29-appeals#0192   p.83  320.2 - Time Limit for Filing a Request for a Reconsideration
+    6.        +4.80  cms__manual__ch29-appeals#0066   p.29  1. Missing Appointment when the Beneficiary is the Party
+    7.        +4.80  cms__manual__ch29-appeals#0162   p.64  Model Redetermination Dismissal Notice For An Untimely Appeal
+    8.        +4.79  cms__manual__ch29-appeals#0129   p.49  310.2 - Time Limit for Filing a Request for Redetermination
+    9.        +4.67  cms__manual__ch29-appeals#0029   p.16  A. Conditions
+   10.        +4.64  cms__manual__ch29-appeals#0065   p.29  C. Untimely Appeal Request Submitted With an Incomplete or Defective Appointment
+   11.        +3.77  cms__manual__ch01-billing#0336   p.183  70 - Time Limitations for Filing Part A and Part B Claims
+   12.        +3.35  cms__manual__ch29-appeals#0031   p.17  240.3 - Conditions and Examples That May Establish Good Cause for Late Filing by
+
+== COMPARISON ONLY, not routed: cms_manual / FILING
+   query: timely filing limit and claim submission deadline, exceptions and delay reason codes
+    1. KEPT   +2.60  cms__manual__ch01-billing#0336   p.183  70 - Time Limitations for Filing Part A and Part B Claims
+    2. KEPT   +2.04  cms__manual__ch01-billing#0356   p.190  70.7 - Exceptions Allowing Extension of Time Limit
+    3. KEPT   +1.99  cms__manual__ch29-appeals#0029   p.16  A. Conditions
+    4.        +1.94  cms__manual__ch29-appeals#0026   p.16  B. Extension of Time Limit for Filing a Request for Redetermination
+    5.        +1.75  cms__manual__ch29-appeals#0129   p.49  310.2 - Time Limit for Filing a Request for Redetermination
+    6.        +1.08  cms__manual__ch01-billing#0273   p.143  50.1.8 - Establishing Date of Filing - Postmark Date - Carriers
+    7.        +0.80  cms__manual__ch29-appeals#0024   p.15  A. Time Limits for Each Level of Appeal
+    8.        +0.79  cms__manual__ch01-billing#0348   p.187  70.3 - Determining End Date of Timely Filing Period—Receipt Date
+    9.        +0.76  cms__manual__ch29-appeals#0030   p.17  B. Examples
+   10.        +0.73  cms__manual__ch01-billing#0350   p.188  70.5 - Application to Special Claim Types
+   11.        +0.71  cms__manual__ch01-billing#0354   p.189  70.6 - Filing Claim Where General Time Limit Has Expired
+   12.        +0.29  cms__manual__ch01-billing#0357   p.190  70.7 - Exceptions Allowing Extension of Time Limit

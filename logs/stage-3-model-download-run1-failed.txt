@@ -1,0 +1,235 @@
+﻿
+== BAAI/bge-small-en-v1.5
+local path: C:\Users\mayan\.cache\huggingface\hub\models--BAAI--bge-small-en-v1.5\snapshots\5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+  tokenizer.json  0.71 MB
+total 0.7 MB, 0.2 s
+
+== cross-encoder/ms-marco-MiniLM-L-6-v2
+.venv\Scripts\python.exe : 
+At line:1 char:340
++ ... ToString(); .venv\Scripts\python.exe -m scripts.download_models 2>&1  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]D:\Projects\GenAI\Insurance Denial RAG based 
+Agent\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses 
+symlinks by default to efficiently store duplicated files but your machine does not support them in 
+C:\Users\mayan\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more 
+space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment 
+variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In 
+order to activate developer mode, see this article: 
+https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+'[WinError 10054] An existing connection was forcibly closed by the remote host' thrown while requesting HEAD 
+https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/README.md
+'[WinError 10054] An existing connection was forcibly closed by the remote host' thrown while requesting HEAD https://h
+uggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/special_tokens_map.
+json
+Retrying in 1s [Retry 1/5].
+Retrying in 1s [Retry 1/5].
+'[WinError 10054] An existing connection was forcibly closed by the remote host' thrown while requesting GET https://hu
+ggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/xet-read-token/233902d25c440f23af6f7d6e94d2946bac0bee0a
+Retrying in 1s [Retry 1/5].
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits 
+and faster downloads.
+D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: 
+UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your 
+machine does not support them in C:\Users\mayan\.cache\huggingface\hub\models--cross-encoder--ms-marco-MiniLM-L-6-v2. 
+Caching files will still work but in a degraded version that might require more space on your disk. This warning can 
+be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see 
+https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In 
+order to activate developer mode, see this article: 
+https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+'[WinError 10054] An existing connection was forcibly closed by the remote host' thrown while requesting HEAD 
+https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/README.md
+'Server disconnected without sending a response.' thrown while requesting HEAD https://huggingface.co/cross-encoder/ms-
+marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/special_tokens_map.json
+Retrying in 2s [Retry 2/5].
+Retrying in 2s [Retry 2/5].
+'[WinError 10054] An existing connection was forcibly closed by the remote host' thrown while requesting GET https://hu
+ggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/xet-read-token/233902d25c440f23af6f7d6e94d2946bac0bee0a
+Retrying in 2s [Retry 2/5].
+'[WinError 10054] An existing connection was forcibly closed by the remote host' thrown while requesting HEAD https://h
+uggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/special_tokens_map.
+json
+Retrying in 4s [Retry 3/5].
+'[WinError 10038] An operation was attempted on something that is not a socket' thrown while requesting HEAD 
+https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/README.md
+Retrying in 4s [Retry 3/5].
+'[WinError 10054] An existing connection was forcibly closed by the remote host' thrown while requesting GET https://hu
+ggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/xet-read-token/233902d25c440f23af6f7d6e94d2946bac0bee0a
+Retrying in 4s [Retry 3/5].
+'[WinError 10054] An existing connection was forcibly closed by the remote host' thrown while requesting HEAD https://h
+uggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/special_tokens_map.
+json
+Retrying in 8s [Retry 4/5].
+'[WinError 10054] An existing connection was forcibly closed by the remote host' thrown while requesting HEAD 
+https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/README.md
+Retrying in 8s [Retry 4/5].
+'[WinError 10054] An existing connection was forcibly closed by the remote host' thrown while requesting GET https://hu
+ggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/xet-read-token/233902d25c440f23af6f7d6e94d2946bac0bee0a
+Retrying in 8s [Retry 4/5].
+'[WinError 10054] An existing connection was forcibly closed by the remote host' thrown while requesting HEAD https://h
+uggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/special_tokens_map.
+json
+'[WinError 10038] An operation was attempted on something that is not a socket' thrown while requesting GET https://hug
+gingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/xet-read-token/233902d25c440f23af6f7d6e94d2946bac0bee0a
+Retrying in 8s [Retry 5/5].
+Retrying in 8s [Retry 5/5].
+'[WinError 10054] An existing connection was forcibly closed by the remote host' thrown while requesting HEAD 
+https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/README.md
+Retrying in 8s [Retry 5/5].
+'[WinError 10054] An existing connection was forcibly closed by the remote host' thrown while requesting GET https://hu
+ggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L-6-v2/xet-read-token/233902d25c440f23af6f7d6e94d2946bac0bee0a
+'[WinError 10054] An existing connection was forcibly closed by the remote host' thrown while requesting HEAD https://h
+uggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/special_tokens_map.
+json
+'[WinError 10054] An existing connection was forcibly closed by the remote host' thrown while requesting HEAD 
+https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/README.md
+
+Fetching 7 files:   0%|          | 0/7 [00:23<?, ?it/s]
+Traceback (most recent call last):
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpx2\_transports\default.py", 
+line 95, in map_httpcore_exceptions
+    yield
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpx2\_transports\default.py", 
+line 246, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based 
+Agent\.venv\Lib\site-packages\httpcore2\_sync\connection_pool.py", line 251, in handle_request
+    raise exc from None
+  File "D:\Projects\GenAI\Insurance Denial RAG based 
+Agent\.venv\Lib\site-packages\httpcore2\_sync\connection_pool.py", line 233, in handle_request
+    response = connection.handle_request(pool_request.request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpcore2\_sync\connection.py", 
+line 98, in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpcore2\_sync\http11.py", line 
+131, in handle_request
+    raise exc
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpcore2\_sync\http11.py", line 
+103, in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpcore2\_sync\http11.py", line 
+173, in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpcore2\_sync\http11.py", line 
+218, in _receive_event
+    raise RemoteProtocolError(msg)
+httpcore2.RemoteProtocolError: Server disconnected without sending a response.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\scripts\download_models.py", line 38, in <module>
+    main()
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\scripts\download_models.py", line 27, in main
+    path = Path(snapshot_download(name, allow_patterns=["*.json", "*.txt", "*.safetensors", "*.model",
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based 
+Agent\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\huggingface_hub\utils\_http.py", 
+line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based 
+Agent\.venv\Lib\site-packages\huggingface_hub\_snapshot_download.py", line 545, in snapshot_download
+    hf_thread_map(
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\huggingface_hub\utils\tqdm.py", 
+line 441, in hf_thread_map
+    results[future_to_index[future]] = future.result()
+                                       ^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Program Files\Python312\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based 
+Agent\.venv\Lib\site-packages\huggingface_hub\_snapshot_download.py", line 525, in _inner_hf_hub_download
+    hf_hub_download(  # type: ignore
+  File "D:\Projects\GenAI\Insurance Denial RAG based 
+Agent\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\huggingface_hub\utils\_http.py", 
+line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\huggingface_hub\file_download.py", 
+line 1048, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\huggingface_hub\file_download.py", 
+line 1118, in _hf_hub_download_to_cache_dir
+    (url_to_download, etag, commit_hash, expected_size, xet_file_data, head_call_error) = _get_metadata_or_catch_error(
+                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\huggingface_hub\file_download.py", 
+line 1778, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based 
+Agent\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\huggingface_hub\file_download.py", 
+line 1685, in get_hf_file_metadata
+    response = _httpx2_follow_hub_redirects_with_backoff(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\huggingface_hub\utils\_http.py", 
+line 765, in _httpx2_follow_hub_redirects_with_backoff
+    response = http_backoff(
+               ^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\huggingface_hub\utils\_http.py", 
+line 638, in http_backoff
+    return next(
+           ^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\huggingface_hub\utils\_http.py", 
+line 546, in _http_backoff_base
+    response = client.request(method=method, url=url, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpx2\_client.py", line 793, in 
+request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpx2\_client.py", line 976, in 
+send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpx2\_client.py", line 1004, in 
+_send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpx2\_client.py", line 1039, in 
+_send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpx2\_client.py", line 1072, in 
+_send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpx2\_transports\default.py", 
+line 245, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python312\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "D:\Projects\GenAI\Insurance Denial RAG based Agent\.venv\Lib\site-packages\httpx2\_transports\default.py", 
+line 112, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx2.RemoteProtocolError: Server disconnected without sending a response.
