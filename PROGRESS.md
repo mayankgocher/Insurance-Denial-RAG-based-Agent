@@ -411,7 +411,7 @@ Chunk ids changed because sections changed (e.g. §70 is now `#0326`, was `#0336
 Before this fix it was S2 at +2.04, so its own score went up. The Chapter 29 chunks rose more (+1.99 → +2.78). Their breadcrumb now carries their correctly detected parent "240 - Time Limits for Filing Appeals & Good Cause for Extension of the Time Limit" (§240 was not detected before; see `_is_heading_style` above), and the reranker matches its words to the FILING query. Their content is still about appeal deadlines, which the stage 3 review ruled does not apply to a late claim. I did not change the threshold, the quota or the routing, because those are design decisions.
 
 ### Not done / open questions
-- Medicare §70.7 has dropped out of the kept chunks (above). How should this be handled?
+- Medicare §70.7 has dropped out of the kept chunks (above). **Decision (user): leave it for the eval-set tuning after stage 4.** Threshold, quota and routing stay as they are. Until then, Stage 1 extraction for this case sees §70 (S1, the 12-month limit) but not the §70.7 exceptions.
 - 425 chunks are still under 30 words, and the minimum is still 5 (the `MIN_CHUNK_WORDS` floor). A sample shows these are genuinely short sections: a one-sentence section, or a row of a contact table ("Grievance Administrator P.O. Box …"). They are not heading-detection errors. §7 says never to merge across sections, so they stay.
 - UHC paths are still deep and sometimes odd (e.g. `Oxford commercial supplement > Radiology and cardiology procedures > Emergencies and urgent care > …`): the UHC guide has no numbered sections, so its levels still come from font sizes. Not addressed here.
 - Stage 3 open questions 2–6 are unchanged.
