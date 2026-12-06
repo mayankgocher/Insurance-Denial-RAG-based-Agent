@@ -41,7 +41,8 @@ def is_dropped_heading(text: str, extra: Iterable[str] = ()) -> bool:
     return any(low.startswith(e.lower()) for e in extra)
 
 
-def fold_small_sections(sections: List[Section], min_words: int) -> Tuple[List[Section], int]:
+def fold_small_sections(sections: List[Section], min_words: int,
+                        keep: Callable[[str], bool] = lambda heading: False) -> Tuple[List[Section], int]:
     """
     Treat a "heading" that introduces fewer than `min_words` words as an
     inline label of the section before it, not as a section of its own.
@@ -53,6 +54,10 @@ def fold_small_sections(sections: List[Section], min_words: int) -> Tuple[List[S
     of the label's parent path), so text never moves between real sections.
     The label text is kept as a paragraph, so nothing is lost.
 
+    `keep(heading)` marks headings that are certainly real (numbered manual
+    sections such as "70.2 - Definition of a Claim"): those are never folded,
+    however short, so a citation never names the parent for a sub-section's text.
+
     Returns (sections, number folded). Used for PDFs only: HTML headings are
     real <h2>-<h4> tags.
     """
@@ -60,7 +65,7 @@ def fold_small_sections(sections: List[Section], min_words: int) -> Tuple[List[S
     folded = 0
     for s in sections:
         prev = out[-1] if out else None
-        if (prev is not None and s.path and s.words < min_words
+        if (prev is not None and s.path and s.words < min_words and not keep(s.path[-1])
                 and s.path[:len(prev.path)] == prev.path and len(s.path) > len(prev.path)):
             prev.add(" > ".join(s.path[len(prev.path):]), s.page)
             for text, page in zip(s.paragraphs, s.paragraph_pages):

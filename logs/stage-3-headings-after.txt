@@ -1,0 +1,33 @@
+﻿Policy chunks: 3317 (PDF: 3228)
+Words per chunk, all files  (min / median / max): 5 / 102 / 443
+Words per chunk, PDFs only  (min / median / max): 5 / 103 / 443
+Chunks under 30 words: 425
+
+Headings per file (after folding inline labels):
+  aetna__coverage__hip.html          headings    58  chunks    28  median words 35
+  aetna__coverage__knee.html         headings    66  chunks    32  median words 28
+  aetna__coverage__spine-mri.html    headings    38  chunks    12  median words 66
+  aetna__manual.pdf                  headings   334  chunks   305  median words 104
+  cigna__coverage__hip.pdf           headings    56  chunks    26  median words 102
+  cigna__coverage__knee.pdf          headings    45  chunks    24  median words 88
+  cigna__coverage__spine-mri.pdf     headings   221  chunks   126  median words 97
+  cigna__manual.pdf                  headings   294  chunks   256  median words 106
+  cigna__manual__appeals.html        headings    15  chunks     8  median words 138
+  cigna__manual__filing.html         headings    15  chunks     9  median words 104
+  cms__manual__ch01-billing.pdf      headings   494  chunks   567  median words 172
+  cms__manual__ch29-appeals.pdf      headings   195  chunks   229  median words 162
+  uhc__coverage__hip.pdf             headings    24  chunks    25  median words 200
+  uhc__coverage__knee.pdf            headings    25  chunks    24  median words 208
+  uhc__manual.pdf                    headings  1768  chunks  1646  median words 83
+
+Chunks whose section path contains a bullet/list-item line: 0
+
+Medicare claim-filing chunks (ch. 1 §70 and §70.7):
+  cms__manual__ch01-billing#0326 p.183 (71 words)
+    section: Medicare Claims Processing Manual > Chapter 1 - General Billing Requirements > 70 - Time Limitations for Filing Part A and Part B Claims
+  cms__manual__ch01-billing#0340 p.189 (32 words)
+    section: Medicare Claims Processing Manual > Chapter 1 - General Billing Requirements > 70 - Time Limitations for Filing Part A and Part B Claims > 70.7 - Exceptions Allowing Extension of Time Limit
+  cms__manual__ch01-billing#0341 p.190 (391 words)
+    section: Medicare Claims Processing Manual > Chapter 1 - General Billing Requirements > 70 - Time Limitations for Filing Part A and Part B Claims > 70.7 - Exceptions Allowing Extension of Time Limit
+  cms__manual__ch01-billing#0342 p.190 (72 words)
+    section: Medicare Claims Processing Manual > Chapter 1 - General Billing Requirements > 70 - Time Limitations for Filing Part A and Part B Claims > 70.7 - Exceptions Allowing Extension of Time Limit

@@ -163,6 +163,125 @@ def test_pdf_removes_repeated_footer_rotated_text_and_references(corpus):
     assert "3 months of provider-directed non-surgical management" in text
 
 
+@pytest.mark.parametrize("text, depth", [
+    ("70 - Time Limitations for Filing Part A and Part B Claims", 1),
+    ("70.7 - Exceptions Allowing Extension of Time Limit", 2),
+    ("240.2 - Billing", 2),
+    ("60.5- Coding That Results from Processing Noncovered Charges", 2),
+    ("60.4.3 – Liability Considerations for Bundled Services", 3),
+    ("1-800-353-1232 (TTY: 711).", None),          # phone number, not a section
+    ("3-month grace period", None),
+    ("24-Hour Nurse Line", None),
+    ("A. Multiple Offices", None),
+])
+def test_numbered_heading_depth(text, depth):
+    from app.retrieval.parse_pdf import numbered_depth
+    assert numbered_depth(text) == depth
+
+
+@pytest.mark.parametrize("text, ok", [
+    ("70.7 - Exceptions Allowing Extension of Time Limit", True),
+    ("claims and more", True),                     # Aetna writes real headings in lower case
+    ("A. Multiple Offices", True),
+    ("EXAMPLE 1:", True),
+    ("and access", False),                         # tail of a wrapped heading
+    ("than HH PPS).", False),
+    ("hard copy disclosure reports.", False),       # end of a sentence
+    ("ASC X12: January 1, 2012, Implementation ICD-10: Upon Implementation of ICD-", False),
+    ("10; ASC X12: November 4, 2014)", False),     # unbalanced parenthesis
+])
+def test_reads_like_heading(text, ok):
+    from app.retrieval.parse_pdf import reads_like_heading
+    assert reads_like_heading(text) is ok
+
+
+@pytest.mark.parametrize("text", ["• Paper claims", "o Cigna Healthcare medical directors will not conduct",
+                                  "– Unlisted medical/surgical CPT", "- Experimental services",
+                                  "1. Preclaim review and preparation", "2) Claim submissions",
+                                  " Paper claims"])
+def test_bullet_and_list_lines_are_never_headings(text):
+    from app.retrieval.parse_pdf import FontProfile, Line, _is_heading_style
+    fonts = FontProfile(body=12.0, large_heading_sizes=frozenset({16.0}))
+    for size, bold in [(16.0, False), (12.0, True), (16.0, True)]:
+        assert not _is_heading_style(Line(1, 0, 100, 110, text, size, bold), fonts, shares_row=False)
+    assert _is_heading_style(Line(1, 0, 100, 110, "Paper claims", 12.0, True), fonts, shares_row=False)
+
+
+def test_numbered_manual_sections_nest_by_number_not_by_font(tmp_path):
+    """
+    Reproduces the CMS chapter 1 layout that broke the citations in stage 3:
+    a 16pt example caption at the end of §50, then 14pt §70; a 16pt bullet line
+    inside §70, then §70.7; a bold sentence tail that is not a heading.
+    """
+    from tests.retrieval_fixtures import FILLER, _pdf
+    path = tmp_path / "cms__manual__ch01-billing.pdf"
+    _pdf(path, [
+        [("h", 22, "Medicare Claims Processing Manual"), ("h", 18, "Chapter 1 - General Billing Requirements"),
+         ("h", 14, "50 - Leave of Absence Billing"), ("p", "Leave of absence days are billed as follows. " + FILLER),
+         ("h", 16, "Leave of Absence Carve-Out Example"), ("p", "CARVE_OUT_MARKER " + FILLER * 2)],
+        [("h", 14, "70 - Time Limitations for Filing Part A and Part B Claims"),
+         ("p", "FILING_LIMIT_MARKER Claims must be filed within 12 months of the date of service. " + FILLER),
+         ("h", 16, "• Home health Requests for Anticipated Payment (RAPs) - Since by regulation"),
+         ("p", "RAP_MARKER a RAP is not a claim. " + FILLER),
+         ("h", 14, "hard copy disclosure reports."),
+         ("h", 14, "70.7 - Exceptions Allowing Extension of Time Limit"),
+         ("p", "EXCEPTIONS_MARKER The time limit may be extended for an administrative error. " + FILLER)],
+    ])
+    doc = parse_pdf(path)
+    frame = ("Medicare Claims Processing Manual", "Chapter 1 - General Billing Requirements")
+    s70 = frame + ("70 - Time Limitations for Filing Part A and Part B Claims",)
+    by_marker = {m: s.path for s in doc.sections for p in s.paragraphs
+                 for m in ("CARVE_OUT_MARKER", "FILING_LIMIT_MARKER", "RAP_MARKER", "EXCEPTIONS_MARKER") if m in p}
+    assert by_marker["CARVE_OUT_MARKER"] == frame + ("50 - Leave of Absence Billing",
+                                                     "Leave of Absence Carve-Out Example")
+    assert by_marker["FILING_LIMIT_MARKER"] == s70                     # not under the §50 example caption
+    assert by_marker["RAP_MARKER"] == s70                              # the bullet stays in §70's text
+    assert by_marker["EXCEPTIONS_MARKER"] == s70 + ("70.7 - Exceptions Allowing Extension of Time Limit",)
+    # (base-14 Helvetica writes "•" as "·" (U+00B7); both are bullet characters)
+    assert not any(part[0] in "•·" or part.endswith(".") for s in doc.sections for part in s.path)
+    text = "\n".join(p for s in doc.sections for p in s.paragraphs)
+    assert "Home health Requests" in text and "hard copy disclosure reports." in text    # nothing lost
+
+
+def test_numbered_levels_follow_real_ancestors():
+    """Levels as SectionBuilder sees them: a lower level pops everything at or below it."""
+    from app.retrieval.parse_pdf import Line, _NumberedLevels
+    def h(text, size=14.0):
+        return Line(1, 0, 0, 10, text, size, True)
+    rank = {22.0: 1, 18.0: 2, 16.0: 3, 14.0: 4, 12.0: 5}
+    levels = _NumberedLevels(rank, [h("Manual", 22.0), h("Chapter 1 - Billing", 18.0), h("10 - Jurisdiction"),
+                                    h("70 - Time Limitations")])
+    assert levels.frame_sizes == {22.0, 18.0} and levels.base == 2
+    assert levels.level(22.0, "Manual") == 1
+    assert levels.level(18.0, "Chapter 1 - Billing") == 2
+    assert levels.level(14.0, "80 - Timeliness") == 3
+    assert levels.level(14.0, "80.3 - Other Claims") == 4
+    assert levels.level(14.0, "80.3.2.1 - Data Elements") == 5        # parent 80.3.2 missing: still under 80.3
+    assert levels.level(12.0, "1 - Paper Claims") == 5 + 5             # list item, nested like an unnumbered heading
+    assert levels.level(16.0, "Example") == 5 + 3                      # unnumbered: under the open section
+    assert levels.level(14.0, "80.5 - Do Not Forward") == 4            # sibling of 80.3, under 80
+    assert levels.level(14.0, "90 - Next Section") == 3
+    assert levels.level(18.0, "Exhibits") == 2                         # frame size: ends the numbered part
+
+
+def test_wrapped_numbered_heading_line_may_end_with_comma_and_exceed_15_words():
+    from app.retrieval.parse_pdf import FontProfile, Line, _is_heading_style
+    fonts = FontProfile(body=12.0, large_heading_sizes=frozenset({14.0}))
+    for text in ["40.4 - Payment for Services Furnished After Termination, Expiration,",
+                 "240 - Time Limits for Filing Appeals & Good Cause for Extension of the Time Limit"]:
+        assert _is_heading_style(Line(1, 0, 0, 10, text, 14.0, True), fonts, shares_row=False)
+    assert not _is_heading_style(Line(1, 0, 0, 10, "Payment for Services Furnished After Termination,",
+                                      14.0, True), fonts, shares_row=False)
+
+
+def test_fold_small_sections_never_folds_a_kept_heading():
+    big = Section(path=("70 - Time Limitations",), paragraphs=["word " * 40], paragraph_pages=[1])
+    sub = Section(path=("70 - Time Limitations", "70.2 - Definition of a Claim"), paragraphs=["short"],
+                  paragraph_pages=[1])
+    out, folded = fold_small_sections([big, sub], min_words=30, keep=lambda h: h.startswith("70.2"))
+    assert folded == 0 and [s.path for s in out] == [big.path, sub.path]
+
+
 # ── chunking ────────────────────────────────────────────────────────────
 
 def test_short_section_is_one_chunk_with_breadcrumb(corpus):

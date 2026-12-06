@@ -1,0 +1,47 @@
+﻿Policy chunks: 3744 (PDF: 3655)
+Words per chunk, all files  (min / median / max): 5 / 82 / 440
+Words per chunk, PDFs only  (min / median / max): 5 / 83 / 440
+Chunks under 30 words: 605
+
+Headings per file (after folding inline labels):
+  aetna__coverage__hip.html          headings    58  chunks    28  median words 35
+  aetna__coverage__knee.html         headings    66  chunks    32  median words 28
+  aetna__coverage__spine-mri.html    headings    38  chunks    12  median words 66
+  aetna__manual.pdf                  headings   341  chunks   307  median words 104
+  cigna__coverage__hip.pdf           headings    58  chunks    27  median words 103
+  cigna__coverage__knee.pdf          headings    48  chunks    25  median words 75
+  cigna__coverage__spine-mri.pdf     headings   227  chunks   125  median words 97
+  cigna__manual.pdf                  headings   311  chunks   267  median words 98
+  cigna__manual__appeals.html        headings    15  chunks     8  median words 138
+  cigna__manual__filing.html         headings    15  chunks     9  median words 104
+  cms__manual__ch01-billing.pdf      headings   519  chunks   584  median words 166
+  cms__manual__ch29-appeals.pdf      headings   215  chunks   235  median words 157
+  uhc__coverage__hip.pdf             headings    25  chunks    25  median words 200
+  uhc__coverage__knee.pdf            headings    25  chunks    24  median words 208
+  uhc__manual.pdf                    headings  2411  chunks  2036  median words 63
+
+Chunks whose section path contains a bullet/list-item line: 776
+  uhc__manual.pdf: 718
+  cms__manual__ch29-appeals.pdf: 25
+  cigna__manual.pdf: 18
+  cms__manual__ch01-billing.pdf: 15
+  e.g. cigna__manual#0102: IN-NETWORK PROVIDER MANUAL > Clinical Review Services > o Cigna Healthcare medical directors will not conduct medical necessity reviews of admissions
+  e.g. cigna__manual#0103: IN-NETWORK PROVIDER MANUAL > Clinical Review Services > o The higher weighted diagnosis-related group (DRG) between the index admission and the
+  e.g. cigna__manual#0104: IN-NETWORK PROVIDER MANUAL > Clinical Review Services > o The days, diagnoses, and procedures from the lower weighted DRG admission will be included
+  e.g. cigna__manual#0105: IN-NETWORK PROVIDER MANUAL > Clinical Review Services > o A second and any additional readmissions that occur within the original 31-day window from
+  e.g. cigna__manual#0106: IN-NETWORK PROVIDER MANUAL > Clinical Review Services > o Cigna Healthcare Medicare Advantage medical directors will conduct medical necessity reviews
+  e.g. cigna__manual#0107: IN-NETWORK PROVIDER MANUAL > Clinical Review Services > o Cigna Healthcare Medicare Advantage medical directors will conduct medical necessity reviews > Skilled
+  e.g. cigna__manual#0108: IN-NETWORK PROVIDER MANUAL > Clinical Review Services > o Cigna Healthcare Medicare Advantage medical directors will conduct medical necessity reviews > Skilled
+  e.g. cigna__manual#0109: IN-NETWORK PROVIDER MANUAL > Clinical Review Services > o Cigna Healthcare Medicare Advantage medical directors will conduct medical necessity reviews > Skilled
+  e.g. cigna__manual#0110: IN-NETWORK PROVIDER MANUAL > Clinical Review Services > o Cigna Healthcare Medicare Advantage medical directors will conduct medical necessity reviews > Skilled
+  e.g. cigna__manual#0111: IN-NETWORK PROVIDER MANUAL > Clinical Review Services > o Cigna Healthcare Medicare Advantage medical directors will conduct medical necessity reviews > Notice 
+
+Medicare claim-filing chunks (ch. 1 §70 and §70.7):
+  cms__manual__ch01-billing#0336 p.183 (71 words)
+    section: Medicare Claims Processing Manual > Chapter 1 - General Billing Requirements > Leave of Absence “Carve-Out” Example > 70 - Time Limitations for Filing Part A and Part B Claims
+  cms__manual__ch01-billing#0355 p.189 (32 words)
+    section: Medicare Claims Processing Manual > Chapter 1 - General Billing Requirements > • Home health Requests for Anticipated Payment (RAPs) - Since by regulation > 70.7 - Exceptions Allowing Extension of Time Limit
+  cms__manual__ch01-billing#0356 p.190 (391 words)
+    section: Medicare Claims Processing Manual > Chapter 1 - General Billing Requirements > • Home health Requests for Anticipated Payment (RAPs) - Since by regulation > 70.7 - Exceptions Allowing Extension of Time Limit
+  cms__manual__ch01-billing#0357 p.190 (72 words)
+    section: Medicare Claims Processing Manual > Chapter 1 - General Billing Requirements > • Home health Requests for Anticipated Payment (RAPs) - Since by regulation > 70.7 - Exceptions Allowing Extension of Time Limit

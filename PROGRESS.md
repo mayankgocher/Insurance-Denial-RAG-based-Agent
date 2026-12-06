@@ -342,3 +342,76 @@ Review decision (stage 3, open question 1): option (a) as a **replacement**. In 
 ### Not done / open questions
 - S3 in the Medicare case is still a Chapter 29 appeals passage (good cause for *beneficiaries'* late appeals), which passes the threshold and fills the third slot. Stage 1 extraction must take the filing limit from §70 (S1), not from S3. Threshold or quota tuning with the eval set may remove it.
 - Stage 3 open questions 2–6 (Aetna prior-auth/duplicate below threshold, UHC supplements, Cigna partial-knee chunk, heading heuristics) are unchanged.
+
+## Stage 3 — fix heading detection
+
+Review finding (after the stage 3 review fixes): PDF heading detection promoted non-headings to headings. In `logs/stage-3-review-fixes-retrieval.txt` §70 was nested under "Leave of Absence 'Carve-Out' Example" (the caption of an example at the end of §50), §70.7 under the bullet line "• Home health Requests for Anticipated Payment (RAPs) - Since by regulation", and kept chunks had bullet lines in their section paths. Requested rules: a bullet or numbered-list line is never a heading; a numbered manual heading ("70 -", "70.7 -") takes its level from its numbering and resets the path below the chapter; a line over ~15 words or a sentence fragment is not a heading.
+
+### Built
+- `app/retrieval/parse_pdf.py`
+  - `BULLET_START`: a line starting with a bullet glyph (•, ·, ▪, Symbol-font private-use bullets …), "o ", "- ", "– ", or a list number "1." / "2)" is never a heading or a heading continuation. Lettered markers ("A. Multiple Offices") are still allowed, because CMS uses them for real sub-headings. Cause in CMS: the bullet glyph is set in 16pt, a rare large size, so the line's maximum span size made "• …" look like a large heading. Cause in Cigna and UHC: bold "o " and "• " list items.
+  - `reads_like_heading(text)`: checked on the merged heading text (after wrapped lines are joined). A heading is rejected when it starts with a lowercase conjunction or preposition ("and access", "than HH PPS)."), ends like a sentence or mid-word ("reports.", "of ICD-"), or has unbalanced parentheses. A rejected heading stays as body text, so nothing is lost. Lowercase alone does not reject a heading: the Aetna manual writes its headings in lower case ("claims and more").
+  - `section_number` / `numbered_depth` / `NUMBERED_HEADING`: "70 - …", "70.7 - …", "60.5- …", "60.4.3 – …". A space after the dash and a capital letter after it are required, so phone numbers ("1-800-…") and "3-month grace period" do not match.
+  - `_NumberedLevels`:
+    - Frame: the headings larger than the usual numbered-heading size that come before the first numbered heading (the manual title and "Chapter 1 - …").
+    - A numbered heading nests only under open numbered sections whose number is a prefix of its own. Its level is base + (number of such ancestors) + 1, so §70 resets the path to frame > §70, and §70.7 sits under §70. If a parent heading was missed, its child attaches to the nearest real ancestor instead of to the wrong section.
+    - A top-level number lower than the open one ("1 - Paper Claims" and "2 - Electronic Claims" inside §80) is a bold numbered list item. It is treated like an unnumbered heading.
+    - An unnumbered heading inside a numbered section nests under it.
+    - A heading in a frame size ends the numbered part.
+    - Documents without numbered headings (every non-CMS PDF) keep plain font-size ranks.
+  - `_is_heading_style`: the first line of a numbered heading may end with a comma (it wraps: "40.4 - Payment for Services Furnished After Termination, Expiration,"), and its section number does not count towards the 15-word limit ("240 - Time Limits for Filing Appeals & Good Cause for Extension of the Time Limit" has 14 words after the number). Without these two exceptions §240, §40.4 and §150.3 were not detected, and their sub-sections hung under the previous section.
+- `app/retrieval/sections.py` — `fold_small_sections(..., keep=)`: headings for which `keep` returns True are never folded into their parent as an inline label. The PDF parser passes "is a numbered section", so a short numbered section such as "70.2 - Definition of a Claim" keeps its own citation.
+- `scripts/heading_report.py` — reports, without embedding: words per chunk, chunks whose section path contains a bullet or list-item line, and the Medicare §70 and §70.7 chunk paths. It was run before and after the change.
+- `tests/test_retrieval.py` — 29 new test cases:
+  - `test_numbered_heading_depth` (9)
+  - `test_reads_like_heading` (9)
+  - `test_bullet_and_list_lines_are_never_headings` (7)
+  - `test_numbered_manual_sections_nest_by_number_not_by_font`: a generated PDF reproducing the CMS layout — a 16pt caption in §50, then §70; a 16pt bullet line, then §70.7; a bold sentence tail
+  - `test_numbered_levels_follow_real_ancestors`: missing parent, list item, unnumbered sub-heading, frame
+  - `test_wrapped_numbered_heading_line_may_end_with_comma_and_exceed_15_words`
+  - `test_fold_small_sections_never_folds_a_kept_heading`
+
+### Before / after (`logs/stage-3-headings-before.txt`, `logs/stage-3-headings-after.txt`)
+| | Before | After |
+|---|---|---|
+| Policy chunks | 3,744 | 3,317 |
+| Words per chunk, min / median / max (all files) | 5 / 82 / 440 (l.2) | 5 / 102 / 443 (l.2) |
+| Chunks under 30 words | 605 | 425 |
+| Chunks whose section path contains a bullet/list-item line, whole index | 776 (l.23: UHC 718, CMS ch29 25, Cigna manual 18, CMS ch1 15) | 0 (l.23) |
+| …among the 65 candidates shown in the retrieval log | 12 of 65; 8 of the 23 kept | 0 of 65; 0 of the 25 kept |
+
+Medicare §70 / §70.7 chunk paths (after, l.26–33):
+- `cms__manual__ch01-billing#0326` p.183: `Medicare Claims Processing Manual > Chapter 1 - General Billing Requirements > 70 - Time Limitations for Filing Part A and Part B Claims`
+- `#0340` p.189, `#0341` p.190, `#0342` p.190: `Medicare Claims Processing Manual > Chapter 1 - General Billing Requirements > 70 - Time Limitations for Filing Part A and Part B Claims > 70.7 - Exceptions Allowing Extension of Time Limit`
+
+(Before, l.40–47: §70 under `… > Leave of Absence "Carve-Out" Example`; §70.7 under `… > • Home health Requests for Anticipated Payment (RAPs) - Since by regulation`.)
+
+Chunk ids changed because sections changed (e.g. §70 is now `#0326`, was `#0336`).
+
+### Deviations from CLAUDE.md
+| What changed | Why | Evidence |
+|---|---|---|
+| None. The heading rules refine §5 "detect headings from font size/boldness" | | |
+
+### Test results
+- **245 passed, 0 skipped, 0 failed** — `logs/stage-3-heading-fix-tests.txt` (216 before, +29 new cases, l.129–157; summary l.257)
+- Two runs during development failed because of problems in the new test fixture, not in the parser. Those runs were not saved to logs.
+  - The fixture's caption section had 28 words, so it was correctly folded as an inline label. The fixture text was made longer.
+  - Base-14 Helvetica extracts "•" as "·" (U+00B7), so the test's text assertion was wrong. The parser already treats "·" as a bullet.
+- Index rebuilt — `logs/stage-3-heading-fix-build-index.txt`: 3,317 policy chunks plus 407 code chunks (l.42). Every stored-index check is OK (l.214–220): payer matches file, no Aetna Background/References, no References sections.
+- `scripts/inspect_retrieval.py` — `logs/stage-3-heading-fix-retrieval.txt`. Payer check over all 260 candidates: OK (l.465). 53 of 260 scores at or above 0.0 (l.466).
+
+### Side effect on the Medicare late-filing example (needs a decision)
+§70 is still S1, but **§70.7 is no longer kept**:
+- S1 = `#0326` §70, +2.80 (l.257)
+- S2 = `cms__manual__ch29-appeals#0029` (240.2, good cause for late *appeals* by beneficiaries), +2.78 (l.260)
+- S3 = `ch29-appeals#0031` (240.3, the same for providers), +2.52 (l.263)
+- §70.7 (`#0341`) scores +2.20 and is cut by the quota of 3 (l.266)
+
+Before this fix it was S2 at +2.04, so its own score went up. The Chapter 29 chunks rose more (+1.99 → +2.78). Their breadcrumb now carries their correctly detected parent "240 - Time Limits for Filing Appeals & Good Cause for Extension of the Time Limit" (§240 was not detected before; see `_is_heading_style` above), and the reranker matches its words to the FILING query. Their content is still about appeal deadlines, which the stage 3 review ruled does not apply to a late claim. I did not change the threshold, the quota or the routing, because those are design decisions.
+
+### Not done / open questions
+- Medicare §70.7 has dropped out of the kept chunks (above). How should this be handled?
+- 425 chunks are still under 30 words, and the minimum is still 5 (the `MIN_CHUNK_WORDS` floor). A sample shows these are genuinely short sections: a one-sentence section, or a row of a contact table ("Grievance Administrator P.O. Box …"). They are not heading-detection errors. §7 says never to merge across sections, so they stay.
+- UHC paths are still deep and sometimes odd (e.g. `Oxford commercial supplement > Radiology and cardiology procedures > Emergencies and urgent care > …`): the UHC guide has no numbered sections, so its levels still come from font sizes. Not addressed here.
+- Stage 3 open questions 2–6 are unchanged.

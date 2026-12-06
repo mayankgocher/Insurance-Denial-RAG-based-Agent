@@ -1,0 +1,222 @@
+﻿Parsed 15 files from ./corpus in 3.6 s
+
+file                                   title                                                      heads sects chunks  words min/med/max tiny hdr/ftr folded
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+aetna__coverage__hip.html              Aetna CPB 0287: Hip Arthroplasty                              58    28     28           5/35/364    2       0      0
+aetna__coverage__knee.html             Aetna CPB 0660: Knee Arthroplasty                             66    32     32           6/28/400    3       0      0
+aetna__coverage__spine-mri.html        Aetna CPB 0236: Magnetic Resonance Imaging (MRI) and Compu    38    14     12          16/66/420    2       0      0
+aetna__manual.pdf                      Aetna: Provider manual                                       334   302    305          5/104/440    7      89      9
+cigna__coverage__hip.pdf               Cigna CMM-313: Hip Replacement/Arthroplasty - V1.0.2026 -     56    34     26          5/102/397    9     252      8
+cigna__coverage__knee.pdf              Cigna CMM-311: Knee Replacement/Arthroplasty - V1.0.2026 -    45    29     24           5/88/341    5     231      7
+cigna__coverage__spine-mri.pdf         Cigna Spine Imaging Guidelines - V1.0.2026 - Effective 02.   221   141    126           5/97/430   17     798     16
+cigna__manual.pdf                      2025 Cigna Healthcare Medicare Advantage Participating Pro   294   244    256          6/106/428    2     303     17
+cigna__manual__appeals.html            Cigna: Appeals and Disputes Policy and Procedures             15     8      8         16/138/342    0       0      0
+cigna__manual__filing.html             Cigna: Claims Submission, Payments, and Filing                15     9      9         23/104/254    0       0      0
+cms__manual__ch01-billing.pdf          Medicare Claims Processing Manual, Chapter 1 - General Bil   494   474    567          5/172/430   31      85     12
+cms__manual__ch29-appeals.pdf          Medicare Claims Processing Manual, Chapter 29 - Appeals of   195   189    229          8/162/443    1       7      0
+uhc__coverage__hip.pdf                 UnitedHealthcare: Surgery of the Hip – Commercial and Indi    24    14     25          9/200/429    0      45      4
+uhc__coverage__knee.pdf                UnitedHealthcare: Surgery of the Knee – Commercial and Ind    25    17     24          5/208/396    0      50      2
+uhc__manual.pdf                        2026 UnitedHealthcare Care Provider Administrative Guide f  1768  1626   1646           5/83/435   31    1440     92
+
+Columns: heads = headings detected; sects = sections with text; tiny = chunks under 5 words dropped;
+hdr/ftr = repeated PDF header/footer lines removed; folded = PDF 'headings' under 30 words kept as inline labels.
+
+Sections dropped (with everything under them):
+  aetna__coverage__hip.html: Table Of Contents, Background, Glossary of Terms, References, Policy History, Additional Information, You are now leaving the Aetna website .
+  aetna__coverage__knee.html: Table Of Contents, Background, References, Policy History, Additional Information, You are now leaving the Aetna website .
+  aetna__coverage__spine-mri.html: Table Of Contents, Background, References, Policy History, Additional Information, You are now leaving the Aetna website .
+  aetna__manual.pdf: Table of Contents
+  cigna__coverage__hip.pdf: Table of Contents, References (CMM-313)
+  cigna__coverage__knee.pdf: Table of Contents, References (CMM-311)
+  cigna__coverage__spine-mri.pdf: Table of Contents, References (SP-1), References (SP-2), References (SP-3), References (SP-4), References (SP-5), References (SP-6), References (SP-7), References (SP-8), References (SP-9), References (SP-10), References (SP-11), References (SP-13), References (SP-14), References (SP-15), References (SP-16)
+  cigna__manual.pdf: Table of Contents
+  cigna__manual__appeals.html: Interested in getting credentialed?, Find in-network providers, View drug formularies, Cigna for Health Care Professionals Online Portal
+  cigna__manual__filing.html: Interested in getting credentialed?, Find in-network providers, View drug formularies, Cigna for Health Care Professionals Online Portal
+  cms__manual__ch01-billing.pdf: Table of Contents, Transmittals for Chapter 1, Transmittals Issued for this Chapter
+  cms__manual__ch29-appeals.pdf: Table of Contents, Transmittals for Chapter 29, Transmittals Issued for this Chapter
+  uhc__coverage__hip.pdf: References, Policy History/Revision Information
+  uhc__coverage__knee.pdf: References, Policy History/Revision Information
+
+Files with zero detected headings (cited by page only): none
+
+All policy chunks: 3317; words per chunk min/median/max 5/102/443
+  by size: 0-99: 1623, 100-199: 870, 200-299: 411, 300-399: 379, 400+: 34
+  by payer/doc_type: AETNA/coverage_policy 72, AETNA/payer_manual 305, CIGNA/coverage_policy 176, CIGNA/payer_manual 273, MEDICARE/cms_manual 796, UHC/coverage_policy 49, UHC/payer_manual 1646
+CARC code chunks: 407
+
+Loading embedding model BAAI/bge-small-en-v1.5 (CPU)
+.venv\Scripts\python.exe : 
+At line:1 char:343
++ ... StartNew(); .venv\Scripts\python.exe -m scripts.build_index 2>&1 | Ou ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3063.16it/s]
+  loaded in 33.4 s
+
+Batches:   0%|          | 0/8 [00:00<?, ?it/s]
+Batches:  12%|█▎        | 1/8 [00:03<00:25,  3.61s/it]
+Batches:  25%|██▌       | 2/8 [00:07<00:21,  3.59s/it]
+Batches:  38%|███▊      | 3/8 [00:09<00:15,  3.03s/it]
+Batches:  50%|█████     | 4/8 [00:11<00:10,  2.54s/it]
+Batches:  62%|██████▎   | 5/8 [00:12<00:06,  2.06s/it]
+Batches:  75%|███████▌  | 6/8 [00:13<00:03,  1.70s/it]
+Batches:  88%|████████▊ | 7/8 [00:14<00:01,  1.33s/it]
+Batches: 100%|██████████| 8/8 [00:14<00:00,  1.08s/it]
+Batches: 100%|██████████| 8/8 [00:14<00:00,  1.83s/it]
+
+Batches:   0%|          | 0/8 [00:00<?, ?it/s]
+Batches:  12%|█▎        | 1/8 [00:04<00:28,  4.03s/it]
+Batches:  25%|██▌       | 2/8 [00:07<00:22,  3.71s/it]
+Batches:  38%|███▊      | 3/8 [00:10<00:16,  3.21s/it]
+Batches:  50%|█████     | 4/8 [00:12<00:11,  2.76s/it]
+Batches:  62%|██████▎   | 5/8 [00:13<00:07,  2.37s/it]
+Batches:  75%|███████▌  | 6/8 [00:15<00:03,  1.96s/it]
+Batches:  88%|████████▊ | 7/8 [00:16<00:01,  1.64s/it]
+Batches: 100%|██████████| 8/8 [00:16<00:00,  1.28s/it]
+Batches: 100%|██████████| 8/8 [00:16<00:00,  2.07s/it]
+
+Batches:   0%|          | 0/8 [00:00<?, ?it/s]
+Batches:  12%|█▎        | 1/8 [00:04<00:30,  4.43s/it]
+Batches:  25%|██▌       | 2/8 [00:08<00:26,  4.34s/it]
+Batches:  38%|███▊      | 3/8 [00:11<00:17,  3.54s/it]
+Batches:  50%|█████     | 4/8 [00:13<00:12,  3.00s/it]
+Batches:  62%|██████▎   | 5/8 [00:15<00:07,  2.49s/it]
+Batches:  75%|███████▌  | 6/8 [00:16<00:04,  2.11s/it]
+Batches:  88%|████████▊ | 7/8 [00:17<00:01,  1.84s/it]
+Batches: 100%|██████████| 8/8 [00:18<00:00,  1.51s/it]
+Batches: 100%|██████████| 8/8 [00:18<00:00,  2.31s/it]
+
+Batches:   0%|          | 0/8 [00:00<?, ?it/s]
+Batches:  12%|█▎        | 1/8 [00:04<00:32,  4.65s/it]
+Batches:  25%|██▌       | 2/8 [00:09<00:27,  4.61s/it]
+Batches:  38%|███▊      | 3/8 [00:12<00:20,  4.17s/it]
+Batches:  50%|█████     | 4/8 [00:15<00:14,  3.70s/it]
+Batches:  62%|██████▎   | 5/8 [00:18<00:09,  3.23s/it]
+Batches:  75%|███████▌  | 6/8 [00:20<00:05,  2.78s/it]
+Batches:  88%|████████▊ | 7/8 [00:21<00:02,  2.32s/it]
+Batches: 100%|██████████| 8/8 [00:22<00:00,  1.97s/it]
+Batches: 100%|██████████| 8/8 [00:22<00:00,  2.84s/it]
+
+Batches:   0%|          | 0/8 [00:00<?, ?it/s]
+Batches:  12%|█▎        | 1/8 [00:05<00:35,  5.04s/it]
+Batches:  25%|██▌       | 2/8 [00:10<00:30,  5.12s/it]
+Batches:  38%|███▊      | 3/8 [00:15<00:25,  5.11s/it]
+Batches:  50%|█████     | 4/8 [00:20<00:20,  5.07s/it]
+Batches:  62%|██████▎   | 5/8 [00:24<00:13,  4.57s/it]
+Batches:  75%|███████▌  | 6/8 [00:26<00:07,  3.89s/it]
+Batches:  88%|████████▊ | 7/8 [00:28<00:03,  3.19s/it]
+Batches: 100%|██████████| 8/8 [00:29<00:00,  2.49s/it]
+Batches: 100%|██████████| 8/8 [00:29<00:00,  3.67s/it]
+
+Batches:   0%|          | 0/8 [00:00<?, ?it/s]
+Batches:  12%|█▎        | 1/8 [00:04<00:32,  4.69s/it]
+Batches:  25%|██▌       | 2/8 [00:09<00:29,  4.87s/it]
+Batches:  38%|███▊      | 3/8 [00:13<00:22,  4.49s/it]
+Batches:  50%|█████     | 4/8 [00:16<00:15,  3.97s/it]
+Batches:  62%|██████▎   | 5/8 [00:20<00:11,  3.87s/it]
+Batches:  75%|███████▌  | 6/8 [00:22<00:06,  3.20s/it]
+Batches:  88%|████████▊ | 7/8 [00:23<00:02,  2.59s/it]
+Batches: 100%|██████████| 8/8 [00:24<00:00,  2.00s/it]
+Batches: 100%|██████████| 8/8 [00:24<00:00,  3.07s/it]
+
+Batches:   0%|          | 0/8 [00:00<?, ?it/s]
+Batches:  12%|█▎        | 1/8 [00:04<00:34,  4.99s/it]
+Batches:  25%|██▌       | 2/8 [00:10<00:30,  5.03s/it]
+Batches:  38%|███▊      | 3/8 [00:14<00:24,  4.97s/it]
+Batches:  50%|█████     | 4/8 [00:17<00:16,  4.03s/it]
+Batches:  62%|██████▎   | 5/8 [00:19<00:09,  3.30s/it]
+Batches:  75%|███████▌  | 6/8 [00:21<00:05,  2.70s/it]
+Batches:  88%|████████▊ | 7/8 [00:22<00:02,  2.17s/it]
+Batches: 100%|██████████| 8/8 [00:23<00:00,  1.77s/it]
+Batches: 100%|██████████| 8/8 [00:23<00:00,  2.89s/it]
+
+Batches:   0%|          | 0/8 [00:00<?, ?it/s]
+Batches:  12%|█▎        | 1/8 [00:04<00:34,  4.89s/it]
+Batches:  25%|██▌       | 2/8 [00:09<00:28,  4.71s/it]
+Batches:  38%|███▊      | 3/8 [00:13<00:21,  4.37s/it]
+Batches:  50%|█████     | 4/8 [00:16<00:14,  3.74s/it]
+Batches:  62%|██████▎   | 5/8 [00:17<00:09,  3.03s/it]
+Batches:  75%|███████▌  | 6/8 [00:19<00:05,  2.55s/it]
+Batches:  88%|████████▊ | 7/8 [00:20<00:02,  2.02s/it]
+Batches: 100%|██████████| 8/8 [00:21<00:00,  1.63s/it]
+Batches: 100%|██████████| 8/8 [00:21<00:00,  2.67s/it]
+
+Batches:   0%|          | 0/8 [00:00<?, ?it/s]
+Batches:  12%|█▎        | 1/8 [00:04<00:34,  4.96s/it]
+Batches:  25%|██▌       | 2/8 [00:09<00:28,  4.74s/it]
+Batches:  38%|███▊      | 3/8 [00:12<00:19,  3.99s/it]
+Batches:  50%|█████     | 4/8 [00:14<00:12,  3.15s/it]
+Batches:  62%|██████▎   | 5/8 [00:16<00:07,  2.58s/it]
+Batches:  75%|███████▌  | 6/8 [00:17<00:04,  2.14s/it]
+Batches:  88%|████████▊ | 7/8 [00:18<00:01,  1.77s/it]
+Batches: 100%|██████████| 8/8 [00:19<00:00,  1.44s/it]
+Batches: 100%|██████████| 8/8 [00:19<00:00,  2.39s/it]
+
+Batches:   0%|          | 0/8 [00:00<?, ?it/s]
+Batches:  12%|█▎        | 1/8 [00:04<00:33,  4.72s/it]
+Batches:  25%|██▌       | 2/8 [00:08<00:25,  4.26s/it]
+Batches:  38%|███▊      | 3/8 [00:11<00:17,  3.50s/it]
+Batches:  50%|█████     | 4/8 [00:13<00:12,  3.10s/it]
+Batches:  62%|██████▎   | 5/8 [00:15<00:07,  2.46s/it]
+Batches:  75%|███████▌  | 6/8 [00:16<00:03,  1.97s/it]
+Batches:  88%|████████▊ | 7/8 [00:17<00:01,  1.68s/it]
+Batches: 100%|██████████| 8/8 [00:17<00:00,  1.34s/it]
+Batches: 100%|██████████| 8/8 [00:17<00:00,  2.22s/it]
+
+Batches:   0%|          | 0/8 [00:00<?, ?it/s]
+Batches:  12%|█▎        | 1/8 [00:04<00:32,  4.59s/it]
+Batches:  25%|██▌       | 2/8 [00:07<00:21,  3.63s/it]
+Batches:  38%|███▊      | 3/8 [00:09<00:15,  3.03s/it]
+Batches:  50%|█████     | 4/8 [00:11<00:10,  2.59s/it]
+Batches:  62%|██████▎   | 5/8 [00:13<00:06,  2.30s/it]
+Batches:  75%|███████▌  | 6/8 [00:14<00:03,  1.92s/it]
+Batches:  88%|████████▊ | 7/8 [00:15<00:01,  1.58s/it]
+Batches: 100%|██████████| 8/8 [00:16<00:00,  1.31s/it]
+Batches: 100%|██████████| 8/8 [00:16<00:00,  2.05s/it]
+
+Batches:   0%|          | 0/8 [00:00<?, ?it/s]
+Batches:  12%|█▎        | 1/8 [00:04<00:33,  4.79s/it]
+Batches:  25%|██▌       | 2/8 [00:07<00:21,  3.61s/it]
+Batches:  38%|███▊      | 3/8 [00:09<00:13,  2.74s/it]
+Batches:  50%|█████     | 4/8 [00:10<00:09,  2.27s/it]
+Batches:  62%|██████▎   | 5/8 [00:12<00:05,  1.91s/it]
+Batches:  75%|███████▌  | 6/8 [00:13<00:03,  1.66s/it]
+Batches:  88%|████████▊ | 7/8 [00:14<00:01,  1.39s/it]
+Batches: 100%|██████████| 8/8 [00:14<00:00,  1.16s/it]
+Batches: 100%|██████████| 8/8 [00:14<00:00,  1.85s/it]
+
+Batches:   0%|          | 0/8 [00:00<?, ?it/s]
+Batches:  12%|█▎        | 1/8 [00:04<00:34,  4.90s/it]
+Batches:  25%|██▌       | 2/8 [00:07<00:20,  3.41s/it]
+Batches:  38%|███▊      | 3/8 [00:09<00:13,  2.70s/it]
+Batches:  50%|█████     | 4/8 [00:10<00:08,  2.20s/it]
+Batches:  62%|██████▎   | 5/8 [00:11<00:05,  1.74s/it]
+Batches:  75%|███████▌  | 6/8 [00:12<00:02,  1.46s/it]
+Batches:  88%|████████▊ | 7/8 [00:13<00:01,  1.20s/it]
+Batches: 100%|██████████| 8/8 [00:15<00:00,  1.54s/it]
+Batches: 100%|██████████| 8/8 [00:15<00:00,  1.92s/it]
+
+Batches:   0%|          | 0/8 [00:00<?, ?it/s]
+Batches:  12%|█▎        | 1/8 [00:00<00:02,  3.45it/s]
+Batches:  25%|██▌       | 2/8 [00:00<00:01,  4.47it/s]
+Batches:  38%|███▊      | 3/8 [00:00<00:01,  4.95it/s]
+Batches:  50%|█████     | 4/8 [00:00<00:00,  5.51it/s]
+Batches:  62%|██████▎   | 5/8 [00:00<00:00,  6.21it/s]
+Batches:  75%|███████▌  | 6/8 [00:01<00:00,  6.54it/s]
+Batches:  88%|████████▊ | 7/8 [00:01<00:00,  6.98it/s]
+Batches: 100%|██████████| 8/8 [00:01<00:00,  7.58it/s]
+Batches: 100%|██████████| 8/8 [00:01<00:00,  6.22it/s]
+Embedded and stored {'policies': 3317, 'codes': 407} in 264.4 s at ./chroma_db
+
+Checks on the stored index:
+  policies count 3317 == chunks 3317: OK
+  every chunk's payer matches its file's payer: OK
+  Aetna coverage chunks under Background/References: 0 (OK)
+  Aetna coverage top-level sections indexed: {'Policy': 27, 'Applicable CPT / HCPCS / ICD-10 Codes': 34, 'Appendix': 3, 'CPT Codes / HCPCS Codes / ICD-10 Codes': 8}
+  chunks under any References/Bibliography heading: 0 (OK)
+  codes count 407, all payer=ALL/doc_type=code_reference: OK
+
+Total time 303.2 s
