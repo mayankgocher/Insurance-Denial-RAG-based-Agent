@@ -1,0 +1,105 @@
+Stage 5 evaluation: full pipeline with the real models; LLM openai/gpt-oss-120b (key from .env, not shown)
+Models loaded in 14.9 s
+
+==============================================================================================================
+A. EXAMPLE CASES (10)
+==============================================================================================================
+OK   aetna_gap_necessity          CARC 50   medical_necessity    got valid_denial          expected valid_denial            6.9s 2 calls   6987 tok | stage1 ok; stage2 ok; letter -
+OK   cigna_gap_necessity          CARC 50   medical_necessity    got probable_payer_error  expected probable_payer_error    8.4s 3 calls  11695 tok | stage1 ok; stage2 ok; letter yes
+OK   auth_on_claim_denied         CARC 197  prior_auth           got probable_payer_error  expected probable_payer_error    4.6s 2 calls   2243 tok | stage1 not_needed; stage2 ok; letter yes
+OK   uhc_necessity                CARC 50   medical_necessity    got needs_human_review    expected needs_human_review      5.6s 2 calls   5536 tok | stage1 ok; stage2 ok; letter -
+DIFF medicare_late_filing         CARC 29   timely_filing        got needs_human_review    expected valid_denial            7.3s 2 calls   4355 tok | stage1 ok; stage2 ok; letter -
+      reason (code): needs_human_review — filed 507 days after service; the payer's documents do not state a filing limit
+      stage 1: status: ok
+      stage 1: - filing_limit: 12 months [S1] "must be filed ... no later than 12 months, or 1 calendar year, after the date the services were furnished" — REJECTED (quote not found in S1)
+      stage 1: - summary: The timely filing limit is stated in S1 as 12 months (1 calendar year) after the date of service.
+OK   cigna_on_time_late_filing    CARC 29   timely_filing        got probable_payer_error  expected probable_payer_error    8.2s 3 calls   4615 tok | stage1 ok; stage2 ok; letter yes
+OK   exact_duplicate              CARC 18   duplicate            got valid_denial          expected valid_denial            3.4s 1 calls   1230 tok | stage1 not_needed; stage2 ok; letter -
+OK   duplicate_no_prior           CARC 18   duplicate            got probable_payer_error  expected probable_payer_error    6.4s 2 calls   2224 tok | stage1 not_needed; stage2 ok; letter yes
+OK   missing_field                CARC 16   missing_information  got valid_denial          expected valid_denial            2.9s 1 calls   1993 tok | stage1 not_needed; stage2 ok; letter -
+OK   plan_exclusion               CARC 204  non_covered          got needs_human_review    expected needs_human_review      2.9s 1 calls   2307 tok | stage1 not_needed; stage2 ok; letter -
+
+==============================================================================================================
+B. RANDOM SAMPLE: 40 of 878 generated denials (seed 2026)
+==============================================================================================================
+OK   SYN-26-005990                CARC 18   duplicate            got valid_denial          expected valid_denial            1.7s 1 calls   1200 tok | stage1 not_needed; stage2 ok; letter -
+OK   SYN-26-003510                CARC 27   patient_eligibility  got needs_human_review    expected needs_human_review      5.3s 1 calls   1107 tok | stage1 not_needed; stage2 ok; letter -
+OK   SYN-26-004381                CARC 29   timely_filing        got needs_human_review    expected needs_human_review     12.2s 2 calls   3359 tok | stage1 ok; stage2 ok; letter -
+OK   SYN-26-006089                CARC 18   duplicate            got probable_payer_error  expected probable_payer_error    6.3s 2 calls   2725 tok | stage1 not_needed; stage2 ok; letter yes
+OK   SYN-26-005444                CARC 29   timely_filing        got valid_denial          expected valid_denial            4.2s 2 calls   4535 tok | stage1 ok; stage2 ok; letter -
+OK   SYN-26-000829                CARC 197  prior_auth           got valid_denial          expected valid_denial            3.0s 1 calls   1173 tok | stage1 not_needed; stage2 ok; letter -
+OK   SYN-26-001760                CARC 18   duplicate            got probable_payer_error  expected probable_payer_error   13.1s 2 calls   2777 tok | stage1 not_needed; stage2 ok; letter yes
+OK   SYN-26-001165                CARC 197  prior_auth           got probable_payer_error  expected probable_payer_error    5.5s 2 calls   2500 tok | stage1 not_needed; stage2 ok; letter yes
+OK   SYN-26-003056                CARC 16   missing_information  got valid_denial          expected valid_denial            2.6s 1 calls   1404 tok | stage1 not_needed; stage2 ok; letter -
+OK   SYN-26-006033                CARC 18   duplicate            got valid_denial          expected valid_denial           11.5s 1 calls   1947 tok | stage1 not_needed; stage2 ok; letter -
+OK   SYN-26-005591                CARC 197  prior_auth           got valid_denial          expected valid_denial           10.7s 1 calls   1326 tok | stage1 not_needed; stage2 ok; letter -
+OK   SYN-26-006015                CARC 18   duplicate            got valid_denial          expected valid_denial            9.4s 1 calls   1546 tok | stage1 not_needed; stage2 ok; letter -
+OK   SYN-26-006051                CARC 18   duplicate            got valid_denial          expected valid_denial            7.1s 1 calls   1384 tok | stage1 not_needed; stage2 ok; letter -
+OK   SYN-26-003499                CARC 29   timely_filing        got valid_denial          expected valid_denial            6.2s 2 calls   2870 tok | stage1 ok; stage2 ok; letter -
+OK   SYN-26-003734                CARC 29   timely_filing        got needs_human_review    expected needs_human_review      6.4s 2 calls   4518 tok | stage1 ok; stage2 ok; letter -
+OK   SYN-26-000958                CARC 29   timely_filing        got probable_payer_error  expected probable_payer_error   18.4s 3 calls   4533 tok | stage1 ok; stage2 ok; letter yes
+OK   SYN-26-002417                CARC 50   medical_necessity    got needs_human_review    expected needs_human_review      2.6s 1 calls   2262 tok | stage1 no_passages; stage2 ok; letter -
+OK   SYN-26-000512                CARC 29   timely_filing        got needs_human_review    expected needs_human_review      5.1s 1 calls   1217 tok | stage1 no_passages; stage2 ok; letter -
+OK   SYN-26-005967                CARC 18   duplicate            got valid_denial          expected valid_denial            5.3s 1 calls   2000 tok | stage1 not_needed; stage2 ok; letter -
+OK   SYN-26-006023                CARC 18   duplicate            got valid_denial          expected valid_denial            4.1s 1 calls   1908 tok | stage1 not_needed; stage2 ok; letter -
+OK   SYN-26-002597                CARC 50   medical_necessity    got valid_denial          expected valid_denial            9.5s 2 calls   7568 tok | stage1 ok; stage2 ok; letter -
+OK   SYN-26-001882                CARC 197  prior_auth           got valid_denial          expected valid_denial           11.0s 1 calls   1346 tok | stage1 not_needed; stage2 ok; letter -
+OK   SYN-26-000439                CARC 197  prior_auth           got valid_denial          expected valid_denial            3.0s 1 calls   1084 tok | stage1 not_needed; stage2 ok; letter -
+OK   SYN-26-001506                CARC 29   timely_filing        got valid_denial          expected valid_denial           13.5s 2 calls   3136 tok | stage1 ok; stage2 ok; letter -
+OK   SYN-26-002341                CARC 197  prior_auth           got valid_denial          expected valid_denial            5.0s 1 calls   1652 tok | stage1 not_needed; stage2 ok; letter -
+OK   SYN-26-006024                CARC 18   duplicate            got valid_denial          expected valid_denial            9.6s 1 calls   2378 tok | stage1 not_needed; stage2 ok; letter -
+OK   SYN-26-006066                CARC 18   duplicate            got probable_payer_error  expected probable_payer_error   11.7s 2 calls   2367 tok | stage1 not_needed; stage2 ok; letter yes
+OK   SYN-26-004416                CARC 197  prior_auth           got valid_denial          expected valid_denial            6.9s 1 calls    966 tok | stage1 not_needed; stage2 ok; letter -
+OK   SYN-26-001703                CARC 16   missing_information  got valid_denial          expected valid_denial            3.2s 1 calls   1621 tok | stage1 not_needed; stage2 ok; letter -
+OK   SYN-26-003349                CARC 29   timely_filing        got needs_human_review    expected needs_human_review      5.3s 2 calls   3514 tok | stage1 ok; stage2 ok; letter -
+OK   SYN-26-000279                CARC 16   missing_information  got valid_denial          expected valid_denial            7.8s 1 calls   1915 tok | stage1 not_needed; stage2 ok; letter -
+OK   SYN-26-005328                CARC 197  prior_auth           got valid_denial          expected valid_denial            7.8s 1 calls   1039 tok | stage1 not_needed; stage2 ok; letter -
+OK   SYN-26-000413                CARC 4    coding_error         got needs_human_review    expected needs_human_review      4.6s 1 calls   1309 tok | stage1 not_needed; stage2 ok; letter -
+OK   SYN-26-003322                CARC 29   timely_filing        got valid_denial          expected valid_denial            5.8s 2 calls   2737 tok | stage1 ok; stage2 ok; letter -
+OK   SYN-26-005664                CARC 29   timely_filing        got needs_human_review    expected needs_human_review      4.1s 1 calls   1125 tok | stage1 no_passages; stage2 ok; letter -
+OK   SYN-26-000974                CARC 197  prior_auth           got valid_denial          expected valid_denial            7.0s 1 calls   1284 tok | stage1 not_needed; stage2 ok; letter -
+DIFF SYN-26-003841                CARC 50   medical_necessity    got needs_human_review    expected valid_denial            9.2s 2 calls   4863 tok | stage1 ok; stage2 ok; letter -
+      reason (code): needs_human_review — 2 weeks of conservative care, 1 weeks of formal PT; the coverage policy text does not state a minimum duration of conservative care
+      ground-truth scenario: necessity_criteria_not_met
+      stage 1: status: ok
+      stage 1: - min_conservative: 6 weeks [S1] "Persistent back or neck pain with radiculopathy ... and no improvement after 6 weeks of conservative therapy" — REJECTED (quote not found in S1)
+      stage 1: - formal physical therapy requirement: not_required
+      stage 1: - summary: MRI of the lumbar spine is covered when there is persistent low back pain with radiculopathy that has not improved after at least 6 weeks of conservative therapy. No separate formal physical therapy requirement is stated.
+OK   SYN-26-005925                CARC 16   missing_information  got probable_payer_error  expected probable_payer_error    8.8s 2 calls   3624 tok | stage1 not_needed; stage2 ok; letter yes
+OK   SYN-26-005991                CARC 18   duplicate            got valid_denial          expected valid_denial            4.9s 1 calls    939 tok | stage1 not_needed; stage2 ok; letter -
+OK   SYN-26-004296                CARC 197  prior_auth           got valid_denial          expected valid_denial            3.0s 1 calls   1108 tok | stage1 not_needed; stage2 ok; letter -
+
+==============================================================================================================
+SUMMARY EXAMPLES (10 claims)
+==============================================================================================================
+category                 n  agree   confusion (expected -> got: count)
+duplicate                2   2/2    -
+medical_necessity        3   3/3    -
+missing_information      1   1/1    -
+non_covered              1   1/1    -
+prior_auth               1   1/1    -
+timely_filing            2   1/2    valid_denial -> needs_human_review: 1
+TOTAL                   10   9/10   (90%)
+
+latency per claim (s): mean 5.7, median 6.0, p90 8.2, max 8.4
+mean seconds by step (claims where the step ran): facts 0.0 (n=10), retrieval 2.0 (n=10), extraction 1.1 (n=10), statistics 0.1 (n=10), explanation 1.7 (n=10), appeal_letter 2.1 (n=4)
+tokens: 43185 total (prompt 32922, completion 10263); mean 4318 per claim; LLM calls 19; failed calls 0; explanation fallbacks 0; letters 4
+
+==============================================================================================================
+SUMMARY SAMPLE (40 claims)
+==============================================================================================================
+category                 n  agree   confusion (expected -> got: count)
+coding_error             1   1/1    -
+duplicate               11  11/11   -
+medical_necessity        3   2/3    valid_denial -> needs_human_review: 1
+missing_information      4   4/4    -
+patient_eligibility      1   1/1    -
+prior_auth              10  10/10   -
+timely_filing           10  10/10   -
+TOTAL                   40  39/40   (98%)
+
+latency per claim (s): mean 7.1, median 6.2, p90 11.7, max 18.4
+mean seconds by step (claims where the step ran): facts 0.0 (n=40), retrieval 1.6 (n=40), extraction 0.4 (n=40), statistics 0.0 (n=40), explanation 4.4 (n=40), appeal_letter 4.2 (n=6)
+tokens: 91866 total (prompt 57408, completion 34458); mean 2297 per claim; LLM calls 56; failed calls 0; explanation fallbacks 0; letters 6
+
+API key check: the key is not present in this log.

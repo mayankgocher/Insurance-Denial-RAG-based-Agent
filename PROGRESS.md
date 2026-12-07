@@ -617,3 +617,86 @@ Review follow-up: the free text "received after the filing deadline" mapped to C
 - **Known demo limitations (deliberately skipped):**
   - *PT `not_required` guard.* A `not_required` answer has no quote for code to check. If the model wrongly says Aetna has no PT minimum, the claim can pass on the weeks alone. In the stage 4 live run the model reported Aetna's PT rule correctly as "stated" (`logs/stage-4-live.txt` l.150–166), but nothing in code enforces it.
   - *`line_of_business` filtering.* Commercial Cigna claims can still retrieve the Cigna Medicare Advantage manual for the APPEAL task (`logs/stage-4-live.txt` l.401), and the Aetna manual's Medicare chapter is not separated either. A letter or explanation may cite MA rules for a commercial claim.
+
+---
+
+## Stage 5 — pipeline and API
+
+### Built
+- `app/analysis/pipeline.py` — `analyze(session, row, services)` runs §8 steps 1–8 in order:
+  1. category (CARC table);
+  2. facts (`gather_facts`);
+  3. retrieval;
+  4. Stage 1 extraction;
+  5. verdict (`decide`);
+  6. recovery statistics (the analysed claim is excluded from its own cohort);
+  7. Stage 2 explanation;
+  8. appeal letter.
+  - The letter is drafted for probable_payer_error, and for needs_human_review only with `letter_on_request`, never for valid_denial.
+  - It returns an `Analysis` with per-step timings and the LLM usage of this claim only (one `LLM` wrapper per analysis).
+  - `to_json()` gives the API/UI shape: claim, category, verdict (reason, actions, caveats), facts, rules (extracted values with accept/reject reasons), statistics ("k of n", level, small-sample flag), explanation, recommended actions, sources (C# code meanings and S# passages with full text, for clickable citations), retrieval gaps, appeal letter, usage.
+  - Retrieval and LLM steps are synchronous and run in a worker thread (`asyncio.to_thread`).
+  - `UnavailableClient`: without an LLM key every LLM step fails into its existing fallback (extraction → review, explanation → fallback text, no letter), so the deterministic part still works.
+- `app/api/main.py` — FastAPI with every §12 endpoint: `GET /health`, `/patients`, `/claims/{id}`, `/claims?payer=&carc=&cpt=&denied=&limit=`, `POST /analysis/claim` (claim id or raw 835+837), `/analysis/build`, `/analysis/free-text`, `/analysis/appeal-letter`, `/batch/triage` (501 until stage 6), `GET /stats/recovery`, `/examples`.
+  - Start-up loads the retriever (Chroma + two models) and the LLM client once.
+  - `create_app(services=, session_factory=)` lets tests inject fakes and a temporary database.
+  - Run with `uvicorn app.api.main:app --port 8000`.
+- `tests/test_api.py` — 10 offline tests with a fake retriever (corpus-like passages), a prompt-aware fake LLM (a valid reply per prompt kind) and the seeded temporary database:
+  - one main path per verdict: valid_denial (missing field), probable_payer_error (auth on claim, with a letter), needs_human_review (plan exclusion; a letter only on request, with the banner);
+  - the two LLM-extraction paths: Cigna gap build → 13 weeks → payer error; Medicare late filing → 365 days → valid denial;
+  - raw 835/837 input, free text, no identifier sent to the LLM, the other endpoints, bad inputs.
+- `scripts/eval_pipeline.py` — the full pipeline with the real models and LLM on every example case and a random sample of 40 generated denials. Ground truth is read only here, to score.
+
+### Deviations from CLAUDE.md
+| What changed | Why | Evidence |
+|---|---|---|
+| `POST /batch/triage` returns 501 | Batch triage (§11) is stage 6 | `test_bad_inputs` (`logs/stage-5-tests.txt` l.20) |
+| `/examples` drops the evaluation fields of `data/examples.json` (`expected_verdict`, candidate lists, `based_on_paid_claim`) | They come from ground truth, which must stay out of anything the analysis or UI reads (§12) | `test_health_patients_claims_stats_examples` |
+| `/analysis/free-text` maps the text to a CARC, then builds a claim (`patient_id`, default "new") with that code and analyses it. A "none" mapping returns no analysis, with a note. | §12 lists only the inputs (payer, CPT, free text); this is the simplest way to reach a full analysis | `test_free_text_maps_to_a_candidate_then_analyses` |
+| `/analysis/appeal-letter` re-runs the whole analysis with `letter_on_request=True` (no cache of earlier analyses) | Simplest; the letter needs the analysis's facts, rules and passages | `test_needs_human_review_plan_exclusion_letter_only_on_request` |
+| Without an LLM key the API still starts (`UnavailableClient`) | The deterministic verdicts need no LLM; the LLM steps already have fallbacks | `GET /health` reports `"llm": "unavailable"` |
+
+### Test results
+- **317 passed, 1 deselected (live), 0 failed.** Full output: `logs/stage-5-tests.txt`. The new API tests are at l.11–20; the summary is at l.329.
+
+### End-to-end evaluation (`logs/stage-5-eval.txt`, model `openai/gpt-oss-120b`; the key is not present in the log)
+- **Example cases: 9 of 10 verdicts match** (l.7–20, summary l.73–86).
+- **Random sample of 40 of the 878 generated denials (seed 2026): 39 of 40 match** (l.25–70, summary l.89–103):
+
+  | Category | n | Agree |
+  |---|---|---|
+  | duplicate | 11 | 11 |
+  | prior_auth | 10 | 10 |
+  | timely_filing | 10 | 10 |
+  | missing_information | 4 | 4 |
+  | medical_necessity | 3 | 2 |
+  | coding_error | 1 | 1 |
+  | patient_eligibility | 1 | 1 |
+
+- Latency per claim (sample):
+  - mean 7.1 s, median 6.2 s, p90 11.7 s, max 18.4 s;
+  - mean by step: retrieval 1.6 s, extraction 0.4 s, explanation 4.4 s, letter 4.2 s (when drafted).
+- Examples: mean 5.7 s.
+- Models load in 14.9 s at start-up.
+- Tokens:
+  - sample: 91,866 for 40 claims (mean 2,297), 56 LLM calls;
+  - examples: 43,185 for 10 claims (mean 4,318; medical-necessity cases are the largest, about 7–12k);
+  - 0 failed calls, 0 explanation fallbacks; 10 letters drafted.
+- The sample has only 3 medical-necessity claims: it is a random sample, as §14 asks, and that category is small in the data.
+
+**Disagreements (2), the same cause; both abstain, neither gives a wrong verdict:**
+1. `medicare_late_filing` example (l.11–15): expected valid_denial, got needs_human_review.
+   - The model returned the right value (12 months, S1), but shortened its quote: "must be filed ... no later than 12 months, or 1 calendar year, after the date the services were furnished".
+   - `quote_in_chunk` accepts only a contiguous quote (a trailing "..." is allowed, a middle one is not), so the value was rejected and no filing limit was known.
+   - In the stage 4 live run the same case passed, because the model quoted without an ellipsis (`logs/stage-4-live.txt` l.1483–1488). Temperature 0 does not make the model's quoting fully repeatable.
+2. `SYN-26-003841`, Aetna lumbar MRI, CARC 50 (l.61–67): expected valid_denial (2 weeks of care against 6), got needs_human_review.
+   - Same cause: "Persistent back or neck pain with radiculopathy ... and no improvement after 6 weeks of conservative therapy".
+
+### Not done / open questions
+1. **Needs your decision: quotes with "..." in the middle.**
+   - Option (a): accept a quote whose "..."-separated parts each occur in the cited chunk, in order, each at least 3 words, with the value inside one part. This is a small change in `grounding.quote_in_chunk`, but it loosens the main guard against invented thresholds, so I have not made it.
+   - Option (b): add "do not shorten the quote with ..." to the extraction prompt. Cheaper, but not enforced.
+   - Option (c): leave it. It abstains safely.
+2. Known demo limitations from stage 4 are unchanged: the PT `not_required` guard, `line_of_business` filtering, and the free-text filing case (29 not among the candidates).
+3. The API has no authentication and no request limits (demo only). `/claims` returns patient names and IDs from the synthetic data.
+4. Batch triage (`/batch/triage`) is stage 6.
