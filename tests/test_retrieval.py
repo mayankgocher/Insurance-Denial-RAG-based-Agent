@@ -482,3 +482,21 @@ def test_codes_collection_search(client):
     hits = _retriever(client).search_codes("The time limit for filing has expired.", k=5)
     assert len(hits) == 5 and hits[0][0] == "29"
     assert all(text.startswith("CARC ") for _, text, _ in hits)
+
+
+class _BlindEmbedder(FakeEmbedder):
+    """Every query embeds as the same unrelated text, so the dense half ranks codes arbitrarily."""
+
+    def embed_query(self, text: str):
+        return self._vec("zebra quantum marmalade")
+
+
+def test_codes_search_keyword_half_finds_what_the_dense_half_misses(client):
+    # The codes search is hybrid (dense + BM25, RRF), like the policy search.
+    dense_only = client.get_collection("codes").query(
+        query_embeddings=[_BlindEmbedder().embed_query("x")], n_results=5, include=["metadatas"])
+    assert "29" not in [m["carc_code"] for m in dense_only["metadatas"][0]]
+    hits = Retriever(client, _BlindEmbedder(), FakeReranker()).search_codes(
+        "the claim was received after the filing deadline", k=5)
+    assert "29" in [code for code, _, _ in hits]
+    assert [s for _, _, s in hits] == sorted((s for _, _, s in hits), reverse=True)      # RRF scores, best first

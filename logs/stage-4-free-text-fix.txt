@@ -1,0 +1,130 @@
+Free-text path: codes search (dense + BM25, RRF) -> model picks a candidate. Model openai/gpt-oss-120b.
+
+====================================================================================================
+text: The claim was received after the filing deadline for this plan.
+expected code (reader only): 29
+====================================================================================================
+rank of 29: dense only not in top 20; hybrid 19
+dense-only top 5 (stage 4): 297, 166, 298, 280, 291
+hybrid top 5 (offered to the model now):
+   280   rrf 0.0315  CARC 280: Claim received by the medical plan, but benefits not available under this plan.
+   297   rrf 0.0313  CARC 297: Claim received by the medical plan, but benefits not available under this plan.
+   291   rrf 0.0308  CARC 291: Claim received by the medical plan, but benefits not available under this plan.
+   298   rrf 0.0306  CARC 298: Claim received by the medical plan, but benefits not available under this plan.
+   270   rrf 0.0302  CARC 270: Claim received by the medical plan, but benefits not available under this plan.
+
+  ┌─ LLM call: free-text CARC mapping (attempt 1) | prompt 335 + completion 306 tokens | 1.1 s | attempts 1
+  │ [system]
+  │   You map a payer's free-text denial reason to one standard Claim Adjustment Reason Code (CARC).
+  │   
+  │   Rules:
+  │   - Choose ONLY from the candidate codes listed in the message, or "none" if none of them fits.
+  │   - Do not use any other code.
+  │   - Reply with one JSON object only.
+  │ [user]
+  │   Denial reason as written by the payer:
+  │   "The claim was received after the filing deadline for this plan."
+  │   
+  │   Candidate codes (official descriptions):
+  │   - 280: CARC 280: Claim received by the medical plan, but benefits not available under this plan.
+  │   - 297: CARC 297: Claim received by the medical plan, but benefits not available under this plan.
+  │   - 291: CARC 291: Claim received by the medical plan, but benefits not available under this plan.
+  │   - 298: CARC 298: Claim received by the medical plan, but benefits not available under this plan.
+  │   - 270: CARC 270: Claim received by the medical plan, but benefits not available under this plan.
+  │   
+  │   Return JSON with exactly these keys:
+  │   {"code": "<one candidate code, or none>", "reason": "<one sentence>"}
+  │ [response]
+  │   {"code":"280","reason":"The claim was denied because it was submitted after the plan’s filing deadline."}
+  └─
+
+  chosen: 280 -> category patient_eligibility (ok); The claim was denied because it was submitted after the plan’s filing deadline.
+
+====================================================================================================
+text: Services were rendered without obtaining the required prior authorization.
+expected code (reader only): 197
+====================================================================================================
+rank of 197: dense only 7; hybrid 4
+dense-only top 5 (stage 4): 39, 276, 174, 112, 28
+hybrid top 5 (offered to the model now):
+   39    rrf 0.0328  CARC 39: Services denied at the time authorization/pre-certification was requested.
+   276   rrf 0.0323  CARC 276: Services denied by the prior payer(s) are not covered by this payer.
+   284   rrf 0.0297  CARC 284: Precertification/authorization/notification/pre-treatment number may be valid but does not apply to the billed services.
+   197   rrf 0.0283  CARC 197: Precertification/authorization/notification/pre-treatment absent.
+   62    rrf 0.0267  CARC 62: Payment denied/reduced for absence of, or exceeded, pre-certification/authorization.
+
+  ┌─ LLM call: free-text CARC mapping (attempt 1) | prompt 336 + completion 284 tokens | 0.9 s | attempts 1
+  │ [system]
+  │   You map a payer's free-text denial reason to one standard Claim Adjustment Reason Code (CARC).
+  │   
+  │   Rules:
+  │   - Choose ONLY from the candidate codes listed in the message, or "none" if none of them fits.
+  │   - Do not use any other code.
+  │   - Reply with one JSON object only.
+  │ [user]
+  │   Denial reason as written by the payer:
+  │   "Services were rendered without obtaining the required prior authorization."
+  │   
+  │   Candidate codes (official descriptions):
+  │   - 39: CARC 39: Services denied at the time authorization/pre-certification was requested.
+  │   - 276: CARC 276: Services denied by the prior payer(s) are not covered by this payer.
+  │   - 284: CARC 284: Precertification/authorization/notification/pre-treatment number may be valid but does not apply to the billed services.
+  │   - 197: CARC 197: Precertification/authorization/notification/pre-treatment absent.
+  │   - 62: CARC 62: Payment denied/reduced for absence of, or exceeded, pre-certification/authorization.
+  │   
+  │   Return JSON with exactly these keys:
+  │   {"code": "<one candidate code, or none>", "reason": "<one sentence>"}
+  │ [response]
+  │   {"code":"197","reason":"The claim was denied because the required prior authorization was not obtained."}
+  └─
+
+  chosen: 197 -> category prior_auth (ok); The claim was denied because the required prior authorization was not obtained.
+
+====================================================================================================
+text: This claim duplicates a claim previously processed for the same service and date.
+expected code (reader only): 18
+====================================================================================================
+rank of 18: dense only 1; hybrid 3
+dense-only top 5 (stage 4): 18, 267, B11, P14, 196
+hybrid top 5 (offered to the model now):
+   110   rrf 0.0311  CARC 110: Billing date predates service date.
+   D7    rrf 0.0309  CARC D7: Claim/service denied. Claim lacks date of patient's most recent physician visit.
+   18    rrf 0.0301  CARC 18: Exact duplicate claim/service
+   267   rrf 0.0288  CARC 267: Claim/service spans multiple months.
+   107   rrf 0.0285  CARC 107: The related or qualifying claim/service was not identified on this claim.
+
+  ┌─ LLM call: free-text CARC mapping (attempt 1) | prompt 307 + completion 163 tokens | 0.6 s | attempts 1
+  │ [system]
+  │   You map a payer's free-text denial reason to one standard Claim Adjustment Reason Code (CARC).
+  │   
+  │   Rules:
+  │   - Choose ONLY from the candidate codes listed in the message, or "none" if none of them fits.
+  │   - Do not use any other code.
+  │   - Reply with one JSON object only.
+  │ [user]
+  │   Denial reason as written by the payer:
+  │   "This claim duplicates a claim previously processed for the same service and date."
+  │   
+  │   Candidate codes (official descriptions):
+  │   - 110: CARC 110: Billing date predates service date.
+  │   - D7: CARC D7: Claim/service denied. Claim lacks date of patient's most recent physician visit.
+  │   - 18: CARC 18: Exact duplicate claim/service
+  │   - 267: CARC 267: Claim/service spans multiple months.
+  │   - 107: CARC 107: The related or qualifying claim/service was not identified on this claim.
+  │   
+  │   Return JSON with exactly these keys:
+  │   {"code": "<one candidate code, or none>", "reason": "<one sentence>"}
+  │ [response]
+  │   {"code":"18","reason":"The claim is an exact duplicate of a previously processed claim for the same service and date."}
+  └─
+
+  chosen: 18 -> category duplicate (ok); The claim is an exact duplicate of a previously processed claim for the same service and date.
+
+====================================================================================================
+SUMMARY
+====================================================================================================
+'The claim was received after the filing deadline for this plan.' -> 280 (patient_eligibility, ok); expected 29
+'Services were rendered without obtaining the required prior authorization.' -> 197 (prior_auth, ok); expected 197
+'This claim duplicates a claim previously processed for the same service and date.' -> 18 (duplicate, ok); expected 18
+
+API key check: the key is not present in this log.

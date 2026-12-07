@@ -575,3 +575,45 @@ Final run: no letter claims an enclosure, mentions a passage id, or cites a poli
 4. **Weak appeal passages for Aetna.** For the Aetna gap case, the APPEAL task's kept chunk is "Claim status transaction > Provider portal" (l.126). The explanation is not affected (valid_denial), but this is a threshold/eval-set matter.
 5. Medicare §70.7 (exceptions) is still not kept (stage 3 decision: eval tuning). Stage 1 took the 12-month limit from §70 (S1) as intended.
 6. "Calls that needed retries" in the smoke summary counts transport retries only. Validation retries appear as "(attempt 2)" calls in the log.
+
+---
+
+## Stage 4 — free-text fix
+
+Review follow-up: the free text "received after the filing deadline" mapped to CARC 166, because 29 was not among the 5 candidates (`logs/stage-4-live.txt` l.2278, l.2355). The other review follow-ups (the PT `not_required` guard, `line_of_business` filtering) were cancelled; see "Known demo limitations" below.
+
+### Built
+- `app/retrieval/search.py` — `Retriever.search_codes` is now hybrid, like the policy search:
+  - dense (top 20) and BM25 (top 20) are merged with the existing `rrf`; it returns the top k with their RRF scores;
+  - the BM25+ index is built in memory over the codes collection's documents (`_codes_subset`, built once), with the existing `tokenize`;
+  - no reranker; the Chroma index was not rebuilt.
+- `tests/test_retrieval.py` — `test_codes_search_keyword_half_finds_what_the_dense_half_misses`. With an embedder that makes the dense half rank codes arbitrarily, 29 is not in the dense top 5 but is in the hybrid top 5 for "received after the filing deadline".
+- `scripts/free_text_check.py` — runs only the three free-text reasons against the real model. It logs the dense-only and hybrid top 5, the rank of the expected code, the LLM call as sent, and the choice.
+
+### Deviations from CLAUDE.md
+| What changed | Why | Evidence |
+|---|---|---|
+| §10.4 "search the codes collection" is now hybrid (dense + BM25, RRF), not dense only. CLAUDE.md not edited, as requested. | Review follow-up 2 | `logs/stage-4-free-text-fix.txt` |
+
+### Test results
+- **307 passed, 1 deselected (live), 0 failed.** Full output: `logs/stage-4-free-text-fix-tests.txt`. The new test is at l.241; the summary is at l.317.
+- Three free-text cases, real model (`logs/stage-4-free-text-fix.txt`; the key is not present in the log):
+
+  | Text | Expected | Rank, dense only → hybrid | Chosen before | Chosen now |
+  |---|---|---|---|---|
+  | received after the filing deadline (l.4–41) | 29 | not in top 20 → **19** | 166 | **280 (still wrong)**, patient_eligibility |
+  | without the required prior authorization (l.44–81) | 197 | 7 → 4 | 39 | **197** |
+  | duplicates a previously processed claim (l.84–121) | 18 | 1 → 3 | 18 | 18 |
+
+### Not done / open questions
+- **The filing case is not fixed.** The BM25 leg does not bring 29 into the top 5 (l.7).
+  - The reason says "deadline". CARC 29 says "The time limit for filing has expired", so the two share only the word "filing".
+  - Meanwhile "claim", "received" and "plan" match many codes, among them eight codes with the identical description "Claim received by the medical plan, but benefits not available under this plan". Those take all 5 slots (l.10–14).
+  - Options, not tried here:
+    - offer the model more candidates (29 is at hybrid rank 19);
+    - drop very common words from the BM25 query. A probe showed 29 reaching the top 5 only when words in more than ~4% of code texts are dropped, which sits just below "received" (18 codes) and "plan" (19). That cutoff would be tuned to this one example.
+  - A cross-encoder rerank of the fused pool was also probed and did not bring 29 in.
+  - Left for the retrieval eval set.
+- **Known demo limitations (deliberately skipped):**
+  - *PT `not_required` guard.* A `not_required` answer has no quote for code to check. If the model wrongly says Aetna has no PT minimum, the claim can pass on the weeks alone. In the stage 4 live run the model reported Aetna's PT rule correctly as "stated" (`logs/stage-4-live.txt` l.150–166), but nothing in code enforces it.
+  - *`line_of_business` filtering.* Commercial Cigna claims can still retrieve the Cigna Medicare Advantage manual for the APPEAL task (`logs/stage-4-live.txt` l.401), and the Aetna manual's Medicare chapter is not separated either. A letter or explanation may cite MA rules for a commercial claim.

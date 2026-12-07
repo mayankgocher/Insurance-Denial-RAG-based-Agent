@@ -199,6 +199,7 @@ class Retriever:
         self.min_score = min_score
         self.per_task = per_task
         self._subsets: Dict[str, tuple] = {}     # filter -> (ids, texts, metadatas, BM25Plus, token sets)
+        self._codes: Optional[tuple] = None      # codes collection + its in-memory BM25 index
 
     # The filtered subset and its BM25 index, built once per distinct filter.
     def _subset(self, where: dict):
@@ -277,13 +278,34 @@ class Retriever:
                 c.source_id = ids.setdefault(c.chunk_id, f"S{len(ids) + 1}")
         return RetrievalResult(request, tasks)
 
+    def _codes_subset(self):
+        """All CARC chunks with a BM25 index over their texts, built in memory once (407 short texts)."""
+        if self._codes is None:
+            codes = get_collection(self.client, CODES)
+            got = codes.get(include=["documents", "metadatas"])
+            tokens = [tokenize(d) for d in got["documents"]]
+            self._codes = (codes, got["ids"], got["documents"], got["metadatas"], BM25Plus(tokens),
+                           [set(t) for t in tokens])
+        return self._codes
+
     def search_codes(self, text: str, k: int = 5) -> List[Tuple[str, str, float]]:
         """
         Free-text denial reason -> top-k candidate CARC codes (CLAUDE.md §10.4).
-        Returns [(code, official description text, cosine distance)].
+        Returns [(code, official description text, RRF score)], best first.
+
+        Hybrid, like the policy search: dense (top POOL) and BM25 over the
+        same code texts (top POOL, only codes sharing a word with the text),
+        merged with reciprocal rank fusion. No reranker: the model picks
+        among the candidates.
         """
-        codes = get_collection(self.client, CODES)
-        got = codes.query(query_embeddings=[self.embedder.embed_query(text)], n_results=k,
-                          include=["documents", "metadatas", "distances"])
-        return [(m["carc_code"], d, dist) for m, d, dist in
-                zip(got["metadatas"][0], got["documents"][0], got["distances"][0])]
+        codes, ids, docs, metas, bm25, token_sets = self._codes_subset()
+        n = min(self.pool, len(ids))
+        dense = codes.query(query_embeddings=[self.embedder.embed_query(text)], n_results=n, include=[])["ids"][0]
+        query = tokenize(text)
+        scores = bm25.get_scores(query)
+        matching = [i for i in range(len(ids)) if token_sets[i].intersection(query)]
+        keyword = [ids[i] for i in sorted(matching, key=lambda i: (-scores[i], i))[:n]]
+        fused = rrf([dense, keyword])
+        position = {cid: i for i, cid in enumerate(ids)}
+        top = sorted(fused, key=lambda cid: (-fused[cid], cid))[:k]
+        return [(metas[position[cid]]["carc_code"], docs[position[cid]], fused[cid]) for cid in top]
