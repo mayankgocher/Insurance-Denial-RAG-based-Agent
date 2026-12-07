@@ -1,0 +1,80 @@
+﻿Stage 6 batch triage; LLM openai/gpt-oss-120b for the summary (key from .env, not shown)
+Sample: 100 stored denials, seed 2026. Feature weights: {'carc': 3.0, 'payer': 2.0, 'cpt': 1.5, 'log_amount': 1.0}
+
+====================================================================================================
+ELBOW (KMeans inertia for each k; k chosen at the largest gap below the first-last line)
+====================================================================================================
+k=2   inertia    1095.5  ##################################################
+k=3   inertia     893.0  ########################################
+k=4   inertia     714.4  ################################
+k=5   inertia     581.9  ##########################   <- chosen
+k=6   inertia     494.1  ######################
+k=7   inertia     460.5  #####################
+k=8   inertia     432.2  ###################
+k=9   inertia     400.6  ##################
+k=10  inertia     377.2  #################
+
+====================================================================================================
+CLUSTERS ranked by expected recovery (k=5)
+====================================================================================================
+Batch: 100 claims, $657,885 billed, expected recovery $181,075; claims without an estimate: 0
+
+#1 mixed payers (most common: Aetna, 38%) · CARC 197 (prior_auth) · mixed procedures (most common: 27447 total knee replacement (knee arthroplasty), 38%)
+   16 claims, $352,770 billed, expected recovery $103,900, without estimate 0
+   purity: payer 38%, CARC 100%, CPT 38%, all three 13%
+   payers  AETNA x6, UHC x6, CIGNA x4
+   CARCs   197 x16
+   CPTs    27447 x6, 72148 x3, 72158 x2, 27130 x2, 27446 x1, 27132 x1, 72149 x1
+   top claim SYN-26-005606: $37,927 x 44% (8 of 18 similar claims; same payer, denial code and procedure), small sample -> $16,856
+   top claim SYN-26-004333: $30,737 x 44% (8 of 18 similar claims; same payer, denial code and procedure), small sample -> $13,661
+   top claim SYN-26-003639: $40,215 x 34% (19 of 56 similar claims; same payer and denial code) -> $13,644
+
+#2 Medicare (CMS) · CARC 50 (medical_necessity) · mixed procedures (most common: 72148 MRI of the lower spine without contrast, 27%)
+   11 claims, $255,694 billed, expected recovery $66,801, without estimate 0
+   purity: payer 64%, CARC 100%, CPT 27%, all three 9%
+   payers  MEDICARE x7, UHC x2, AETNA x1, CIGNA x1
+   CARCs   50 x11
+   CPTs    72148 x3, 27447 x3, 27446 x2, 27130 x2, 27132 x1
+   top claim SYN-26-004822: $40,415 x 38% (3 of 8 similar claims; same payer, denial code and procedure), small sample -> $15,155
+   top claim SYN-26-005208: $33,774 x 30% (3 of 10 similar claims; same payer and denial code), small sample -> $10,132
+   top claim SYN-26-000877: $33,521 x 28% (9 of 32 similar claims; same payer and denial code) -> $9,428
+
+#3 mixed payers (most common: UnitedHealthcare, 43%) · CARC 18 (duplicate) · mixed procedures (most common: 97140 physical therapy, manual therapy, 29%)
+   28 claims, $41,409 billed, expected recovery $6,938, without estimate 0
+   purity: payer 43%, CARC 71%, CPT 29%, all three 7%
+   payers  UHC x12, CIGNA x8, AETNA x5, MEDICARE x3
+   CARCs   18 x20, 4 x6, 97 x1, 27 x1
+   CPTs    97140 x8, 99214 x7, 99213 x7, 97110 x3, 72148 x1, 20610 x1, 27132 x1
+   top claim SYN-26-006077: $35,323 x 15% (5 of 34 similar claims; same payer and denial code) -> $5,195
+   top claim SYN-26-006020: $1,219 x 27% (8 of 30 similar claims; same payer and denial code) -> $325
+   top claim SYN-26-004037: $245 x 56% (5 of 9 similar claims; same payer and denial code), small sample -> $136
+
+#4 mixed payers (most common: Medicare (CMS), 38%) · CARC 16 (missing_information) · mixed procedures (most common: 97110 physical therapy, therapeutic exercise, 38%)
+   21 claims, $3,974 billed, expected recovery $2,636, without estimate 0
+   purity: payer 38%, CARC 100%, CPT 38%, all three 24%
+   payers  MEDICARE x8, CIGNA x5, UHC x4, AETNA x4
+   CARCs   16 x21
+   CPTs    97110 x8, 99213 x5, 97140 x4, 20610 x2, 99214 x1, 80053 x1
+   top claim SYN-26-004864: $396 x 67% (20 of 30 similar claims; same payer and denial code) -> $264
+   top claim SYN-26-004861: $219 x 88% (7 of 8 similar claims; same payer, denial code and procedure), small sample -> $192
+   top claim SYN-26-005956: $207 x 88% (7 of 8 similar claims; same payer, denial code and procedure), small sample -> $181
+
+#5 mixed payers (most common: Medicare (CMS), 33%) · CARC 29 (timely_filing) · mixed procedures (most common: 97140 physical therapy, manual therapy, 25%)
+   24 claims, $4,038 billed, expected recovery $799, without estimate 0
+   purity: payer 33%, CARC 100%, CPT 25%, all three 13%
+   payers  MEDICARE x8, AETNA x7, CIGNA x5, UHC x4
+   CARCs   29 x24
+   CPTs    97140 x6, 97110 x6, 99214 x4, 99213 x3, 83036 x2, 97161 x1, 80053 x1, 20610 x1
+   top claim SYN-26-003833: $257 x 38% (5 of 13 similar claims; same payer, denial code and procedure), small sample -> $99
+   top claim SYN-26-002901: $165 x 45% (5 of 11 similar claims; same payer, denial code and procedure), small sample -> $75
+   top claim SYN-26-005019: $268 x 19% (6 of 32 similar claims; same payer and denial code) -> $50
+
+====================================================================================================
+MANAGER SUMMARY (status ok)
+====================================================================================================
+From the batch of 100 denied claims totaling $657,885 billed, the expected recovery is $181,075. Expected recovery is an estimate from past recovery rates of similar claims, not a promise. The top cluster is mixed payers with CARC 197 and mixed procedures, covering 16 claims, $352,770 billed and an expected recovery of $103,900. The second cluster is Medicare (CMS) with CARC 50, 11 claims, $255,694 billed and $66,801 expected recovery. The third cluster, mixed payers with CARC 18, includes 28 claims, $41,409 billed and $6,938 expected recovery. The fourth cluster, mixed payers with CARC 16, has 21 claims, $3,974 billed and $2,636 expected recovery. The fifth cluster, mixed payers with CARC 29, comprises 24 claims, $4,038 billed and $799 expected recovery. No claims lacked a recovery estimate.
+
+numbers not found in the input: none
+
+Time for the whole batch (statistics, clustering, summary): 5.7 s; LLM calls 1; tokens prompt 802, completion 1014
+wrote logs\stage-6-triage.txt; API key in log: False

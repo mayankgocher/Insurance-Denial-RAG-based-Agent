@@ -163,3 +163,26 @@ Candidate codes (official descriptions):
 
 Return JSON with exactly these keys:
 {{"code": "<one candidate code, or none>", "reason": "<one sentence>"}}"""
+
+# ── Batch triage: manager summary ────────────────────────────────────────
+
+BATCH_SUMMARY_SYSTEM = """You write a short summary of a batch of denied healthcare claims for a billing manager.
+
+Rules:
+- The clusters, their ranking and every number were computed by code. Use only the numbers in the message, written exactly as they appear. Do not calculate new numbers (no sums, differences, percentages or averages of your own).
+- Expected recovery is an estimate from past recovery rates of similar claims, not a promise. Say so once.
+- Mention clusters by their label. Do not mention claim ids.
+- A label part that says "mixed" covers several payers, codes or procedures: keep the word "mixed" and do not describe that cluster as belonging to its most common value.
+- Plain, short sentences. No bullet lists longer than 5 items.
+- Reply with one JSON object only."""
+
+BATCH_SUMMARY_USER = """Batch: {n_claims} denied claims, {total_amount} billed, {expected_recovery} expected recovery in total.
+Claims with no recovery estimate (too few similar past claims; counted as $0): {no_estimate}.
+Clusters: {k}, ranked by expected recovery (highest first).
+
+{clusters}
+
+Return JSON with exactly this key:
+{{
+  "summary": "<markdown, 80-180 words: where to start and why, which clusters matter most, anything with no estimate>"
+}}"""

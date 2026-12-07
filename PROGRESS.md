@@ -725,3 +725,75 @@ Review follow-up: the free text "received after the filing deadline" mapped to C
 2. Known demo limitations from stage 4 are unchanged: the PT `not_required` guard, `line_of_business` filtering, and the free-text filing case (29 not among the candidates).
 3. The API has no authentication and no request limits (demo only). `/claims` returns patient names and IDs from the synthetic data.
 4. Batch triage (`/batch/triage`) is stage 6.
+
+## Stage 6 — batch triage
+### Built
+- `app/batch/triage.py` — features, encoding, elbow, KMeans, cluster labels, ranking. Code only, no LLM.
+  - Features: payer, CARC, CPT (one-hot, `OneHotEncoder(handle_unknown="ignore")`) and log(1 + amount) (`StandardScaler`), in one `ColumnTransformer`.
+  - Block weights are applied with `transformer_weights`: CARC 3.0, payer 2.0, CPT 1.5, amount 1.0 (§11).
+  - The module docstring explains the old label-encoding bug that this stage removes.
+  - Elbow: KMeans (`n_init=10`, `random_state=0`) for k = 2…min(10, n−1), capped at the number of distinct feature rows.
+    - `choose_k` picks the k whose point lies furthest below the straight line from the first to the last point of the curve, both axes scaled to 0–1 (the "kneedle" idea, written out).
+  - Label: the most common payer, CARC and CPT, each counted on its own, with purity (the share of claims matching each part, and all three).
+  - Expected recovery per claim = amount × the §9 recovery rate; a claim with no estimate counts as 0 and is flagged.
+  - Clusters are ranked by the sum; ties go to more claims, then to the label.
+- `app/batch/service.py` — the batch end to end.
+  - Loads the claims (claim ids, or a random sample of stored denials with a fixed seed). Paid claims are skipped and listed; unknown ids → 404.
+  - Gets a §9 estimate per claim. As in the single-claim analysis, the claim is left out of its own cohort.
+  - Runs the triage, then the summary. `outcome_json` is the API/UI shape: summary, elbow curve, ranked clusters with their claims, usage.
+- `app/batch/summary.py` — the manager summary.
+  - **One LLM call per batch** (§11), not one per claim.
+  - Input: cluster labels and the numbers code computed. No claim ids or identifiers.
+  - Numbers not in the input are flagged (`unsupported_numbers`).
+  - If the LLM fails twice or is unreachable, code writes the summary from the same numbers (status "fallback").
+- `app/llm/prompts.py` — `BATCH_SUMMARY_SYSTEM` / `BATCH_SUMMARY_USER`.
+- `app/api/main.py` — `POST /batch/triage` takes `{"claim_ids": [...]}` or `{"sample": n, "seed": 2026}` (it returned 501 in stage 5).
+- `scripts/triage_batch.py` — the live run: 100 sampled denials, real LLM for the summary → `logs/stage-6-triage.txt`.
+- Tests:
+  - `tests/test_batch.py`, 10 tests: one-hot encoding, weights and scaling, k range, elbow choice, clustering 3 separate groups, ranking with no-estimate claims, labels and purity, "mixed" labels, summary number flag, summary fallback.
+  - `tests/test_api.py`, 2 new endpoint tests.
+
+### Deviations from CLAUDE.md
+| What changed | Why | Evidence |
+|---|---|---|
+| A label part names a single value only when at least half the cluster shares it (`MIN_LABEL_PURITY = 0.5`). Otherwise it reads "mixed payers (most common: Aetna, 38%)". The summary prompt says to keep "mixed". | §11's "label by the most common value" made a cluster that is 38% Aetna and 38% CPT 27447 read "Aetna · CARC 197 · 27447". The LLM summary then called it the Aetna cluster. | run 1: `logs/stage-6-triage-run1.txt` l.22–24 and the summary at l.75; after the change: `logs/stage-6-triage.txt` l.22, summary l.75; test `logs/stage-6-tests.txt` l.30 |
+| The elbow rule is fixed in code: largest gap below the first–last line | §11 says "elbow method" without a rule; a rule in code makes k repeatable and explainable | `test_choose_k_picks_the_elbow` (l.26); curve at `logs/stage-6-triage.txt` l.7–15 |
+| k is also capped at the number of distinct feature rows | KMeans cannot make more clusters than distinct points | `test_k_range_is_2_to_min_10_and_n_minus_1` (l.25) |
+| The sample batch is drawn from all stored denials, including finished ones | The demo needs a repeatable batch. In real use the batch would be open (pending) denials. | `app/batch/service.py` `sample_ids` |
+
+### Test results
+- **333 passed, 1 deselected (live), 0 failed.** Full output: `logs/stage-6-tests.txt`. The batch tests are at l.21–32; the summary is at l.345.
+
+### Live run (`logs/stage-6-triage.txt`; 100 denials, seed 2026; LLM `openai/gpt-oss-120b`; the key is not present in any log)
+- **Elbow** (l.7–15):
+
+  | k | 2 | 3 | 4 | **5** | 6 | 7 | 8 | 9 | 10 |
+  |---|---|---|---|---|---|---|---|---|---|
+  | inertia | 1095.5 | 893.0 | 714.4 | **581.9** | 494.1 | 460.5 | 432.2 | 400.6 | 377.2 |
+
+  **Chosen k = 5.** The curve bends gently; there is no sharp elbow.
+- **Batch:** 100 claims, $657,885 billed, expected recovery $181,075; every claim had an estimate (l.20).
+- **Clusters, ranked** (l.22–71). Each cluster is in effect one denial code × one cost band; payers and procedures are mixed.
+
+  | # | Claims | Billed | Expected recovery | What it is |
+  |---|---|---|---|---|
+  | 1 | 16 | $352,770 | $103,900 | CARC 197 (prior auth, 100%) on expensive procedures (knee/hip replacements and lumbar MRIs); payers mixed (Aetna 6, UHC 6, Cigna 4) |
+  | 2 | 11 | $255,694 | $66,801 | CARC 50 (medical necessity, 100%), mostly Medicare (64%); procedures mixed (MRI, knee, hip) |
+  | 3 | 28 | $41,409 | $6,938 | CARC 18 (duplicate, 71%), plus 6 × CARC 4 and one each of 97 and 27; low-cost visits and PT; payers mixed (UHC 43%) |
+  | 4 | 21 | $3,974 | $2,636 | CARC 16 (missing information, 100%), low-cost visits and PT; payers mixed |
+  | 5 | 24 | $4,038 | $799 | CARC 29 (timely filing, 100%), low-cost visits and PT; payers mixed |
+- **Summary** (l.73–77): status ok.
+  - It names the clusters as "mixed" and says once that expected recovery is an estimate.
+  - Numbers not found in the input: none.
+- **Speed:** 5.7 s for the whole batch (statistics for 100 claims, 10 KMeans fits, 1 LLM call). Tokens: 802 prompt and 1,014 completion (l.79).
+  - Without the LLM, the same batch took 1.3 s in an earlier smoke run (console only, not logged).
+
+### Not done / open questions
+1. **The clusters group by denial code and cost, not by payer.**
+   - With these weights, a one-hot payer difference is 2√2 ≈ 2.8 apart and a CARC difference 3√2 ≈ 4.2. The amount (a standard-scaled log, with procedures around $30k and visits around $200) separates the claims into two cost bands by itself.
+   - With at most 10 clusters for about 10 CARCs × 4 payers, payers end up mixed. Smaller CARCs (4, 97, 27) are absorbed into bigger clusters (cluster 3).
+   - The ranking is still correct: it is a sum over each cluster's claims. But "work this group together" is less specific than a payer + code group.
+   - Changing the weights or the k range would change §11, so I have not done it; it needs your decision.
+2. Deadline urgency is not part of the ranking (§11, planned add-on). The API response says so (`out_of_scope`).
+3. `/batch/triage` takes stored claim ids only. Uploading raw claims for a batch is left for the stage 7 page (it can send ids, or `sample`).
+4. Earlier open items are unchanged: stage 4 demo limitations, and no API authentication.

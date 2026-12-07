@@ -75,6 +75,8 @@ class PromptAwareClient:
             cited = sorted(set(re.findall(r"\[(S\d+)\]", user)))[:1]
             reply = {"letter": "Dear Appeals Reviewer, we ask you to reconsider the claim for {{PATIENT_NAME}}, "
                                "member {{MEMBER_ID}}. [ENCLOSURES] [SIGNATURE]", "cited_source_ids": cited}
+        elif system == prompts.BATCH_SUMMARY_SYSTEM:
+            reply = {"summary": "Start with the top cluster."}
         elif system == prompts.FREE_TEXT_SYSTEM:
             reply = {"code": re.search(r"^- (\w+):", user, re.M).group(1), "reason": "first candidate"}
         else:
@@ -188,4 +190,27 @@ def test_bad_inputs(api):
     assert api.post("/analysis/claim", json={}).status_code == 422
     assert api.post("/analysis/build", json={"patient_id": "MBR100000078", "payer": "Aetna", "cpt": "27447",
                                              "carc": "50"}).status_code == 422          # not the patient's payer
-    assert api.post("/batch/triage", json={"sample": 10}).status_code == 501
+    assert api.post("/batch/triage", json={"sample": 10, "claim_ids": ["SYN-26-000019"]}).status_code == 422
+    assert api.post("/batch/triage", json={"claim_ids": ["SYN-26-000019", "NOPE"]}).status_code == 404
+
+
+# ── batch triage ────────────────────────────────────────────────────────
+
+def test_batch_triage_sample_ranked_with_one_llm_call(api):
+    r = api.post("/batch/triage", json={"sample": 60})
+    assert r.status_code == 200, r.text
+    out = r.json()
+    assert out["n_claims"] == 60 and sum(c["count"] for c in out["clusters"]) == 60
+    assert [e["k"] for e in out["elbow"]] == list(range(2, 11)) and 2 <= out["k"] <= 10
+    recoveries = [c["expected_recovery"] for c in out["clusters"]]
+    assert recoveries == sorted(recoveries, reverse=True) and [c["rank"] for c in out["clusters"]][0] == 1
+    assert out["expected_recovery"] == pytest.approx(sum(recoveries), abs=0.05)
+    assert out["summary"]["status"] == "ok" and out["usage"]["llm_calls"] == 1     # one call per batch
+    assert api.post("/batch/triage", json={"sample": 60}).json()["clusters"] == out["clusters"]   # fixed seed
+
+
+def test_batch_triage_by_ids_skips_paid_claims(api):
+    denied = [c["claim_id"] for c in api.get("/claims", params={"denied": True, "limit": 5}).json()]
+    paid = api.get("/claims", params={"denied": False, "limit": 1}).json()[0]["claim_id"]
+    out = api.post("/batch/triage", json={"claim_ids": denied + [paid]}).json()
+    assert out["n_claims"] == 5 and out["skipped_not_denied"] == [paid]

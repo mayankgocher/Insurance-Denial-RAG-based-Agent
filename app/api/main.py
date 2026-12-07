@@ -17,7 +17,7 @@ Endpoints:
     POST /analysis/build                a build spec (patient, payer, CPT, CARC, extras) -> build, then analyse
     POST /analysis/free-text            payer, CPT, free-text reason -> CARC (constrained LLM) -> build, analyse
     POST /analysis/appeal-letter        like /analysis/claim or /build; drafts a letter also for review cases
-    POST /batch/triage                  stage 6 (returns 501 until then)
+    POST /batch/triage                  {"claim_ids": [...]} or {"sample": 100} -> ranked clusters + manager summary
     GET  /stats/recovery?payer=&carc=&cpt=
     GET  /examples                      curated example cases (data/examples.json)
 
@@ -39,6 +39,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.analysis.pipeline import Analysis, Services, UnavailableClient, analyze
+from app.batch.service import DEFAULT_SAMPLE_SEED, outcome_json, run_batch, sample_ids
+from app.batch.triage import MIN_BATCH
 from app.core.carc import normalize_code
 from app.core.claim_builder import NEW_PATIENT, BuildSpec, build_claim
 from app.core.config import get_settings
@@ -79,6 +81,20 @@ class FreeTextInput(BaseModel):
     cpt: str
     text: str = Field(min_length=3)
     patient_id: str = NEW_PATIENT
+
+
+class BatchInput(BaseModel):
+    """Stored claim ids, or a random sample of stored denials (fixed seed, so a demo batch is repeatable)."""
+
+    claim_ids: Optional[List[str]] = None
+    sample: Optional[int] = Field(default=None, ge=MIN_BATCH, le=1000)
+    seed: int = DEFAULT_SAMPLE_SEED
+
+    @model_validator(mode="after")
+    def _one_of(self):
+        if (self.claim_ids is None) == (self.sample is None):
+            raise ValueError("give either claim_ids or sample")
+        return self
 
 
 class LetterInput(BaseModel):
@@ -127,7 +143,7 @@ def create_app(services: Optional[Services] = None,
         if engine is not None:
             await engine.dispose()
 
-    app = FastAPI(title="Healthcare claim denial analysis", version="0.5", lifespan=lifespan)
+    app = FastAPI(title="Healthcare claim denial analysis", version="0.6", lifespan=lifespan)
 
     async def get_session(request: Request):
         async with request.app.state.session_factory() as session:
@@ -243,8 +259,15 @@ def create_app(services: Optional[Services] = None,
         return respond(analysis, build_notes=notes)
 
     @app.post("/batch/triage")
-    async def batch_triage():
-        raise HTTPException(501, "batch triage is built in stage 6")
+    async def batch_triage(body: BatchInput, request: Request, session: AsyncSession = Depends(get_session)):
+        ids = body.claim_ids if body.claim_ids is not None else await sample_ids(session, body.sample, body.seed)
+        try:
+            outcome = await run_batch(session, ids, get_services(request).chat_client)
+        except KeyError as exc:
+            raise HTTPException(404, f"claims not found: {exc.args[0][:10]}")
+        except ValueError as exc:
+            raise HTTPException(422, str(exc))
+        return outcome_json(outcome)
 
     @app.get("/stats/recovery")
     async def stats_recovery(carc: str, payer: Optional[str] = None, cpt: Optional[str] = None,
