@@ -43,9 +43,10 @@ citations checked) → letter.
 - **Free-text mapping depends on the 5 retrieved candidate codes.** Common words ("plan", "received") can
   crowd the right code out: "received after the filing deadline" does not reach CARC 29, and "without
   the required approval from the plan in advance" gets no prior-auth code (the model then answers "none").
-- **The explanation's numbers are checked for origin, not meaning.** A number the model did not receive
-  is flagged, but a received number can still be described wrongly (one run called a 44% recovery rate
-  a 44% denial rate). The statistics panel always shows the computed figure.
+- **The explanation's numbers are checked for origin, not meaning.** The statistics sentence and the
+  differences (days past a limit, weeks short of a minimum) are written by code and the model is told to
+  reuse them; a number it did not receive is flagged. A received number could still be misused in other
+  prose; the statistics panel always shows the computed figure.
 - **Line of business is not in the metadata**: a commercial Cigna claim can retrieve the Cigna Medicare
   Advantage manual for appeal steps, so an explanation or letter may cite Medicare Advantage rules.
 - **Formal PT "not required"** has no quote for code to check; if the model wrongly says a payer has no

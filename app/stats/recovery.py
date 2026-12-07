@@ -80,6 +80,21 @@ class RecoveryEstimate:
         text = f"{self.percent}% ({self.recovered} of {self.finished} similar claims; {LEVEL_TEXT[self.level]})"
         return text + (", small sample" if self.small_sample else "")
 
+    @property
+    def sentence(self) -> str:
+        """
+        The statistics as one finished sentence, for the explanation prompt.
+        The model is told to reuse it word for word, so it never has to
+        describe the numbers itself (it once called a 44% recovery rate a
+        44% denial rate: logs/stage-7 PROGRESS entry). "Recovered" in the
+        data means the appeal was overturned and the claim paid.
+        """
+        if self.level == StatsLevel.NONE:
+            return (f"No recovery estimate: fewer than {MIN_FINISHED} similar denials have a final outcome.")
+        text = (f"{self.recovered} of {self.finished} similar denials ({self.percent}%) were later paid after appeal "
+                f"({LEVEL_TEXT[self.level]})")
+        return text + ("; small sample." if self.small_sample else ".")
+
 
 async def _counts(session: AsyncSession, payer: Optional[str], carc: str, cpt: Optional[str],
                   exclude_claim_id: Optional[str]) -> Tuple[int, int]:

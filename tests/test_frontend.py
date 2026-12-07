@@ -145,6 +145,22 @@ def test_stored_example_is_sent_by_id_and_review_offers_a_letter(fake_api):
     assert any(t.value == "Dear reviewer" for t in at.text_area)
 
 
+def test_free_text_sample_wording_fills_the_box_and_is_sent(fake_api):
+    from frontend.claim_page import SAMPLE_WORDINGS
+    at = AppTest.from_function(claim_script, default_timeout=30).run()
+    at.radio(key="mode").set_value("Free-text reason").run()
+    at.selectbox(key="t_sample").select("Missing information").run()
+    assert at.text_area(key="t_text").value == SAMPLE_WORDINGS["Missing information"]
+    fake_api_reply = {"mapping": {"text": "x", "code": None, "category": "other", "reason": "none fits",
+                                  "status": "ok", "candidates": [], "tokens": 0},
+                      "analysis": None, "note": "No candidate code fits the text."}
+    import frontend.api_client as client
+    client.post = lambda path, body: fake_api.append((path, body)) or fake_api_reply
+    button(at, "Analyze").click().run()
+    assert fake_api[-1][0] == "/analysis/free-text"
+    assert fake_api[-1][1]["text"] == SAMPLE_WORDINGS["Missing information"]
+
+
 def test_batch_page_shows_summary_table_and_breakdown(fake_api):
     at = AppTest.from_function(batch_script, default_timeout=30).run()
     assert at.number_input[0].value == 100 and at.number_input[1].value == 2026

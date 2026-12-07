@@ -3,7 +3,7 @@ Stage 7 check: replay, against the running API, the requests the Streamlit
 pages sent during the manual check, and save the responses.
 
     uvicorn app.api.main:app --port 8000          (in another terminal)
-    python -m scripts.frontend_smoke --out logs/stage-7-api-responses.txt
+    python -m scripts.frontend_smoke --out logs/stage-7-review-fixes-smoke.txt
 
 The readable summary goes to --out; the full JSON responses to the same
 name with .json. The LLM text differs slightly from what the browser
@@ -21,6 +21,7 @@ from pathlib import Path
 
 from app.core.config import get_settings
 from frontend import api_client as api
+from frontend.claim_page import SAMPLE_WORDINGS
 
 CASES = [
     ("Page 1 · example 'Cigna knee/hip' (build spec)", "/analysis/build",
@@ -32,15 +33,21 @@ CASES = [
      {"claim_id": "SYN-26-000243"}),
     ("Page 1 · same claim, 'Draft an appeal letter anyway'", "/analysis/appeal-letter",
      {"claim": {"claim_id": "SYN-26-000243"}}),
-    ("Page 1 · free text (prior approval wording)", "/analysis/free-text",
+    ("Page 1 · example 'Aetna knee/hip gap' (stored claim)", "/analysis/claim", {"claim_id": "SYN-26-000672"}),
+    ("Page 1 · free text (prior approval wording, stage 7 manual check)", "/analysis/free-text",
      {"payer": "AETNA", "cpt": "27447", "patient_id": "new",
       "text": "Services were provided without obtaining the required approval from the plan in advance."}),
-    ("Page 1 · free text (duplicate wording)", "/analysis/free-text",
-     {"payer": "AETNA", "cpt": "27447", "patient_id": "new",
-      "text": "This claim duplicates a claim previously processed for the same service and date."}),
+] + [
+    (f"Page 1 · free text, sample wording '{label}'", "/analysis/free-text",
+     {"payer": "AETNA", "cpt": "27447", "patient_id": "new", "text": text})
+    for label, text in SAMPLE_WORDINGS.items()
+] + [
     ("Page 2 · batch triage, sample 100, seed 2026", "/batch/triage", {"sample": 100, "seed": 2026}),
     ("Page 2 → page 1 · open SYN-26-005606 from cluster #1", "/analysis/claim", {"claim_id": "SYN-26-005606"}),
 ]
+
+
+UNSUPPORTED: list = []          # per explanation: how many numbers were not in its input
 
 
 def describe(emit, endpoint: str, out: dict) -> None:
@@ -69,7 +76,8 @@ def describe(emit, endpoint: str, out: dict) -> None:
         f"{x['name']} {x['value']} {x.get('unit') or ''} [{x.get('source_id')}] {'used' if x.get('accepted') else 'rejected'}: \"{x.get('quote')}\""
         for x in out["rules"].get("values") or []))
     emit(f"  sources: {[s_['id'] for s_ in out['sources']]}; removed citations {out['explanation']['removed_citations']}; "
-         f"unsupported numbers {out['explanation']['unsupported_numbers']}")
+         f"unsupported numbers in the explanation {out['explanation']['unsupported_numbers']}")
+    UNSUPPORTED.append(len(out["explanation"]["unsupported_numbers"]))
     letter = out["appeal_letter"]
     emit(f"  letter: {'yes' if letter['generated'] else 'no'}"
          + (f" (verify banner: {letter['verify_before_sending']}; cited {letter['cited_source_ids']})" if letter["generated"] else f" — {letter['note']}"))
@@ -102,6 +110,11 @@ def main() -> None:
             emit(f"  HTTP 200 in {time.perf_counter() - t:.1f} s")
             describe(emit, endpoint, out)
             responses.append({"case": title, "endpoint": endpoint, "request": body, "response": out})
+    with out_txt.open("a", encoding="utf-8") as fh:
+        line = (f"\nExplanations: {len(UNSUPPORTED)}; with unsupported numbers: {sum(1 for n in UNSUPPORTED if n)} "
+                f"({sum(UNSUPPORTED)} numbers in total)")
+        fh.write(line + "\n")
+        print(line)
     out_json.write_text(json.dumps(responses, indent=1, ensure_ascii=False), encoding="utf-8")
 
     key = get_settings().llm_api_key

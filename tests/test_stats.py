@@ -9,7 +9,7 @@ from sqlalchemy import insert
 
 from app.db.models import Claim
 from app.db.session import create_tables, make_engine, make_session_factory
-from app.stats.recovery import MIN_FINISHED, SMALL_SAMPLE, StatsLevel, recovery_estimate
+from app.stats.recovery import MIN_FINISHED, SMALL_SAMPLE, RecoveryEstimate, StatsLevel, recovery_estimate
 
 _ids = itertools.count(1)
 
@@ -131,3 +131,13 @@ async def test_estimates_on_the_generated_data(seeded_db_url, dataset):
                     assert est.finished >= MIN_FINISHED and 0 <= est.recovered <= est.finished
     finally:
         await engine.dispose()
+
+
+def test_statistics_sentence_for_the_explanation():
+    small = RecoveryEstimate(StatsLevel.PAYER_CARC_CPT, 8, 18, True, ())
+    assert small.sentence == ("8 of 18 similar denials (44%) were later paid after appeal "
+                              "(same payer, denial code and procedure); small sample.")
+    big = RecoveryEstimate(StatsLevel.CARC, 13, 43, False, ())
+    assert big.sentence == "13 of 43 similar denials (30%) were later paid after appeal (same denial code, all payers)."
+    none = RecoveryEstimate(StatsLevel.NONE, 0, 0, False, ())
+    assert none.sentence.startswith("No recovery estimate")

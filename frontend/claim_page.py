@@ -60,6 +60,15 @@ DELAY_REASONS = {
     "10": "10 · Administration delay in the prior approval process", "11": "11 · Other",
     "15": "15 · Natural disaster",
 }
+# Sample wordings for free-text mode. Prior auth and duplicate are the stage 4 test wordings
+# (logs/stage-4-free-text-fix.txt: -> 197, -> 18). Stage 4 had no missing-information wording; this
+# one was checked against the API to map to 16 (logs/stage-7-review-fixes-smoke.txt).
+SAMPLE_WORDINGS = {
+    "Prior authorization": "Services were rendered without obtaining the required prior authorization.",
+    "Duplicate": "This claim duplicates a claim previously processed for the same service and date.",
+    "Missing information": "This claim has a billing error and lacks the information needed for adjudication.",
+}
+
 RARCS = {"N290": "N290 · rendering provider ID missing or invalid", "M76": "M76 · diagnosis missing or invalid"}
 
 # CARC 29 demo default: service date, and a received date 400 days later. That is past every
@@ -144,6 +153,12 @@ def apply_example() -> None:
         fields["f_other_carc"] = ex["carc"]
     st.session_state.update(fields)
     st.session_state["example"] = {"ex": ex, "fields": (patient, ex["payer"], ex["cpt"], ex["carc"])}
+
+
+def fill_sample_wording() -> None:
+    choice = st.session_state.get("t_sample")
+    if choice:
+        st.session_state["t_text"] = SAMPLE_WORDINGS[choice]
 
 
 def randomize() -> None:
@@ -436,6 +451,9 @@ def render() -> None:
         with c1:
             patient, payer, cpt = patient_payer_cpt("t_")
         with c2:
+            st.selectbox("Sample wordings", [None] + list(SAMPLE_WORDINGS), key="t_sample",
+                         on_change=fill_sample_wording,
+                         format_func=lambda k: "— fill the box with a sample wording —" if k is None else k)
             text = st.text_area("The payer's denial reason, as written", key="t_text", height=130,
                                 placeholder="e.g. The service was performed without obtaining approval in advance.")
         if st.button("Analyze", type="primary", disabled=len((text or "").strip()) < 3):

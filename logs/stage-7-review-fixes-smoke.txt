@@ -1,0 +1,127 @@
+Stage 7: requests the Streamlit pages send, replayed against http://localhost:8000
+health: {'status': 'ok', 'database': 'ok', 'llm': 'configured'}
+
+=== Page 1 · example 'Cigna knee/hip' (build spec)
+POST /analysis/build {"patient_id": "MBR100000078", "payer": "CIGNA", "cpt": "27447", "carc": "50"}
+  HTTP 200 in 11.9 s
+  verdict: probable_payer_error — 13 weeks of conservative care, 5 weeks of formal PT; policy requires at least 13 weeks of conservative care (Cigna CMM-311: Knee Replacement/Arthroplasty - V1.0.2026 - Effective 08/04/2026, S2)
+  statistics: 27% (3 of 11 similar claims; same payer and denial code), small sample
+  rules: ok; min_conservative 3.0 months [S2] used: "Failure of provider-directed non-surgical management for at least three (3) months' duration"
+  sources: ['C1', 'S1', 'S2', 'S3', 'S4', 'S5', 'S6']; removed citations []; unsupported numbers in the explanation []
+  letter: yes (verify banner: False; cited ['S2', 'S4'])
+  usage: 4 LLM calls, 15844 tokens, 9.7 s
+  explanation: The claim was denied with CARC 50, indicating the service was not considered medically necessary [C1]. Cigna’s policy for total knee replacement requires a failure of provider‑directed non‑surgical management for at least three months (13 weeks) and does not set a minimum duration for formal physical therapy [S2]. The claim shows exactly 13 weeks of conservative care and 5 weeks of formal PT, which meets the conservative‑care threshold and satisfies the “no formal PT required” condition. Because the only computed difference is that the conservative care is exactly the minimum, the denial appears to be a payer error rather than a policy violation. This aligns with the recovery statistic that some similar denials were later paid after appeal: 3 of 11 similar denials (27%) were later paid after appeal (same payer and denial code); small sample.
+
+=== Page 1 · new Medicare patient, CARC 29 with the pre-filled dates
+POST /analysis/build {"patient_id": "new", "payer": "MEDICARE", "cpt": "97140", "carc": "29", "service_date": "2025-08-01", "received_date": "2026-09-05", "delay_reason": null}
+  HTTP 200 in 7.2 s
+  verdict: valid_denial — filed 400 days after service; limit 365 days (Medicare Claims Processing Manual, Chapter 1 - General Billing Requirements, S1)
+  caveat: If this claim is secondary, the filing clock may start from the primary payer's response date rather than the service date. Verify before writing off.
+  statistics: 12% (2 of 17 similar claims; same payer and denial code), small sample
+  rules: ok; filing_limit 12.0 months [S1] used: "In general, such claims must be filed to the appropriate Medicare claims processing contractor no later than 12 months, or 1 calendar year, after the date the services were furnished."
+  sources: ['C1', 'S1', 'S2', 'S3']; removed citations []; unsupported numbers in the explanation []
+  letter: no — No appeal letter for a valid denial; see the recommended actions.
+  usage: 2 LLM calls, 5248 tokens, 5.0 s
+  explanation: **Denial Reason:** The claim was filed 400 days after the service date, which is 35 days beyond the 12‑month (365‑day) filing limit for Medicare fee‑for‑service claims. The limit is stated in [S1]. Because the filing period has expired, the claim is denied under CARC 29 – “The time limit for filing has expired” [C1]. No delay reason or good‑cause evidence was provided; the good‑cause criteria are listed in [S2] and [S3] but none apply. Therefore the denial is valid. *2 of 17 similar denials (12%) were later paid after appeal (same payer and denial code); small sample.*
+
+=== Page 1 · example 'UHC medical-necessity denial' (stored claim)
+POST /analysis/claim {"claim_id": "SYN-26-000243"}
+  HTTP 200 in 8.5 s
+  verdict: needs_human_review — 0 weeks of conservative care, 0 weeks of formal PT; the coverage policy text does not state a minimum duration of conservative care
+  statistics: 36% (4 of 11 similar claims; same payer and denial code), small sample
+  rules: ok; 
+  sources: ['C1', 'S1', 'S2', 'S3', 'S4']; removed citations []; unsupported numbers in the explanation []
+  letter: no — Needs human review: a letter can be drafted on request, marked 'verify before sending'.
+  usage: 2 LLM calls, 6086 tokens, 6.3 s
+  explanation: UnitedHealthcare’s knee surgery policy (S1) lists InterQual criteria but does not specify any minimum duration of conservative treatment or a formal physical therapy requirement for total knee replacement (CPT 27447). The claim facts show the patient had 0 weeks of conservative care and 0 weeks of formal PT before the procedure (conservative_weeks: 0, formal_pt_weeks: 0). Because the policy provides no explicit minimum, the automated rules cannot determine medical necessity and flag the claim for human review. No other guidance was found in the policy text. The denial uses CARC 50 for non‑covered services due to lack of medical necessity [C1]. A reviewer should verify whether any additional clinical criteria apply.
+
+=== Page 1 · same claim, 'Draft an appeal letter anyway'
+POST /analysis/appeal-letter {"claim": {"claim_id": "SYN-26-000243"}}
+  HTTP 200 in 10.4 s
+  verdict: needs_human_review — 0 weeks of conservative care, 0 weeks of formal PT; the coverage policy text does not state a minimum duration of conservative care
+  statistics: 36% (4 of 11 similar claims; same payer and denial code), small sample
+  rules: ok; 
+  sources: ['C1', 'S1', 'S2', 'S3', 'S4']; removed citations []; unsupported numbers in the explanation []
+  letter: yes (verify banner: True; cited ['S1', 'S2'])
+  usage: 3 LLM calls, 9689 tokens, 8.2 s
+  explanation: UnitedHealthcare’s knee surgery policy lists clinical criteria (InterQual) but does not specify any required weeks of conservative treatment or formal physical therapy before total knee replacement [S1]. The claim shows 0 weeks of conservative care and 0 weeks of formal PT, and because the policy provides no minimum duration, the automated rules cannot determine medical necessity, resulting in a **needs_human_review** verdict. No formal PT requirement was found in the policy text [S1]. Consequently a human reviewer must assess whether the procedure meets the InterQual criteria. The denial was issued under CARC 50 for lack of medical necessity [C1].
+
+=== Page 1 · example 'Aetna knee/hip gap' (stored claim)
+POST /analysis/claim {"claim_id": "SYN-26-000672"}
+  HTTP 200 in 9.7 s
+  verdict: valid_denial — 16 weeks of conservative care, 0 weeks of formal PT; policy requires at least 12 weeks of conservative care, including at least 6 weeks of formal physical therapy (Aetna CPB 0287: Hip Arthroplasty, S1)
+  statistics: 8% (1 of 13 similar claims; same payer and denial code), small sample
+  rules: ok; min_conservative 12.0 weeks [S1] used: "History of unsuccessful conservative therapy (non-surgical medical management; 12 or 24 weeks depending on age/BMI) that is clearly addressed in the medical record"; min_formal_pt 0.5 fraction_of_conservative [S1] used: "with at least half of the necessary conservative therapy consisting of formal physical therapy (in-person with a licensed physical therapist as opposed to home or virtual physical therapy)"
+  sources: ['C1', 'S1', 'S2', 'S3', 'S4']; removed citations []; unsupported numbers in the explanation []
+  letter: no — No appeal letter for a valid denial; see the recommended actions.
+  usage: 2 LLM calls, 7173 tokens, 7.5 s
+  explanation: The claim was denied as a **valid_denial** because the policy requires at least 12 weeks of non‑surgical conservative therapy **and** that at least half of that time be formal, in‑person physical therapy ([S1]). The record shows 16 weeks of conservative care, which is 4 weeks above the minimum, but **0 weeks** of formal PT, which is 6 weeks short of the required 6 weeks ([S1]). Since the formal PT requirement is not met, the service is not considered medically necessary under Aetna CPB 0287, resulting in CARC 50 denial ([C1]).
+
+=== Page 1 · free text (prior approval wording, stage 7 manual check)
+POST /analysis/free-text {"payer": "AETNA", "cpt": "27447", "patient_id": "new", "text": "Services were provided without obtaining the required approval from the plan in advance."}
+  HTTP 200 in 3.0 s
+  mapping: code None (other); candidates ['297', '291', '298', '280', '292']; The denial is for lack of prior authorization, which is not covered by the provided CARC codes.
+  no analysis: No candidate code fits the text: category 'other', needs human review.
+
+=== Page 1 · free text, sample wording 'Prior authorization'
+POST /analysis/free-text {"payer": "AETNA", "cpt": "27447", "patient_id": "new", "text": "Services were rendered without obtaining the required prior authorization."}
+  HTTP 200 in 5.3 s
+  mapping: code 197 (prior_auth); candidates ['39', '276', '284', '197', '62']; The claim was denied because no prior authorization was obtained.
+  verdict: valid_denial — no authorization number on the claim
+  statistics: 17% (2 of 12 similar claims; same payer, denial code and procedure), small sample
+  rules: not_needed; 
+  sources: ['C1']; removed citations []; unsupported numbers in the explanation []
+  letter: no — No appeal letter for a valid denial; see the recommended actions.
+  usage: 1 LLM calls, 1035 tokens, 2.1 s
+  explanation: The claim was denied because it lacks a required prior‑authorization number. Aetna’s policy requires a precertification or authorization for CPT 27447, and the claim submitted had **auth_number: (none)**, triggering CARC 197 – *Precertification/authorization/notification/pre‑treatment absent* [C1]. No specific guidance was found in Aetna’s documents (payer_manual), so the policy reference is limited to the general requirement for an authorization. The denial aligns with the code‑driven reason: without the authorization number, the claim cannot be processed. 2 of 12 similar denials (17%) were later paid after appeal (same payer, denial code and procedure); small sample.
+
+=== Page 1 · free text, sample wording 'Duplicate'
+POST /analysis/free-text {"payer": "AETNA", "cpt": "27447", "patient_id": "new", "text": "This claim duplicates a claim previously processed for the same service and date."}
+  HTTP 200 in 8.3 s
+  mapping: code 18 (duplicate); candidates ['110', 'D7', '18', '267', '107']; The claim was denied as an exact duplicate of a previously processed claim for the same service and date.
+  verdict: probable_payer_error — no earlier claim with the same member, procedure, service date and rendering provider
+  statistics: 30% (13 of 43 similar claims; same payer and denial code)
+  rules: not_needed; 
+  sources: ['C1']; removed citations []; unsupported numbers in the explanation []
+  letter: yes (verify banner: False; cited [])
+  usage: 2 LLM calls, 2835 tokens, 5.4 s
+  explanation: The claim was denied under CARC 18, which covers an exact duplicate claim or service [C1]. The system found no earlier claim with the same member, procedure, service date, and rendering provider, so it flagged the case as a probable payer error. Because the policy text provides no specific guidance for this situation, the denial stands as a duplicate without further justification. The denial category is *duplicate*, and the payer (Aetna) has not supplied any additional rules. Note that 13 of 43 similar denials (30%) were later paid after appeal (same payer and denial code).
+
+=== Page 1 · free text, sample wording 'Missing information'
+POST /analysis/free-text {"payer": "AETNA", "cpt": "27447", "patient_id": "new", "text": "This claim has a billing error and lacks the information needed for adjudication."}
+  HTTP 200 in 4.7 s
+  mapping: code 16 (missing_information); candidates ['16', 'D16', '226', '228', 'D15']; The claim has a billing error and is missing required information, matching CARC 16.
+  verdict: needs_human_review — no remark code (RARC) says which information is missing
+  statistics: 73% (27 of 37 similar claims; same payer and denial code)
+  rules: not_needed; 
+  sources: ['C1', 'S1']; removed citations []; unsupported numbers in the explanation []
+  letter: no — Needs human review: a letter can be drafted on request, marked 'verify before sending'.
+  usage: 1 LLM calls, 1405 tokens, 1.8 s
+  explanation: The claim was denied with a **needs_human_review** verdict because Aetna did not provide a remark code (RARC) indicating which specific information is missing. This falls under CARC 16, which means the claim lacks required information or has a submission error [C1]. Since no remark code was supplied, the payer is asking for additional details before the claim can be processed. Aetna’s provider manual explains that when a claim is pended for more information, providers should upload supporting documents electronically through the Availity portal, including any missing items such as an EOB or other required forms [S1]. Until the missing information is supplied, the claim will remain pending and require human review.
+
+=== Page 2 · batch triage, sample 100, seed 2026
+POST /batch/triage {"sample": 100, "seed": 2026}
+  HTTP 200 in 4.6 s
+  100 claims, $657,885 billed, expected $181,075; k=5; elbow [(2, 1095.462), (3, 892.966), (4, 714.413), (5, 581.897), (6, 494.093), (7, 460.487), (8, 432.23), (9, 400.551), (10, 377.229)]
+  #1 mixed payers (most common: Aetna, 38%) · CARC 197 (prior_auth) · mixed procedures (most common: 27447 total knee replacement (knee arthroplasty), 38%) | 16 claims, expected $103,900 | Aetna 6, UnitedHealthcare 6, Cigna 4
+  #2 Medicare (CMS) · CARC 50 (medical_necessity) · mixed procedures (most common: 72148 MRI of the lower spine without contrast, 27%) | 11 claims, expected $66,801 | Medicare (CMS) 7, UnitedHealthcare 2, Aetna 1, Cigna 1
+  #3 mixed payers (most common: UnitedHealthcare, 43%) · CARC 18 (duplicate) · mixed procedures (most common: 97140 physical therapy, manual therapy, 29%) | 28 claims, expected $6,938 | UnitedHealthcare 12, Cigna 8, Aetna 5, Medicare (CMS) 3
+  #4 mixed payers (most common: Medicare (CMS), 38%) · CARC 16 (missing_information) · mixed procedures (most common: 97110 physical therapy, therapeutic exercise, 38%) | 21 claims, expected $2,636 | Medicare (CMS) 8, Cigna 5, Aetna 4, UnitedHealthcare 4
+  #5 mixed payers (most common: Medicare (CMS), 33%) · CARC 29 (timely_filing) · mixed procedures (most common: 97140 physical therapy, manual therapy, 25%) | 24 claims, expected $799 | Medicare (CMS) 8, Aetna 7, Cigna 5, UnitedHealthcare 4
+  summary (ok; unsupported numbers none):
+    The batch contains 100 denied claims totaling $657,885 billed, with an expected recovery of $181,075. No claims lack a recovery estimate (0). The top cluster is **mixed payers (most common: Aetna)** with 16 claims, $352,770 billed, and $103,900 expected recovery. Next is **Medicare (CMS)** with 11 claims, $255,694 billed, and $66,801 expected recovery. The third cluster, **mixed payers (most common: UnitedHealthcare)**, has 28 claims, $41,409 billed, and $6,938 expected recovery. The fourth, **mixed payers (most common: Medicare (CMS))**, includes 21 claims, $3,974 billed, and $2,636 expected recovery. The fifth, also **mixed payers (most common: Medicare (CMS))**, covers 24 claims, $4,038 billed, and $799 expected recovery. The expected recovery figures are estimates based on past rates, not a promise.
+
+=== Page 2 → page 1 · open SYN-26-005606 from cluster #1
+POST /analysis/claim {"claim_id": "SYN-26-005606"}
+  HTTP 200 in 4.2 s
+  verdict: valid_denial — no authorization number on the claim
+  statistics: 44% (8 of 18 similar claims; same payer, denial code and procedure), small sample
+  rules: not_needed; 
+  sources: ['C1']; removed citations []; unsupported numbers in the explanation []
+  letter: no — No appeal letter for a valid denial; see the recommended actions.
+  usage: 1 LLM calls, 1022 tokens, 2.0 s
+  explanation: The claim was denied because it lacks an authorization number, which is required for procedures that need prior authorization. UnitedHealthcare’s policy flags this situation with CARC 197, indicating that precertification/authorization is absent [C1]. No specific guidance was found in UnitedHealthcare’s documents to elaborate further. Because the claim does not include the required auth_number (none), the system correctly applied a valid denial. 8 of 18 similar denials (44%) were later paid after appeal (same payer, denial code and procedure); small sample. To resolve the denial, obtain the correct authorization number and submit a corrected claim.
+
+Explanations: 9; with unsupported numbers: 0 (0 numbers in total)
+
+API key check: the key is not present in this log or stage-7-review-fixes-smoke.json.

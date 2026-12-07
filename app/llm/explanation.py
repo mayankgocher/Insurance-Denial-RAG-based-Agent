@@ -28,7 +28,7 @@ from typing import Any, Dict, List, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.checks.types import VerdictResult
+from app.checks.types import ExtractedRules, MedicalNecessityFacts, TimelyFilingFacts, VerdictResult
 from app.core.carc import get_carc
 from app.core.enums import Payer
 from app.core.procedures import procedure_text
@@ -86,12 +86,43 @@ def render_facts(facts: Any) -> str:
     return "\n".join(lines)
 
 
+def _weeks(n: int) -> str:
+    return f"{n} week" + ("" if n == 1 else "s")
+
+
+def computed_differences(facts: Any, rules: Optional[ExtractedRules]) -> List[str]:
+    """
+    The differences the model used to work out itself ("exceeds the limit by
+    35 days"), computed here so it never has to. Only for the two checks that
+    compare a fact with an extracted threshold, and only when both are known.
+    """
+    if rules is None:
+        return []
+    out: List[str] = []
+    if isinstance(facts, TimelyFilingFacts) and facts.days_to_file is not None and rules.filing_limit_days:
+        diff = facts.days_to_file - rules.filing_limit_days
+        out.append(f"filed {diff} days after the filing limit" if diff > 0
+                   else f"filed {-diff} days before the filing limit ran out")
+    if isinstance(facts, MedicalNecessityFacts):
+        for name, have, need in (("conservative care", facts.conservative_weeks, rules.min_weeks),
+                                 ("formal physical therapy", facts.formal_pt_weeks, rules.min_formal_pt_weeks)):
+            if need is not None:
+                short = need - have
+                if short > 0:
+                    out.append(f"{_weeks(short)} short of the minimum {name}")
+                elif short < 0:
+                    out.append(f"{_weeks(-short)} above the minimum {name}")
+                else:
+                    out.append(f"exactly the minimum {name}")
+    return out
+
+
 def gap_messages(retrieval: RetrievalResult) -> List[str]:
     return [t.message for t in retrieval.tasks if t.status in ("below_threshold", "no_procedure_family") and t.message]
 
 
 def explain(llm: LLM, *, verdict: VerdictResult, facts: Any, extraction: ExtractionOutcome,
-            stats_label: Optional[str], retrieval: RetrievalResult, request: RetrievalRequest,
+            stats_sentence: Optional[str], retrieval: RetrievalResult, request: RetrievalRequest,
             redactor: Redactor) -> Explanation:
     codes = code_sources(request.carc, request.rarcs)
     passages = chunk_index(retrieval)
@@ -100,7 +131,8 @@ def explain(llm: LLM, *, verdict: VerdictResult, facts: Any, extraction: Extract
         verdict=verdict.verdict.value, reason=verdict.reason, category=verdict.category.value,
         payer_name=PAYER_DISPLAY[Payer(request.payer)], cpt=request.cpt or "(none)",
         procedure_text=procedure_text(request.cpt or ""), facts=render_facts(facts),
-        rules=extraction.describe(), stats=stats_label or "(not computed)",
+        differences="\n".join(f"- {d}" for d in computed_differences(facts, extraction.rules)) or "(none)",
+        rules=extraction.describe(), stats=stats_sentence or "(not computed)",
         actions="\n".join(f"- {a}" for a in verdict.actions) or "(none)",
         caveats="".join(f"Caveat to include: {c}\n" for c in verdict.caveats),
         codes="\n".join(f"[{cid}] {text}" for cid, text in codes.items()),

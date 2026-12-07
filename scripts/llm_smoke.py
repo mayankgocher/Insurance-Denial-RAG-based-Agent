@@ -139,7 +139,7 @@ async def run(examples_path: Path, emit, only=None) -> None:
                 emit(f"-- Statistics (code): {stats.label}")
 
                 emit("\n-- Stage 2: explanation")
-                expl = explain(llm, verdict=verdict, facts=facts, extraction=extraction, stats_label=stats.label,
+                expl = explain(llm, verdict=verdict, facts=facts, extraction=extraction, stats_sentence=stats.sentence,
                                retrieval=retrieval, request=request, redactor=redactor)
                 emit(f"\n  status: {expl.status}; invalid citations removed: {expl.removed_citations or 'none'}; "
                      f"numbers not found in the input: {expl.unsupported_numbers or 'none'}")

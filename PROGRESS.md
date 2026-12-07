@@ -889,3 +889,60 @@ The API key is not present in any file in `logs/`.
    - Listed on the About page. A fix would be a prompt or check change in stage 4 code.
 3. `.claude/launch.json` (the run configuration used for the check) is not committed: it is tooling for this environment, not part of the project.
 4. Earlier open items are unchanged: stage 4 demo limitations, untuned retrieval thresholds, no API authentication.
+
+## Stage 7 — review fixes
+### Built
+- `app/stats/recovery.py` — `RecoveryEstimate.sentence`: the statistics as one finished sentence written by code.
+  - Example: "8 of 18 similar denials (44%) were later paid after appeal (same payer, denial code and procedure); small sample."
+  - With no estimate: "No recovery estimate: fewer than 8 similar denials have a final outcome."
+  - "Recovered" in the data means the appeal was overturned and the claim paid (the generator's `_assign_outcomes`), so "paid after appeal" is accurate.
+- `app/llm/explanation.py`:
+  - `explain(..., stats_sentence=...)` replaces `stats_label`; the pipeline and `scripts/llm_smoke.py` pass `stats.sentence`.
+  - New `computed_differences(facts, rules)`. It runs only for the two checks that compare a fact with an extracted threshold, and only when both are known:
+    - timely filing: "filed 35 days after the filing limit", or "filed N days before the filing limit ran out";
+    - medical necessity: "N weeks short of / above the minimum conservative care" and the same for formal physical therapy; "exactly the minimum …" when equal.
+  - These go into the prompt under "Differences computed by code".
+- `app/llm/prompts.py` — two lines in `EXPLANATION_SYSTEM`:
+  - differences may only be taken from the listed ones, never computed;
+  - if the statistics are mentioned, the given sentence is copied word for word.
+  - The user prompt labels the sentence and the differences section the same way.
+- `frontend/claim_page.py` — free-text mode has a "Sample wordings" selectbox that fills the text box:
+  - Prior authorization and Duplicate: the stage 4 test wordings.
+  - Missing information: "This claim has a billing error and lacks the information needed for adjudication." Stage 4 had no missing-information wording (its third case was late filing). Two of six wordings I tried mapped to 16; this one has 16 as its top candidate, so it is the more robust choice. One that nearly copied CARC 16's official text was not used.
+- `frontend/about_page.py` — the limitation about explanation numbers is updated to match.
+- `scripts/frontend_smoke.py`:
+  - adds the Aetna gap example (a "weeks short" difference) and the three sample wordings;
+  - prints a total of unsupported numbers across all explanations.
+- Tests:
+  - `test_statistics_sentence_for_the_explanation`;
+  - `test_differences_are_computed_by_code_only_when_the_check_ran` (late / on time / limit unknown, weeks short / above / equal, other categories, no rules);
+  - `test_explanation_strips_invalid_citations_and_keeps_code_actions_first`, updated: the prompt carries the code's sentence and the difference;
+  - `test_free_text_sample_wording_fills_the_box_and_is_sent`.
+
+### Deviations from CLAUDE.md
+| What changed | Why | Evidence |
+|---|---|---|
+| The explanation prompt gets the statistics as a finished sentence, plus differences computed by code | §9/§10.2: the LLM must not compute or reword numbers. Stage 7 found a 44% recovery rate described as a denial rate, and a self-computed "35 days". | stage 7 open questions 1–2; `logs/stage-7-api-responses.txt` l.22 |
+| Days *before* the limit, and weeks *above* a minimum, are also given (not only "past" and "short") | The on-time and criteria-met cases need the same difference, or the model computes it | `test_differences_are_computed_by_code_only_when_the_check_ran` |
+
+### Test results
+- **340 passed, 1 deselected (live), 0 failed.** Full output: `logs/stage-7-review-fixes-tests.txt`; new and changed tests at l.123, 177, 178, 287; the summary is at l.352.
+
+### Live replay (`logs/stage-7-review-fixes-smoke.txt`, API restarted with the new code)
+- **Explanations: 9; with unsupported numbers: 0** (l.125). The key is not present (l.127) or in any other file in `logs/`.
+- The statistics sentence appears word for word in every explanation that mentions statistics: Cigna gap, Medicare late filing, both prior-auth cases, duplicate.
+  - SYN-26-005606 now reads "8 of 18 similar denials (44%) were later paid after appeal …" (l.114–124). Before the fix it said "44% … were denied for the same reason".
+- Differences are taken from code:
+  - Medicare: "35 days beyond the 12-month (365-day) filing limit" (l.15–26), now in the input;
+  - Aetna gap: "4 weeks above the minimum … 6 weeks short" (l.49–59);
+  - Cigna: "exactly the minimum" (l.4–14).
+- **Sample wordings** (l.66–101):
+  - prior authorization → **197** → valid_denial;
+  - duplicate → **18** → probable_payer_error;
+  - missing information → **16** (top candidate) → needs_human_review: "no remark code (RARC) says which information is missing". That is the check's correct answer: a free-text denial carries no RARC.
+- The stage 7 prior-approval wording still maps to none (l.60–65); it is unchanged and listed on the About page.
+- First pass: the Cigna explanation copied a raw label, "(weeks of conservative care above the minimum: 0)". The differences are now phrased as plain clauses; the run above is the second pass. The first-pass log was overwritten by the rerun.
+
+### Not done / open questions
+- Stage 7 open questions 1 (free-text prior-approval wording → none) and 3 (`.claude/launch.json` not committed) are unchanged. Open question 2 (numbers in explanations) is addressed by this entry.
+- The appeal letter prompt does not get the code's statistics sentence or differences (not asked). It already has its own unsupported-number flag.

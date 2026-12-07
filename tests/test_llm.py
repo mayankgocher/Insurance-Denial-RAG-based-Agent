@@ -149,7 +149,7 @@ def test_full_pipeline_sends_no_identifier(monkeypatch):
     out = extract_rules(llm, cigna_knee_request(), ret, REDACTOR)
     facts = knee_facts(14, 2)
     verdict = medical_necessity.decide(facts, out.rules)
-    explain(llm, verdict=verdict, facts=facts, extraction=out, stats_label="50% (4 of 8)", retrieval=ret,
+    explain(llm, verdict=verdict, facts=facts, extraction=out, stats_sentence="4 of 8 similar denials (50%) were later paid after appeal.", retrieval=ret,
             request=cigna_knee_request(), redactor=REDACTOR)
     letter = draft_appeal(llm, row=ROW, verdict=verdict, facts=facts, extraction=out, retrieval=ret,
                           request=cigna_knee_request(), redactor=REDACTOR)
@@ -445,7 +445,7 @@ def test_explanation_strips_invalid_citations_and_keeps_code_actions_first():
                                            "Recovery is 87% likely.",
                             "recommended_actions": ["Attach PT notes [S2].", "Ask about [S8]."]})
     out = explain(llm, verdict=_payer_error(), facts=knee_facts(14, 2), extraction=_outcome(),
-                  stats_label="50% (4 of 8 similar claims)", retrieval=ret, request=cigna_knee_request(),
+                  stats_sentence="4 of 8 similar denials (50%) were later paid after appeal.", retrieval=ret, request=cigna_knee_request(),
                   redactor=REDACTOR)
     assert out.status == "ok"
     assert "[S1]" in out.text and "[C1]" in out.text and "[S9]" not in out.text and "See." in out.text
@@ -454,13 +454,35 @@ def test_explanation_strips_invalid_citations_and_keeps_code_actions_first():
                            "Ask about."]
     assert out.unsupported_numbers == ["87"]                       # a number the model made up is flagged
     prompt = client.requests[0]["messages"][1]["content"]
-    assert "Verdict (decided by code): probable_payer_error" in prompt and "4 of 8 similar claims" in prompt
+    assert "Verdict (decided by code): probable_payer_error" in prompt
+    assert "4 of 8 similar denials (50%) were later paid after appeal." in prompt          # the code's sentence
+    assert "- 1 week above the minimum conservative care" in prompt                     # 14 against 13, by code
     assert "[C1] CARC 50:" in prompt
+
+
+def test_differences_are_computed_by_code_only_when_the_check_ran():
+    from app.checks.types import ExtractedRules, PriorAuthFacts, TimelyFilingFacts
+    from app.llm.explanation import computed_differences
+
+    def late(days):
+        return TimelyFilingFacts(service_from=date(2025, 1, 1), received_date=None, days_to_file=days, delay_reason=None)
+
+    assert computed_differences(late(400), ExtractedRules(filing_limit_days=365)) == ["filed 35 days after the filing limit"]
+    assert computed_differences(late(60), ExtractedRules(filing_limit_days=90)) == [
+        "filed 30 days before the filing limit ran out"]
+    assert computed_differences(late(400), ExtractedRules()) == []                         # limit not stated
+    rules = ExtractedRules(coverage_found=True, min_weeks=12, min_formal_pt_weeks=6)
+    assert computed_differences(knee_facts(16, 0), rules) == [
+        "4 weeks above the minimum conservative care", "6 weeks short of the minimum formal physical therapy"]
+    assert computed_differences(knee_facts(13, 5), ExtractedRules(coverage_found=True, min_weeks=13)) == [
+        "exactly the minimum conservative care"]                                            # no PT minimum given
+    assert computed_differences(PriorAuthFacts(auth_number=None), rules) == []            # other checks: none
+    assert computed_differences(late(400), None) == []
 
 
 def test_explanation_falls_back_when_the_reply_is_invalid_twice():
     llm, _ = fake_llm('{"explanation": ""}', "nope")
-    out = explain(llm, verdict=_payer_error(), facts=knee_facts(14, 2), extraction=_outcome(), stats_label=None,
+    out = explain(llm, verdict=_payer_error(), facts=knee_facts(14, 2), extraction=_outcome(), stats_sentence=None,
                   retrieval=cigna_knee_retrieval(), request=cigna_knee_request(), redactor=REDACTOR)
     assert out.status == "fallback" and "probable_payer_error" in out.text
     assert out.actions == list(_payer_error().actions)

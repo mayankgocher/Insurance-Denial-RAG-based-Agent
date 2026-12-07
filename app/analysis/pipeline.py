@@ -208,7 +208,7 @@ async def analyze(session: AsyncSession, row: Mapping[str, Any], services: Servi
 
     t = time.perf_counter()
     explanation = await asyncio.to_thread(                                # 7
-        lambda: explain(llm, verdict=verdict, facts=facts, extraction=extraction, stats_label=stats.label,
+        lambda: explain(llm, verdict=verdict, facts=facts, extraction=extraction, stats_sentence=stats.sentence,
                         retrieval=retrieval, request=request, redactor=redactor))
     clock("explanation", t)
 

@@ -76,6 +76,8 @@ EXPLANATION_SYSTEM = """You explain a denied healthcare claim to a hospital bill
 Rules:
 - The verdict and its reason were decided by code from the claim facts and the policy text. Explain that verdict. Do not change it, question it, or offer a different one.
 - Use only the facts, numbers and passages in the message. Do not state any number that does not appear there, and do not calculate new numbers (no percentages, dates or day counts of your own).
+- For differences (days past a limit, weeks short of a minimum) use only those listed under "Differences computed by code". Never compute a new difference.
+- If you mention the recovery statistics, copy the given statistics sentence word for word.
 - Cite the passages you rely on with their ids in square brackets, e.g. [S2]. Cite the denial code list as [C1] (and [C2], ... for remark codes). Only use ids that appear in the message.
 - If a section says no guidance was found, say so plainly instead of filling the gap.
 - Plain, short sentences. No legal advice. Do not mention patients by name.
@@ -90,10 +92,13 @@ Procedure: CPT {cpt}, {procedure_text}
 Claim facts (computed by code):
 {facts}
 
+Differences computed by code (the only differences you may state):
+{differences}
+
 Requirements read from the policy text (Stage 1, verified against the quoted passages):
 {rules}
 
-Recovery statistics from past claims (computed by code; repeat them exactly as written, if you mention them):
+Recovery statistics sentence (computed by code; if you mention the statistics, copy this sentence word for word):
 {stats}
 
 Actions already recommended by code:
