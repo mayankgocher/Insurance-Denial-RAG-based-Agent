@@ -14,7 +14,8 @@ Verdict, in this order:
   2. no history rows for the patient          -> needs_human_review
   3. no coverage-policy chunk passed the reranker threshold -> needs_human_review
   4. minimum weeks not stated                 -> needs_human_review
-  5. criteria met -> probable_payer_error, else valid_denial
+  5. formal-PT rule not established (`pt_rule_known` False) -> needs_human_review
+  6. criteria met -> probable_payer_error, else valid_denial
 
 Interpretation of a null `min_formal_pt_weeks` (recorded in PROGRESS.md):
 the minimum duration (`min_weeks`) is the threshold that must be stated. A
@@ -94,6 +95,10 @@ def decide(facts: MedicalNecessityFacts, rules: Optional[ExtractedRules]) -> Ver
         return result(review, f"{history}; the coverage policy text does not state a minimum duration "
                               "of conservative care",
                       "Obtain the payer's clinical criteria for this procedure.")
+    if not rules.pt_rule_known:
+        return result(review, f"{history}; the policy text states at least {rules.min_weeks} weeks of conservative "
+                              "care, but its formal physical therapy requirement could not be confirmed",
+                      "Check the policy's physical therapy requirement before deciding.")
 
     source = f" ({rules.source})" if rules.source else ""
     weeks_ok = facts.conservative_weeks >= rules.min_weeks

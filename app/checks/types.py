@@ -41,6 +41,11 @@ class ExtractedRules:
     filing_limit_days: Optional[int] = None
     min_weeks: Optional[int] = None              # minimum weeks of conservative care
     min_formal_pt_weeks: Optional[int] = None    # minimum weeks of formal physical therapy within that
+    # Is min_formal_pt_weeks trustworthy? True when the PT minimum was read from the text, or when the
+    # criteria state a duration and no PT minimum ("not required": then None means no requirement).
+    # False when the PT rule could not be established ("not found", or a stated value failed
+    # verification): the check then abstains instead of judging on weeks alone (stage 4 carry-over).
+    pt_rule_known: bool = True
     source: Optional[str] = None                 # short label for the reason line, e.g. "Cigna filing page"
 
 

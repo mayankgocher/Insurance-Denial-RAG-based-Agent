@@ -415,3 +415,163 @@ Before this fix it was S2 at +2.04, so its own score went up. The Chapter 29 chu
 - 425 chunks are still under 30 words, and the minimum is still 5 (the `MIN_CHUNK_WORDS` floor). A sample shows these are genuinely short sections: a one-sentence section, or a row of a contact table ("Grievance Administrator P.O. Box …"). They are not heading-detection errors. §7 says never to merge across sections, so they stay.
 - UHC paths are still deep and sometimes odd (e.g. `Oxford commercial supplement > Radiology and cardiology procedures > Emergencies and urgent care > …`): the UHC guide has no numbered sections, so its levels still come from font sizes. Not addressed here.
 - Stage 3 open questions 2–6 are unchanged.
+
+---
+
+## Stage 4 — LLM layer
+
+Request: CLAUDE.md §10 and §14 stage 4, plus five carry-overs from earlier reviews:
+1. units as stated, converted by code;
+2. three formal-PT states;
+3. verbatim quote checked against the cited chunk;
+4. criteria only from the claim's own procedure section;
+5. Cigna participating, so 90 days.
+
+### Built
+- `app/llm/client.py`
+  - `OpenAICompatibleClient` for any OpenAI-compatible endpoint (`LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` from `.env`).
+  - Retries with tenacity, only on `RateLimitError`, `APITimeoutError` and `APIConnectionError`: 6 attempts, exponential wait. The SDK's own retries are off.
+  - Auth and bad-request errors fail at once. Their messages show only the error type and HTTP status, never the key.
+  - `LLM.call(...)` redacts every message, checks nothing is left (`assert_clean`), and records prompt, response, tokens, latency and attempts (`CallRecord`).
+- `app/llm/redact.py` — `Redactor`:
+  - placeholders: subscriber ID → `{{MEMBER_ID}}`, patient name → `{{PATIENT_NAME}}`, rendering NPI → `{{PROVIDER_NPI}}`, billing NPI → `{{BILLING_NPI}}`;
+  - `restore()` fills them back into the appeal letter;
+  - name parts match whole words and are case-sensitive, so ordinary words that equal a surname survive.
+- `app/llm/structured.py` — `ask_json`:
+  - JSON mode, Pydantic validation plus optional extra checks;
+  - on failure, one retry that quotes the error back to the model; then `None`, which the callers turn into review or a fallback.
+- `app/llm/grounding.py` — the code-side guards:
+  - `quote_in_chunk`: normalises whitespace, case, typographic quotes and dashes; at least 3 words.
+  - `value_in_quote`: digits, number words, "half".
+  - `chunk_index` (S# → chunk), citation parsing and stripping (`[S2]` and the full-width `【S2】`), and `unsupported_numbers`.
+- `app/llm/prompts.py` — every prompt in one file.
+- `app/llm/extraction.py` — Stage 1.
+  - Schema: each value is `{value, unit, quote, source_id}`. Units: days / weeks / months / years, plus `fraction_of_conservative` for the PT share.
+  - `formal_pt_status` is `stated` / `not_required` / `not_found`.
+  - Code converts units: weeks ×1, months × 52/12, days ÷ 7 (to weeks); days ×1, weeks ×7, months × 365/12 (to days). Rounding is half-up (`round(182.5)` is 182 in Python).
+  - Each value passes five checks, or becomes null. The reason is recorded in `ExtractionOutcome.values`.
+    1. The source id exists.
+    2. The quote is in that chunk.
+    3. The quote contains the value.
+    4. The chunk's section is not a sibling procedure (`other_procedure_in_section`).
+    5. For filing: the quote is not the non-participating limit.
+  - Necessity values must come from `coverage_policy` passages.
+  - The PT states map as follows:
+    - `stated`: PT minimum = the converted value. A fraction is multiplied by the verified conservative minimum and rounded up.
+    - `not_required`: PT minimum = null with `pt_rule_known=True`, but only if the conservative duration was itself verified.
+    - `not_found`, or a `stated` value that failed a check: `pt_rule_known=False`, so the check abstains.
+- `app/llm/explanation.py` — Stage 2.
+  - The verdict, facts, Stage-1 values, statistics label and labelled passages go in; JSON `explanation` and `recommended_actions` come out.
+  - Code then:
+    - strips `[S#]`/`[C#]` that are not in the context (C1 = the CARC, C2… = RARCs, from the code tables);
+    - flags numbers that are not in the input;
+    - puts the code's own actions first.
+  - Fallback text if the reply is invalid twice.
+- `app/llm/appeal.py` — appeal letter.
+  - When:
+    - probable_payer_error: always;
+    - needs_human_review: only `on_request`, with a "VERIFY BEFORE SENDING" banner;
+    - valid_denial: never (`AppealNotAllowed`).
+  - Medicare letters are requests for redetermination.
+  - Checks with one retry (added after the live runs, see below):
+    - the letter cites at least one given passage, when there are passages;
+    - no claim that anything is "enclosed" or "attached";
+    - no passage id left in running text.
+  - Passage ids in brackets or parentheses are removed by code. Placeholders are restored by code.
+  - Extra instructions for the no-passages case and for review letters.
+- `app/llm/free_text.py`
+  - Search the codes collection for 5 candidates; the model picks one or "none", checked against the list.
+  - The category comes from the CARC table; "none" or a failure → `other`.
+- `app/checks/types.py`, `app/checks/medical_necessity.py`
+  - New `ExtractedRules.pt_rule_known`.
+  - New check step 5: a verified duration with an unknown PT rule → review ("its formal physical therapy requirement could not be confirmed").
+- `app/core/procedures.py`
+  - `SIBLING_SECTION_TERMS` and `other_procedure_in_section(cpt, section_path)`.
+  - Examples: a total-knee claim rejects sections whose first two path levels say "partial knee" or "unicompartmental"; lumbar MRI rejects "cervical" and "thoracic".
+- Tests:
+  - `tests/llm_fixtures.py`: a scripted fake client, corpus-like passages and retrieval builders.
+  - `tests/test_llm.py`: 61 offline tests.
+  - `tests/test_llm_live.py`: 1 `@pytest.mark.live` test.
+- `scripts/llm_smoke.py` — live smoke test.
+  - Runs every example case through facts → retrieval → Stage 1 → verdict → statistics → Stage 2 → letter, plus 3 free-text reasons.
+  - Logs each prompt exactly as sent (redacted) and each raw response.
+  - Checks the API key is not in the log, and exits 1 if it is.
+
+### Deviations from CLAUDE.md
+| What changed | Why | Evidence |
+|---|---|---|
+| `ExtractedRules.pt_rule_known` + a new review step in the medical-necessity check | Carry-over 2: "not_found" must go to review, not pass silently with a null PT minimum. CLAUDE.md §8 only had "thresholds null → review", and a null PT minimum means "no requirement". | `tests/test_llm.py` `test_pt_not_found_is_review_even_with_a_duration`, `test_pt_stated_but_unverified_is_review_not_a_silent_pass` (`logs/stage-4-tests.txt` l.130–132); live UHC case l.1164–1169 of `logs/stage-4-live.txt` |
+| Unit `fraction_of_conservative` for the PT minimum | Aetna states the PT rule as "at least half of the necessary conservative therapy", not as weeks. The model reports 0.5; code computes ceil(0.5 × 12) = 6. | `test_aetna_half_of_conservative_therapy_becomes_6_weeks` (l.128); live Aetna l.150–166 |
+| Conversions beyond the requested weeks/months/days | Filing limits are stated in months (Medicare "12 months" → 365 days) and could be in years; one table for both targets. Half-up rounding, because Python rounds 182.5 to 182. | `test_to_days[*]`, `test_to_weeks[*]` (l.116–127); live Medicare l.1483–1488 |
+| Extra guards on top of "quote in chunk" | The quote must contain the value; the cited section must not name a sibling procedure (a code check, not only the prompt instruction of carry-over 4); a quote stating the non-participating limit is rejected (carry-over 5); necessity criteria only from `coverage_policy` passages. Each guard rejects values that the quote check alone would accept. | l.133–143 |
+| `{{BILLING_NPI}}` placeholder in addition to the three in §10 | The 837 has a billing NPI as well as the rendering NPI; both are identifiers. | `test_redactor_replaces_and_restores_identifiers` (l.106), `test_full_pipeline_sends_no_identifier` (l.110) |
+| Stage 1 is called only for timely_filing and medical_necessity, and not at all when no relevant passage passed the threshold | The other checks need no thresholds (§8 table). With nothing to read, the answer is already "not found", and a call would cost tokens for nothing. | `test_categories_without_thresholds_make_no_call`, `test_no_coverage_passages_means_no_call_and_review` (l.144–145) |
+| Stage 2: numbers not in the input are **flagged**, not stripped | Removing a number from a sentence can change its meaning; §10.2 asks to validate citations, and the flag is visible in the output. Invalid citations **are** stripped. | `test_explanation_strips_invalid_citations_and_keeps_code_actions_first` (l.146); live: no flags in any example |
+| Temperatures: 0 for Stage 1 and free text (as §10), 0.2 for the explanation, 0.3 for the letter | §10 fixes temperature only for Stage 1 and the free-text mapping. Slight variation makes the prose read less mechanically. | `app/llm/explanation.py`, `app/llm/appeal.py` |
+| Appeal letter: passage markers removed; extra checks (enclosures, bare ids); extra instructions for no-passage and review letters | A payer cannot use "[S2]". The first live run produced invented content in three letters (below). | runs 1–3 below; tests l.150–155 |
+
+### Live results (`logs/stage-4-live.txt`, model `openai/gpt-oss-120b` on Groq)
+- **Verdict = expected verdict in 10 of 10 example cases** (summary at the end of the log).
+- 24 LLM calls, 53,281 tokens (39,898 prompt, 13,383 completion).
+  - 0 transport retries and 0 failed calls.
+  - One validation retry: the Cigna letter's first draft said "Enclosed", l.884.
+- "API key check: the key is not present in this log."
+- Stage 1 results:
+
+  | Case | Extracted (as stated) | Code made | Verdict |
+  |---|---|---|---|
+  | Aetna gap, CPB 0287 (l.150–168) | 12 weeks; PT 0.5 of conservative | 12 wk / 6 wk PT | valid_denial (0 wk PT) |
+  | Cigna gap, CMM-311 (l.460–475) | 3 months from S2 (Total Knee section, not the partial-knee S3); PT not_required | 13 wk | probable_payer_error |
+  | UHC (l.1155–1169) | null; PT not_found | — | needs_human_review |
+  | Medicare late filing (l.1483–1488) | 12 months | 365 days | valid_denial (507 days) |
+  | Cigna on-time filing (l.1636–1641) | 90 days, participating (S2) | 90 days | probable_payer_error (85 days) |
+
+- Stage 2: status ok in all 10. No invalid citations removed and no unsupported numbers flagged.
+- Letters: 5 generated (4 probable_payer_error, 1 review "on request" with the banner). The UHC letter had 3 passage markers removed by code (l.1387).
+- Live pytest: `logs/stage-4-live-test.txt`, 1 passed. The real model maps an authorization reason to 197 or 15, and the category comes from the table.
+
+#### Letter problems found in the live runs, and what changed
+The earlier runs are kept as evidence. The tests in all runs were the same 10 cases.
+
+| Run | Problem in a letter | Change |
+|---|---|---|
+| 1 `logs/stage-4-live-run1.txt` | Cigna: "Enclosed are the medical records … and the operative report" (l.776); the model cannot know what is sent | `ENCLOSURE_CLAIM` check → retry. Run 2 l.890 and the final run l.884 show it firing; the retry was clean both times |
+| 1 | Duplicate case, no passages: "In accordance with Aetna's policy that a duplicate denial requires …" (l.1875), a rule from nowhere | No-passages instruction: do not refer to any payer policy |
+| 1 | UHC review letter: the policy "explicitly does not include any requirement …" (l.1244); the criteria are simply not in the corpus (they defer to InterQual) | Review instruction: do not claim the criteria are met or absent; ask the payer which criteria it applied |
+| 2 `logs/stage-4-live-run2.txt` | Passage ids in forms the code did not strip: "(see S2)" (l.916), full-width "【S1】" (l.1397) | Full-width brackets are now citations; letters may not contain bare ids (retry) |
+| 3 `logs/stage-4-live-run3.txt` | UHC letter **failed**: the model repeated "(see S1)" on the retry (l.1446–1451) | Code removes ids in parentheses itself, and only sends back ids in running text. A cosmetic slip should not cost the letter. |
+
+Final run: no letter claims an enclosure, mentions a passage id, or cites a policy when no passage was given. The UHC review letter still says the coverage rationale "does not enumerate a minimum duration of conservative care". That is accurate for the retrieved text. The letter asks UHC to identify the criteria it applied, and carries the verify banner.
+
+### Test results
+- **306 passed, 1 deselected (the live test), 0 failed.** Full output: `logs/stage-4-tests.txt`.
+  - Before this stage: 245.
+  - +61 in `tests/test_llm.py` (l.99–159).
+  - Summary line: l.318.
+- Coverage of the request:
+  - **Unit conversion**: `test_to_weeks`, `test_to_days`, `test_cigna_three_months_becomes_13_weeks`, `test_medicare_twelve_months_becomes_365_days`, `test_aetna_half_of_conservative_therapy_becomes_6_weeks`, `test_the_gap_patient_fails_aetna_and_passes_cigna` (l.116–129).
+  - **The three PT states**: `test_pt_not_found_is_review_even_with_a_duration`, `test_pt_not_required_without_a_verified_duration_is_not_trusted`, `test_pt_stated_but_unverified_is_review_not_a_silent_pass`, plus the gap test (l.129–132).
+  - **Quote not found → null**: `test_quote_not_found_makes_the_value_null`, `test_quote_must_contain_the_value`, `test_quote_matching_ignores_whitespace_case_and_typographic_quotes` (l.133–137).
+  - **Wrong-procedure section ignored**: `test_partial_knee_section_is_ignored_for_a_total_knee_claim`, `test_same_quote_from_the_matching_section_is_accepted`, `test_partial_knee_claim_uses_the_partial_section` (l.138–140).
+  - **Cigna 90 days**: `test_cigna_participating_90_days`, `test_non_participating_limit_is_rejected` (l.142–143).
+  - **§14 list**:
+    - validation failure → retry → review (l.111–115);
+    - uncited value → null (l.134–135);
+    - invalid citation stripped (l.146, 148–149);
+    - redaction removes all identifiers (l.106–110).
+- Live: `logs/stage-4-live-test.txt` (1 passed). Smoke script: `logs/stage-4-live.txt`, with its console output in `logs/stage-4-live-console.txt`.
+
+### Not done / open questions
+1. **Free text "received after the filing deadline" maps to CARC 166, not 29** (l.2278, l.2355).
+   - The codes-collection search did not return 29 among its 5 candidates (297, 166, 298, 280, 291), and the model picked the closest one offered.
+   - This is a retrieval problem, not the LLM.
+   - Options, for the eval-set step: rerank the candidates, raise k, or add a keyword (BM25) leg to the codes search as the policy search has.
+   - The other two reasons mapped correctly: 39 (prior_auth) and 18 (duplicate).
+2. **Cigna commercial claims retrieve the Cigna Medicare Advantage manual** for the APPEAL task. S4 of the Cigna gap case is "2025 Cigna Healthcare Medicare Advantage Participating Provider Manual > … Provider Claims Dispute Process" (l.401), next to the commercial appeals page (S5, S6).
+   - In run 1 the letter cited the MA dispute process (run 1, l.396–399 and the letter).
+   - The metadata has no line of business, so the payer filter cannot tell them apart.
+   - Fixing it means adding a metadata field or excluding `cigna__manual.pdf` for commercial claims, which changes §5/§7. Needs your decision.
+3. **Letters for prior-auth and duplicate cases cite no passage**, because no Aetna passage passes the 0.0 threshold (stage 3 open question 2). These letters argue from the claim facts and the code meaning only, which the no-passages instruction now enforces. Threshold tuning with the eval set may change this.
+4. **Weak appeal passages for Aetna.** For the Aetna gap case, the APPEAL task's kept chunk is "Claim status transaction > Provider portal" (l.126). The explanation is not affected (valid_denial), but this is a threshold/eval-set matter.
+5. Medicare §70.7 (exceptions) is still not kept (stage 3 decision: eval tuning). Stage 1 took the 12-month limit from §70 (S1) as intended.
+6. "Calls that needed retries" in the smoke summary counts transport retries only. Validation retries appear as "(attempt 2)" calls in the log.

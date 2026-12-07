@@ -64,6 +64,36 @@ DIAGNOSIS_TEXT: Dict[ProcedureFamily, str] = {
 CONSERVATIVE_CARE_CPTS: FrozenSet[str] = frozenset({"97110", "97140", "97161", "20610", "99213", "99214"})
 FORMAL_PT_CPTS: FrozenSet[str] = frozenset({"97110", "97140"})
 
+# Sibling procedures (stage 4, procedure match). A coverage policy covers
+# several related procedures with near-identical wording: Cigna's partial-knee
+# section asks for the same "three (3) months" of non-surgical care as its
+# total-knee section. A threshold extracted for CPT X must not come from a
+# section about one of these siblings. Matched (case-insensitive) against the
+# first two heading levels of the cited chunk's section path, where Cigna and
+# eviCore name the procedure ("Partial Knee Replacement > Partial Knee
+# Replacement Indications"). Sections that mix procedures under one heading
+# (Aetna's "Policy > Medical Necessity") pass this check; there the prompt's
+# instruction to use only the matching procedure's criteria is the guard.
+_KNEE_OTHERS = ("revision of knee", "liner exchange", "patella")
+_HIP_OTHERS = ("resurfacing", "revision of hip", "liner exchange", "salvage")
+SIBLING_SECTION_TERMS: Dict[str, tuple] = {
+    "27447": ("partial knee", "unicompartmental") + _KNEE_OTHERS,
+    "27446": ("total knee",) + _KNEE_OTHERS,
+    "27130": ("partial hip", "hemiarthroplasty") + _HIP_OTHERS,
+    "27125": ("total hip",) + _HIP_OTHERS,
+    "27132": ("partial hip", "hemiarthroplasty", "resurfacing", "liner exchange", "salvage"),
+    "72148": ("cervical", "thoracic"),
+    "72149": ("cervical", "thoracic"),
+    "72158": ("cervical", "thoracic"),
+}
+
+
+def other_procedure_in_section(cpt: str, section_path: str) -> Optional[str]:
+    """The sibling term found in the top of `section_path`, or None if the section may be for `cpt`."""
+    top = " > ".join(section_path.split(" > ")[:2]).lower()
+    return next((t for t in SIBLING_SECTION_TERMS.get((cpt or "").strip(), ()) if t in top), None)
+
+
 # Used in queries when a code is not in our tables. Generic on purpose: we
 # do not guess what an unknown code means.
 UNKNOWN_PROCEDURE_TEXT = "the billed service"

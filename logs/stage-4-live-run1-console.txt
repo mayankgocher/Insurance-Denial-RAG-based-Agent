@@ -1,0 +1,14 @@
+﻿.venv\Scripts\python.exe : 
+At line:1 char:302
++ ... tch {} } }; .venv\Scripts\python.exe -m scripts.llm_smoke --out logs/ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  64%|██████▍   | 128/199 [00:00<00:00, 1254.30it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1293.19it/s]
+
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 105/105 [00:00<00:00, 1104.70it/s]
+wrote logs\stage-4-live.txt; API key in log: False
