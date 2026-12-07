@@ -946,3 +946,33 @@ The API key is not present in any file in `logs/`.
 ### Not done / open questions
 - Stage 7 open questions 1 (free-text prior-approval wording → none) and 3 (`.claude/launch.json` not committed) are unchanged. Open question 2 (numbers in explanations) is addressed by this entry.
 - The appeal letter prompt does not get the code's statistics sentence or differences (not asked). It already has its own unsupported-number flag.
+
+## Stage 8 — README
+### Built
+- `README.md` — replaces the stage 0 placeholder (389 lines). It is written for a 3-minute read first: summary, Mermaid diagrams for the single-claim pipeline and batch triage, "How it works", and results. It then covers design decisions, limitations, tech stack, Windows setup commands (`python -m scripts.<name>`), corpus sources, project structure and a data note. The screenshots are commented-out placeholders under `docs/screenshots/`. No code was changed.
+
+### Deviations from CLAUDE.md / the stage 8 request
+| What changed | Why | Evidence |
+|---|---|---|
+| The setup section names `LLM_API_KEY` (and `LLM_MODEL`), not a Groq-specific key variable | The code reads the key from `LLM_API_KEY`; any OpenAI-compatible endpoint works, with Groq as the default base URL | `.env.example` l.5, 7; `app/core/config.py` |
+| Corpus sources are named by publisher and document title; only the two Cigna HTML pages carry a URL in the file | Download URLs for the other files were not recorded; titles come from the PDF metadata and HTML `<title>`, so no URL was invented | `corpus/cigna__manual__*.html` canonical links |
+| The results table shows both 9/10 (before) and 10/10 (after the quote fix) for the examples, and says the 40-claim sample (39/40) was **not** rerun after the fix | The sample predates the gapped-quote fix; reporting it as post-fix would be unsupported | `logs/stage-5-eval.txt` l.61–67, 82, 99; `logs/stage-5-quote-fix-examples.txt` l.28 |
+
+### Numbers used and where they come from
+- Dataset 6,095 / 400 / 878 — `logs/stage-0-generator.txt` l.2–4.
+- Checks 878/878 by category — `logs/stage-2-checks-eval.txt` l.1–51.
+- Index 3,317 + 407 chunks, median 102 words — `logs/stage-3-heading-fix-build-index.txt` l.42, 45. Model sizes 134.5 + 91.8 MB — `logs/stage-3-model-download.txt` l.37, 99.
+- No cross-payer candidate (260 checked) — `logs/stage-3-review-fixes-retrieval.txt` l.465.
+- Examples 10/10; latency 12.2/7.9/16.8/34.5 s; 5,102 tokens per claim; 21 calls — `logs/stage-5-quote-fix-examples.txt` l.21–32.
+- Sample 39/40; latency 7.1/6.2/11.7/18.4 s; 2,297 tokens per claim; 56 calls, 0 failed — `logs/stage-5-eval.txt` l.89–103.
+- Batch: elbow k=5 (l.7–15), $657,885 / $181,075 (l.20), top cluster (l.22–23), CARC purity (l.24–64), 5.7 s and 1 call (l.79) — `logs/stage-6-triage.txt`.
+- 0 unsupported numbers in 9 explanations — `logs/stage-7-review-fixes-smoke.txt` l.125.
+- 340 passed, 1 deselected — `logs/stage-7-review-fixes-tests.txt`.
+
+### Test results
+- Not rerun: this stage changed no code. The latest run is 340 passed, 1 deselected (live), 0 failed (`logs/stage-7-review-fixes-tests.txt`).
+
+### Not done / open questions
+- Screenshots are placeholders. They need `docs/screenshots/claim-result.png`, `citation-popover.png` and `batch-triage.png`.
+- Deployment (Hugging Face Spaces) is not started, as instructed.
+- Optional: rerun the 40-claim sample with the quote fix so the README can report a post-fix number.
