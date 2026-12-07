@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import asyncio
 import random
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Sequence
 
@@ -23,9 +24,11 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.batch.summary import BatchSummary, summarize
-from app.batch.triage import BatchClaim, TriageResult, triage
+from app.batch.triage import BatchClaim, Cluster, TriageResult, triage
+from app.core.enums import Payer
 from app.db.models import Claim
 from app.llm.client import LLM, ChatClient
+from app.retrieval.documents import PAYER_DISPLAY
 from app.stats.recovery import recovery_estimate
 
 DEFAULT_SAMPLE_SEED = 2026
@@ -74,6 +77,24 @@ async def run_batch(session: AsyncSession, claim_ids: Sequence[str], chat_client
     return BatchOutcome(result, summary, llm, skipped)
 
 
+def payer_breakdown(cluster: Cluster) -> List[Dict[str, Any]]:
+    """
+    Claims per payer in one cluster, most first. Clusters follow denial type
+    and cost (the §11 weights put the CARC first), so payers are often mixed;
+    this is where the payer detail is shown instead of in the cluster label.
+    """
+    counts = Counter(c.payer for c in cluster.claims)
+    out = []
+    for payer, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])):
+        try:
+            name = PAYER_DISPLAY[Payer(payer)]
+        except ValueError:
+            name = payer
+        out.append({"payer": payer, "name": name, "count": n, "share": round(n / len(cluster.claims), 3),
+                    "expected_recovery": round(sum(c.expected_recovery for c in cluster.claims if c.payer == payer), 2)})
+    return out
+
+
 def outcome_json(outcome: BatchOutcome) -> Dict[str, Any]:
     """The API/UI shape: summary, the elbow curve, ranked clusters (with their claims), usage."""
     r = outcome.result
@@ -90,6 +111,7 @@ def outcome_json(outcome: BatchOutcome) -> Dict[str, Any]:
             "count": len(c.claims), "total_amount": round(c.total_amount, 2),
             "expected_recovery": round(c.expected_recovery, 2), "claims_without_estimate": c.no_estimate,
             "purity": {k: round(v, 3) for k, v in c.purity.items()},
+            "payer_breakdown": payer_breakdown(c),
             "claims": [{"claim_id": b.claim_id, "payer": b.payer, "carc": b.carc, "cpt": b.cpt,
                         "amount": b.amount, "recovery": b.estimate.label, "has_estimate": b.has_estimate,
                         "expected_recovery": round(b.expected_recovery, 2)}

@@ -206,6 +206,11 @@ def test_batch_triage_sample_ranked_with_one_llm_call(api):
     assert recoveries == sorted(recoveries, reverse=True) and [c["rank"] for c in out["clusters"]][0] == 1
     assert out["expected_recovery"] == pytest.approx(sum(recoveries), abs=0.05)
     assert out["summary"]["status"] == "ok" and out["usage"]["llm_calls"] == 1     # one call per batch
+    for c in out["clusters"]:                                                        # payer detail per cluster
+        breakdown = c["payer_breakdown"]
+        assert sum(p["count"] for p in breakdown) == c["count"]
+        assert [p["count"] for p in breakdown] == sorted((p["count"] for p in breakdown), reverse=True)
+        assert sum(p["expected_recovery"] for p in breakdown) == pytest.approx(c["expected_recovery"], abs=0.05)
     assert api.post("/batch/triage", json={"sample": 60}).json()["clusters"] == out["clusters"]   # fixed seed
 
 

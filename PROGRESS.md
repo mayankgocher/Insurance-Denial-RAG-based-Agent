@@ -741,6 +741,7 @@ Review follow-up: the free text "received after the filing deadline" mapped to C
   - Loads the claims (claim ids, or a random sample of stored denials with a fixed seed). Paid claims are skipped and listed; unknown ids → 404.
   - Gets a §9 estimate per claim. As in the single-claim analysis, the claim is left out of its own cohort.
   - Runs the triage, then the summary. `outcome_json` is the API/UI shape: summary, elbow curve, ranked clusters with their claims, usage.
+  - Each cluster has a `payer_breakdown` (per payer: claims, share, expected recovery; most claims first). Because clusters follow denial type and cost, this is where the payer detail is shown (decision below).
 - `app/batch/summary.py` — the manager summary.
   - **One LLM call per batch** (§11), not one per claim.
   - Input: cluster labels and the numbers code computed. No claim ids or identifiers.
@@ -789,11 +790,13 @@ Review follow-up: the free text "received after the filing deadline" mapped to C
   - Without the LLM, the same batch took 1.3 s in an earlier smoke run (console only, not logged).
 
 ### Not done / open questions
-1. **The clusters group by denial code and cost, not by payer.**
-   - With these weights, a one-hot payer difference is 2√2 ≈ 2.8 apart and a CARC difference 3√2 ≈ 4.2. The amount (a standard-scaled log, with procedures around $30k and visits around $200) separates the claims into two cost bands by itself.
-   - With at most 10 clusters for about 10 CARCs × 4 payers, payers end up mixed. Smaller CARCs (4, 97, 27) are absorbed into bigger clusters (cluster 3).
-   - The ranking is still correct: it is a sum over each cluster's claims. But "work this group together" is less specific than a payer + code group.
-   - Changing the weights or the k range would change §11, so I have not done it; it needs your decision.
+1. **Decided: keep §11 as it is (weights and k range unchanged).**
+   - Clusters group by denial code and cost, not by payer (live run above).
+     - With these weights, a payer difference is 2√2 ≈ 2.8 apart and a CARC difference 3√2 ≈ 4.2.
+     - The amount alone (standard-scaled log; procedures around $30k, visits around $200) splits the claims into two cost bands.
+     - With at most 10 clusters for about 10 CARCs × 4 payers, payers are mixed, and small CARCs (4, 97, 27) are absorbed into bigger clusters (cluster 3).
+   - Your reason for keeping it: grouping by denial type and cost matches how a billing team works denials.
+   - Payer detail is given per cluster as a payer breakdown in the triage API response (`payer_breakdown`; test `test_batch_triage_sample_ranked_with_one_llm_call`, `logs/stage-6-tests.txt` l.21).
 2. Deadline urgency is not part of the ranking (§11, planned add-on). The API response says so (`out_of_scope`).
 3. `/batch/triage` takes stored claim ids only. Uploading raw claims for a batch is left for the stage 7 page (it can send ids, or `sample`).
 4. Earlier open items are unchanged: stage 4 demo limitations, and no API authentication.

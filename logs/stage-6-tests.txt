@@ -342,4 +342,4 @@ tests/test_tables.py::test_templates_render_without_placeholders_or_payer_names 
 tests/test_tables.py::test_necessity_query_text PASSED                   [ 99%]
 tests/test_tables.py::test_settings_defaults_and_env_override PASSED     [100%]
 
-================ 333 passed, 1 deselected in 65.93s (0:01:05) =================
+===================== 333 passed, 1 deselected in 37.28s ======================

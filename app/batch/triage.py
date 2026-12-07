@@ -24,6 +24,11 @@ Euclidean distance, so it then treated Aetna as "closer" to BCBS than to
 UHC, an ordering that means nothing. With one-hot columns every pair of
 different payers is the same distance apart (sqrt(2) x weight), and so is
 every pair of different codes.
+
+The weights put the denial code first, so clusters follow denial type and
+cost rather than payer (stage 6 live run: logs/stage-6-triage.txt). That is
+kept on purpose: a billing team works denials by type. Payer detail is
+given per cluster as a payer breakdown (service.payer_breakdown).
 """
 
 from __future__ import annotations
