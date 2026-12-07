@@ -596,7 +596,7 @@ Review follow-up: the free text "received after the filing deadline" mapped to C
 | §10.4 "search the codes collection" is now hybrid (dense + BM25, RRF), not dense only. CLAUDE.md not edited, as requested. | Review follow-up 2 | `logs/stage-4-free-text-fix.txt` |
 
 ### Test results
-- **307 passed, 1 deselected (live), 0 failed.** Full output: `logs/stage-4-free-text-fix-tests.txt`. The new test is at l.241; the summary is at l.317.
+- **307 passed, 1 deselected (live), 0 failed.** Full output: `logs/stage-4-free-text-fix-tests.txt`. The new test is at l.241; the summary is at l.319.
 - Three free-text cases, real model (`logs/stage-4-free-text-fix.txt`; the key is not present in the log):
 
   | Text | Expected | Rank, dense only → hybrid | Chosen before | Chosen now |
