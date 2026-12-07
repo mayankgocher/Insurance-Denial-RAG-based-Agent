@@ -33,7 +33,7 @@ from app.llm.grounding import quote_in_chunk, strip_invalid_citations, value_in_
 from app.llm.redact import MEMBER_ID, PATIENT_NAME, PROVIDER_NPI, RedactionError, Redactor
 from app.llm.structured import ask_json
 from app.retrieval.search import RetrievalRequest
-from tests.llm_fixtures import (AETNA_KNEE, CIGNA_TOTAL_KNEE, ROW, aetna_knee_retrieval, cigna_knee_request,
+from tests.llm_fixtures import (AETNA_KNEE, CIGNA_TOTAL_KNEE, CMS_FILING, ROW, aetna_knee_retrieval, cigna_knee_request,
                                 cigna_knee_retrieval, fake_llm, filing_retrieval, necessity_reply, retrieval, value)
 
 REDACTOR = Redactor.from_row(ROW)
@@ -333,6 +333,26 @@ def test_quote_matching_ignores_whitespace_case_and_typographic_quotes():
 
 
 # ── procedure match ─────────────────────────────────────────────────────
+
+
+# Quotes shortened with "..." (stage 5 review): each piece verbatim, in order, >= MIN_QUOTE_WORDS words,
+# and the number inside one piece. Text from the CMS chapter 1 wording (CMS_FILING).
+def test_gapped_quote_is_accepted():
+    quote = "Claims must be filed ... no later than 12 months, or 1 calendar year"
+    assert quote_in_chunk(quote, CMS_FILING) and value_in_quote(12, quote)
+    assert quote_in_chunk("Claims must be filed … no later than 12 months", CMS_FILING)   # the "…" character too
+
+
+def test_gapped_quote_with_pieces_out_of_order_is_rejected():
+    assert not quote_in_chunk("no later than 12 months ... Claims must be filed", CMS_FILING)
+
+
+def test_gapped_quote_with_a_too_short_piece_is_rejected():
+    assert not quote_in_chunk("Claims must be filed ... 12 months", CMS_FILING)           # "12 months" is 2 words
+
+
+def test_value_must_sit_inside_one_piece():
+    assert not value_in_quote(12, "Claims must be filed ... with the appropriate Medicare")     # no piece has it
 
 def test_partial_knee_section_is_ignored_for_a_total_knee_claim():
     llm, client = fake_llm(necessity_reply(value(3, "months", "for at least three (3) months' duration", sid="S2"),

@@ -1,0 +1,34 @@
+Stage 5 evaluation: full pipeline with the real models; LLM openai/gpt-oss-120b (key from .env, not shown)
+Models loaded in 21.3 s
+
+==============================================================================================================
+A. EXAMPLE CASES (10)
+==============================================================================================================
+OK   aetna_gap_necessity          CARC 50   medical_necessity    got valid_denial          expected valid_denial           15.5s 2 calls   7528 tok | stage1 ok; stage2 ok; letter -
+OK   cigna_gap_necessity          CARC 50   medical_necessity    got probable_payer_error  expected probable_payer_error   34.5s 4 calls  16038 tok | stage1 ok; stage2 ok; letter yes
+OK   auth_on_claim_denied         CARC 197  prior_auth           got probable_payer_error  expected probable_payer_error    7.0s 2 calls   2355 tok | stage1 not_needed; stage2 ok; letter yes
+OK   uhc_necessity                CARC 50   medical_necessity    got needs_human_review    expected needs_human_review      6.0s 2 calls   5866 tok | stage1 ok; stage2 ok; letter -
+OK   medicare_late_filing         CARC 29   timely_filing        got valid_denial          expected valid_denial            8.2s 2 calls   4395 tok | stage1 ok; stage2 ok; letter -
+OK   cigna_on_time_late_filing    CARC 29   timely_filing        got probable_payer_error  expected probable_payer_error   15.0s 4 calls   6609 tok | stage1 ok; stage2 ok; letter -
+OK   exact_duplicate              CARC 18   duplicate            got valid_denial          expected valid_denial            7.6s 1 calls   1449 tok | stage1 not_needed; stage2 ok; letter -
+OK   duplicate_no_prior           CARC 18   duplicate            got probable_payer_error  expected probable_payer_error   16.8s 2 calls   2510 tok | stage1 not_needed; stage2 ok; letter yes
+OK   missing_field                CARC 16   missing_information  got valid_denial          expected valid_denial            7.2s 1 calls   2087 tok | stage1 not_needed; stage2 ok; letter -
+OK   plan_exclusion               CARC 204  non_covered          got needs_human_review    expected needs_human_review      3.8s 1 calls   2184 tok | stage1 not_needed; stage2 ok; letter -
+
+==============================================================================================================
+SUMMARY EXAMPLES (10 claims)
+==============================================================================================================
+category                 n  agree   confusion (expected -> got: count)
+duplicate                2   2/2    -
+medical_necessity        3   3/3    -
+missing_information      1   1/1    -
+non_covered              1   1/1    -
+prior_auth               1   1/1    -
+timely_filing            2   2/2    -
+TOTAL                   10  10/10   (100%)
+
+latency per claim (s): mean 12.2, median 7.9, p90 16.8, max 34.5
+mean seconds by step (claims where the step ran): facts 0.0 (n=10), retrieval 3.4 (n=10), extraction 1.0 (n=10), statistics 0.1 (n=10), explanation 5.0 (n=10), appeal_letter 6.9 (n=4)
+tokens: 51021 total (prompt 38024, completion 12997); mean 5102 per claim; LLM calls 21; failed calls 0; explanation fallbacks 0; letters 3
+
+API key check: the key is not present in this log.

@@ -20,6 +20,7 @@ Rules:
 - If the passages do not state a value, return null for it. Never guess or fill in a typical value.
 - Report each number exactly as the text states it, with the unit the text uses (for example 3 and "months"). Do NOT convert units and do NOT do arithmetic.
 - Every value must have "quote": a short verbatim excerpt (about 5 to 40 words, copied character for character) from ONE passage that states the value, and "source_id": the id of that passage, e.g. "S2". The quote must contain the number.
+- Copy the quote as one contiguous piece of the passage. Do not shorten it with "..." or leave words out.
 - Reply with one JSON object only."""
 
 FILING_USER = """Task: find the timely filing limit, i.e. how long after the date of service the provider has to submit an original claim to {payer_name}.

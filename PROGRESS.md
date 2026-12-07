@@ -655,6 +655,7 @@ Review follow-up: the free text "received after the filing deadline" mapped to C
 | `/analysis/free-text` maps the text to a CARC, then builds a claim (`patient_id`, default "new") with that code and analyses it. A "none" mapping returns no analysis, with a note. | §12 lists only the inputs (payer, CPT, free text); this is the simplest way to reach a full analysis | `test_free_text_maps_to_a_candidate_then_analyses` |
 | `/analysis/appeal-letter` re-runs the whole analysis with `letter_on_request=True` (no cache of earlier analyses) | Simplest; the letter needs the analysis's facts, rules and passages | `test_needs_human_review_plan_exclusion_letter_only_on_request` |
 | Without an LLM key the API still starts (`UnavailableClient`) | The deterministic verdicts need no LLM; the LLM steps already have fallbacks | `GET /health` reports `"llm": "unavailable"` |
+| A Stage-1 quote may contain "..." (or "…"): it is accepted if every piece appears verbatim in the cited chunk, in order, each piece has at least `MIN_QUOTE_WORDS` (3) words, and the number sits inside one piece. The extraction prompt also asks for one contiguous quote without "...". (Your decision (a)+(b).) | The model sometimes shortened a correct quote with a middle "...", so a correct value was rejected and two claims were sent to review | `logs/stage-5-eval.txt` l.11–15, l.61–67; tests `logs/stage-5-quote-fix-tests.txt` l.148–151; examples rerun `logs/stage-5-quote-fix-examples.txt` l.11 |
 
 ### Test results
 - **317 passed, 1 deselected (live), 0 failed.** Full output: `logs/stage-5-tests.txt`. The new API tests are at l.11–20; the summary is at l.329.
@@ -692,11 +693,35 @@ Review follow-up: the free text "received after the filing deadline" mapped to C
 2. `SYN-26-003841`, Aetna lumbar MRI, CARC 50 (l.61–67): expected valid_denial (2 weeks of care against 6), got needs_human_review.
    - Same cause: "Persistent back or neck pain with radiculopathy ... and no improvement after 6 weeks of conservative therapy".
 
+### Quote fix (after the stage 5 run; your decision (a)+(b))
+- `app/llm/grounding.py`:
+  - `quote_in_chunk` splits a quote on "..." (NFKC turns "…" into "...");
+  - every piece must appear verbatim in the chunk, in order, and have at least 3 words;
+  - `value_in_quote` requires the number inside a single piece.
+- `app/llm/prompts.py`: one extraction-prompt line asking for one contiguous quote, without "...".
+- `tests/test_llm.py`, 4 new tests:
+  - a gapped quote is accepted (with "..." and with "…");
+  - pieces out of order → rejected;
+  - a piece of 2 words → rejected;
+  - a number split across pieces does not count.
+- `scripts/eval_pipeline.py`: `--examples-only` (skips part B), for the rerun.
+- **Tests: 321 passed, 1 deselected (live), 0 failed.** `logs/stage-5-quote-fix-tests.txt`; the new tests at l.148–151, the summary at l.333.
+- **Live example rerun: 10 of 10 verdicts match** (`logs/stage-5-quote-fix-examples.txt` l.7–16, summary l.18–32; key check l.34).
+  - `medicare_late_filing` is now valid_denial (l.11).
+  - The prompt line alone may explain the fix in this run, so this run does not show which of (a) and (b) did it. Only the unit tests exercise (a) directly.
+  - The random sample (part B) was not rerun. `SYN-26-003841`'s miss had the same cause, but it was not checked live.
+- **One letter missing in this run.** `cigna_on_time_late_filing` (l.12): the verdict is right (probable_payer_error), but no letter.
+  - The model's letter failed the letter checks twice (4 LLM calls).
+  - The run does not record which check failed: `draft_appeal` returns None without its errors.
+  - The same case was run twice more and produced a letter both times (`logs/stage-5-quote-fix-letter-diag.txt`). So this is variation at the letter's temperature 0.3, not the quote change.
+  - The API shows the note "The model did not produce a valid letter after one retry."
+- Examples latency: mean 12.2 s (was 5.7 s), max 34.5 s (`cigna_gap_necessity`).
+  - The step means show the time is in the LLM steps: explanation 5.0 s, letter 6.9 s.
+  - So the cause is probably slower Groq responses in this run.
+  - Retrieval took 3.4 s against 1.6 s earlier. This was not investigated.
+
 ### Not done / open questions
-1. **Needs your decision: quotes with "..." in the middle.**
-   - Option (a): accept a quote whose "..."-separated parts each occur in the cited chunk, in order, each at least 3 words, with the value inside one part. This is a small change in `grounding.quote_in_chunk`, but it loosens the main guard against invented thresholds, so I have not made it.
-   - Option (b): add "do not shorten the quote with ..." to the extraction prompt. Cheaper, but not enforced.
-   - Option (c): leave it. It abstains safely.
+1. ~~Quotes with "..." in the middle~~: decided (a)+(b); see "Quote fix" above and the deviations table.
 2. Known demo limitations from stage 4 are unchanged: the PT `not_required` guard, `line_of_business` filtering, and the free-text filing case (29 not among the candidates).
 3. The API has no authentication and no request limits (demo only). `/claims` returns patient names and IDs from the synthetic data.
 4. Batch triage (`/batch/triage`) is stage 6.

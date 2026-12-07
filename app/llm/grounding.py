@@ -6,7 +6,9 @@ These are the main guard against invented values and invented citations:
 - `quote_in_chunk`: an extracted value comes with a verbatim quote and a
   source id; the quote must really occur in that chunk. Comparison is after
   normalising whitespace, case, curly quotes and dashes (PDF text extraction
-  and the model both vary those), nothing more: no fuzzy matching.
+  and the model both vary those), nothing more: no fuzzy matching. A quote
+  shortened with "..." is checked piece by piece (each piece verbatim, in
+  order, at least MIN_QUOTE_WORDS words).
 - `value_in_quote`: the quote must also contain the number it is supposed
   to support ("three (3) months" supports 3; "at least half" supports 0.5).
   A correct quote next to a different number is still rejected.
@@ -45,11 +47,38 @@ def normalise(text: str) -> str:
     return " ".join(text.lower().split())
 
 
+def quote_pieces(quote: str) -> List[str]:
+    """
+    The quote split at "..." (normalise() turns "…" into "..."), each piece
+    trimmed of surrounding punctuation; empty pieces (a leading or trailing
+    "...") dropped. A contiguous quote is one piece.
+    """
+    pieces = (piece.strip(" .,;:\"'") for piece in normalise(quote).split("..."))
+    return [piece for piece in pieces if piece]
+
+
 def quote_in_chunk(quote: str, chunk_text: str) -> bool:
-    q = normalise(quote).strip(" .,;:\"'…")
-    if q.endswith("..."):
-        q = q[:-3].strip()
-    return len(q.split()) >= MIN_QUOTE_WORDS and q in normalise(chunk_text)
+    """
+    Every piece of the quote occurs verbatim in the chunk, in order, and has
+    at least MIN_QUOTE_WORDS words.
+
+    Pieces (a quote shortened with "...") are accepted since stage 5: the
+    model sometimes writes "must be filed ... no later than 12 months", and a
+    correct value was rejected for it (logs/stage-5-eval.txt l.11-15, l.61-67).
+    Each piece is still checked word for word, so only the omission is new.
+    """
+    pieces = quote_pieces(quote)
+    if not pieces:
+        return False
+    text, start = normalise(chunk_text), 0
+    for piece in pieces:
+        if len(piece.split()) < MIN_QUOTE_WORDS:
+            return False
+        found = text.find(piece, start)
+        if found < 0:
+            return False
+        start = found + len(piece)
+    return True
 
 
 def numbers_in(text: str) -> Set[float]:
@@ -63,7 +92,8 @@ def numbers_in(text: str) -> Set[float]:
 
 
 def value_in_quote(value: float, quote: str) -> bool:
-    return any(abs(value - n) < 1e-9 for n in numbers_in(quote))
+    """The number occurs inside one piece of the quote (not assembled across a "...")."""
+    return any(abs(value - n) < 1e-9 for piece in quote_pieces(quote) for n in numbers_in(piece))
 
 
 def chunk_index(retrieval: RetrievalResult) -> Dict[str, Candidate]:

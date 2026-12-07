@@ -9,6 +9,7 @@ reporting verdict agreement with ground truth per category, latency and
 token usage, and every disagreement with its reason.
 
     python -m scripts.eval_pipeline --out logs/stage-5-eval.txt
+    python -m scripts.eval_pipeline --examples-only --out logs/stage-5-quote-fix-examples.txt
 
 EVALUATION ONLY: ground truth (data/synthetic_claims.json, and the expected
 verdicts in data/examples.json) is read here to score results, never passed
@@ -73,7 +74,11 @@ async def run(args, emit) -> None:
                 results["examples"].append(record(emit, ex["id"], ex["carc"], a, ex.get("expected_verdict"),
                                                   category=a.verdict.category.value))
 
-            emit(f"\n{RULE}\nB. RANDOM SAMPLE: {SAMPLE_SIZE} of {len(denied)} generated denials (seed {SAMPLE_SEED})\n{RULE}")
+            if args.examples_only:
+                sample = []
+            else:
+                emit(f"\n{RULE}\nB. RANDOM SAMPLE: {SAMPLE_SIZE} of {len(denied)} generated denials "
+                     f"(seed {SAMPLE_SEED})\n{RULE}")
             for rec in sample:
                 gt = rec["ground_truth"]
                 claim = await queries.get_claim(session, rec["edi_835"]["claim"]["pc_ClaimID"])
@@ -84,7 +89,8 @@ async def run(args, emit) -> None:
         await engine.dispose()
 
     for part, rows in results.items():
-        summary(emit, part, rows)
+        if rows:
+            summary(emit, part, rows)
 
 
 def record(emit, name, carc, a, expected, *, category, scenario=None) -> dict:
@@ -146,6 +152,7 @@ def main() -> None:
     parser.add_argument("--out", default="logs/stage-5-eval.txt")
     parser.add_argument("--data", default="data/synthetic_claims.json")
     parser.add_argument("--examples", default="data/examples.json")
+    parser.add_argument("--examples-only", action="store_true", help="skip the random sample (part B)")
     args = parser.parse_args()
     out = Path(args.out)
     with out.open("w", encoding="utf-8") as fh:
