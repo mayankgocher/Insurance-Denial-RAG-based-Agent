@@ -800,3 +800,92 @@ Review follow-up: the free text "received after the filing deadline" mapped to C
 2. Deadline urgency is not part of the ranking (§11, planned add-on). The API response says so (`out_of_scope`).
 3. `/batch/triage` takes stored claim ids only. Uploading raw claims for a batch is left for the stage 7 page (it can send ids, or `sample`).
 4. Earlier open items are unchanged: stage 4 demo limitations, and no API authentication.
+
+## Stage 7 — frontend
+### Built
+- `frontend/streamlit_app.py` — entry point: `streamlit run frontend/streamlit_app.py`, with the API running (`uvicorn app.api.main:app --port 8000`). Three pages via `st.navigation`.
+- `frontend/api_client.py` — the frontend's only route to the backend: `httpx` GET/POST to `API_BASE_URL` (from `.env`). API errors become a readable `ApiError`.
+- `frontend/claim_page.py` — page 1, analyse one denial.
+  - **Denial code mode:**
+    - An examples dropdown fills the form from `GET /examples`.
+    - Patient dropdown (existing patients labelled `MBR… · payer · history`, plus "New patient"); payer, locked to the patient's payer for existing patients.
+    - Procedure code, grouped by family as in §6.4.
+    - Denial code: the 10 codes in the data with plain labels, plus "Other code…", a searchable box over the full CARC list.
+    - Extras per code, pre-filled: 29 → service date, received date, delay reason; 197 → auth number on claim; 16 → RARC and whether the field is empty; 18 → replacement claim; 50 → none.
+    - A Randomize button.
+  - **CARC 29 pre-fill:** service 2025-08-01, received 400 days later. That is past every filing limit the corpus states (Cigna 90 days, Medicare 12 months). The caption says Aetna and UHC state no limit, so those analyses abstain.
+  - **Stored claims:** an example that is a stored claim is sent as `POST /analysis/claim` while its fields are unchanged; changing a field builds a new claim (`/analysis/build`).
+  - **Free-text mode:** patient, payer, CPT and the payer's wording → `/analysis/free-text`. Shows the chosen code, the 5 candidates and the model's reason, then the analysis.
+  - **Progress:** a status box lists the 8 pipeline steps while the request runs, then shows the measured time per step.
+  - **Result:**
+    - a coloured verdict badge (green probable payer error, red valid denial, amber needs review) with the code's reason line and the caveats;
+    - a claim summary, with the build notes in an expander;
+    - the explanation, with [S#]/[C#] highlighted; each cited source is a popover showing the passage text, section, page and rerank score;
+    - the other retrieved passages, in an expander;
+    - recommended actions;
+    - recovery statistics as a percentage with "k of n", the level, and a small-sample badge;
+    - the claim facts table;
+    - the extracted rules, each with its value, accepted or rejected status, reason and quote;
+    - the appeal letter in a text box with a download button. For needs_human_review the letter is not drafted automatically; a button requests it (`/analysis/appeal-letter`, "verify before sending").
+- `frontend/batch_page.py` — page 2, batch triage.
+  - Inputs: sample size (default 100) and seed (default 2026). Calls `POST /batch/triage`.
+  - Shows totals, the manager summary (with its number check) and the ranked cluster table (label, claims, billed, expected recovery, payers, CARC purity).
+  - Each cluster expands into its payer breakdown and top 10 claims. "Analyze" opens a chosen claim on page 1.
+  - The elbow chart (Altair) marks the chosen k.
+- `frontend/about_page.py` — page 3: what the system does, the deterministic-core table, the pipeline, and the known limitations (from this file, plus two found in this stage, below).
+- `scripts/frontend_smoke.py` — replays against the running API the requests the pages sent during the manual check. Output: `logs/stage-7-api-responses.txt` (readable) and `.json` (full responses).
+- `tests/test_frontend.py` — 4 offline tests with Streamlit's `AppTest` and a fake API client:
+  - the CARC 29 build: 400-day pre-fill, red badge, citation marked, "2 of 17";
+  - a stored example sent by id, then the letter button for a review case;
+  - batch: summary, table with the payer breakdown, metrics;
+  - About.
+- `requirements.txt` — `altair` listed explicitly (it was already installed as a Streamlit dependency).
+
+### Deviations from CLAUDE.md
+| What changed | Why | Evidence |
+|---|---|---|
+| The spinner lists the 8 steps and then shows measured times per step; it does not show live progress per step | The API answers in one response; showing steps as "done" before they are would be invented progress | `frontend/claim_page.py` `run()` |
+| The CARC 29 received date is pre-filled at service + 400 days, the same for every payer | Past both stated limits (90 days, 12 months) without the UI holding policy values; the analysis still reads the limit from the documents | browser check (below); `logs/stage-7-api-responses.txt` l.15–26 |
+| Dropdown labels read the static lookup tables in `app/core` (procedures, CARC list, payer names) instead of an API endpoint | They are fixed code lists, not analysis. A `/codes` endpoint would only copy them. Every analysis still goes through the API. | `frontend/claim_page.py` imports |
+| Entry file is `frontend/streamlit_app.py`, not `app.py` | Streamlit puts the script's folder on `sys.path`, so a file named `app.py` shadowed the backend package `app` (first launch: "No module named 'app.core'") | first launch, browser pane |
+| Batch upload of a claims file is not built; the page uses the sample (size and seed) the stage 7 request specified | Not in the stage 7 page list; `/batch/triage` also accepts claim ids for later | — |
+
+### Test results
+- **337 passed, 1 deselected (live), 0 failed.** Full output: `logs/stage-7-tests.txt`. The frontend tests are at l.121–124; the summary is at the last line.
+
+### Manual check (API and app run together; browser pane, 2026-12-07)
+Every case was clicked through in the browser. `logs/stage-7-api-responses.txt` replays the same requests afterwards. The LLM text differs between runs; the verdicts, facts and statistics are code and match.
+
+| Page / case | Request | Result |
+|---|---|---|
+| 1 · example "Cigna knee/hip" (build) | `/analysis/build` | **probable_payer_error** (green); rule "3 months → 13 weeks" with its quote; "3 of 11, small sample"; letter drafted, citing S2 and S4 (l.4–14). The S2 popover showed the passage text, page 15, rerank score 4.35. |
+| 1 · new Medicare patient, CARC 29, pre-filled dates | `/analysis/build` | **valid_denial** (red): "filed 400 days after service; limit 365 days"; COB caveat shown; no letter (l.15–26) |
+| 1 · example "UHC medical necessity" (stored claim) | `/analysis/claim` | **needs_human_review** (amber); no letter, button offered (l.27–37) |
+| 1 · "Draft an appeal letter anyway" | `/analysis/appeal-letter` | Letter with the "VERIFY BEFORE SENDING" banner; name and member ID filled back in by code (l.38–48) |
+| 1 · free text, prior-approval wording | `/analysis/free-text` | Mapped to **none**: candidates 297, 291, 298, 280, 292, no prior-auth code. The page shows the mapping and "needs human review" (l.49–54). See open questions. |
+| 1 · free text, duplicate wording (stage 4 case) | `/analysis/free-text` | Mapped to **18** → probable_payer_error, letter drafted (l.55–66) |
+| 2 · batch, 100, seed 2026 | `/batch/triage` | 5 clusters, $181,075 expected, the same as stage 6; elbow chart with k = 5 marked; payer breakdown and top claims per cluster (l.67–78) |
+| 2 → 1 · "Analyze" on SYN-26-005606 from cluster #1 | `/analysis/claim` | Opened on page 1: valid_denial, no auth number (l.79–89) |
+| 3 · About | — | Rendered |
+
+Fixed during the check:
+- the "↑" arrow on the recovery-rate metric (it suggested a trend);
+- the cut-off small-sample badge and dollar metrics;
+- a clipped elbow chart: the chart and table are now full width, stacked;
+- inconsistent rounding: the purity shown as 12% here and 13% in the summary; now half-up everywhere;
+- deprecated `use_container_width` (the server log warned).
+
+The API key is not present in any file in `logs/`.
+
+### Not done / open questions
+1. **Free-text mapping can return "none" for a clear prior-auth wording** ("…without obtaining the required approval from the plan in advance").
+   - The word "plan" pulls in five "Claim received by the medical plan…" codes, so 197 is not among the candidates (l.52).
+   - This is the stage 4 codes-retrieval limitation (common words crowd out the right code), now seen on a second wording.
+   - The model correctly answered "none" rather than forcing a code. Left for the retrieval eval set; listed on the About page.
+2. **The explanation can describe a received number wrongly.**
+   - In the browser, the explanation for SYN-26-005606 called the 44% recovery rate "44% … denied for the same reason". The statistics panel showed it correctly.
+   - The number check only tests where a number came from, not what it is said to mean.
+   - In the replay, the Medicare explanation computed "exceeds that by 35 days" itself, against the prompt; code flagged it (`unsupported numbers ['35']`, l.22).
+   - Listed on the About page. A fix would be a prompt or check change in stage 4 code.
+3. `.claude/launch.json` (the run configuration used for the check) is not committed: it is tooling for this environment, not part of the project.
+4. Earlier open items are unchanged: stage 4 demo limitations, untuned retrieval thresholds, no API authentication.

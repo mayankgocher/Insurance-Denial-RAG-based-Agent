@@ -1,0 +1,2407 @@
+[
+ {
+  "case": "Page 1 · example 'Cigna knee/hip' (build spec)",
+  "endpoint": "/analysis/build",
+  "request": {
+   "patient_id": "MBR100000078",
+   "payer": "CIGNA",
+   "cpt": "27447",
+   "carc": "50"
+  },
+  "response": {
+   "claim": {
+    "claim_id": "BLD-1F86409A4C",
+    "payer": "CIGNA",
+    "insurance_type": "Commercial",
+    "cpt": "27447",
+    "procedure": "total knee replacement (knee arthroplasty)",
+    "diagnosis": "M17.12",
+    "carc": "50",
+    "carc_description": "These are non-covered services because this is not deemed a 'medical necessity' by the payer.",
+    "rarcs": [],
+    "amount": 35435.39,
+    "service_from": "2026-02-24",
+    "received_date": "2026-04-03",
+    "subscriber_id": "MBR100000078"
+   },
+   "category": "medical_necessity",
+   "verdict": {
+    "verdict": "probable_payer_error",
+    "reason": "13 weeks of conservative care, 5 weeks of formal PT; policy requires at least 13 weeks of conservative care (Cigna CMM-311: Knee Replacement/Arthroplasty - V1.0.2026 - Effective 08/04/2026, S2)",
+    "line": "probable_payer_error — 13 weeks of conservative care, 5 weeks of formal PT; policy requires at least 13 weeks of conservative care (Cigna CMM-311: Knee Replacement/Arthroplasty - V1.0.2026 - Effective 08/04/2026, S2)",
+    "actions": [
+     "Appeal with the treatment history and the policy criteria."
+    ],
+    "caveats": []
+   },
+   "facts": {
+    "cpt": "27447",
+    "procedure_family": "knee_replacement",
+    "procedure_date": "2026-02-24",
+    "visit_count": 12,
+    "first_visit": "2025-11-25",
+    "conservative_weeks": 13,
+    "formal_pt_weeks": 5,
+    "visit_claim_ids": [
+     "SYN-26-001094",
+     "SYN-26-001098",
+     "SYN-26-001099",
+     "SYN-26-001100",
+     "SYN-26-001101",
+     "SYN-26-001102",
+     "SYN-26-001095",
+     "SYN-26-001105",
+     "SYN-26-001103",
+     "SYN-26-001104",
+     "SYN-26-001096",
+     "SYN-26-001097"
+    ],
+    "category": "medical_necessity",
+    "needs": [
+     "min_weeks",
+     "min_formal_pt_weeks"
+    ]
+   },
+   "rules": {
+    "status": "ok",
+    "pt_status": "not_required",
+    "summary": "Total knee replacement for osteoarthritis requires at least three months of failed provider‑directed non‑surgical management. No separate minimum duration for formal physical therapy is specified.",
+    "values": [
+     {
+      "name": "min_conservative",
+      "value": 3.0,
+      "unit": "months",
+      "quote": "Failure of provider-directed non-surgical management for at least three (3) months' duration",
+      "source_id": "S2",
+      "accepted": true,
+      "converted": 13,
+      "reason": "3 months = 13 weeks"
+     }
+    ],
+    "applied": {
+     "coverage_found": true,
+     "filing_limit_days": null,
+     "min_weeks": 13,
+     "min_formal_pt_weeks": null,
+     "pt_rule_known": true,
+     "source": "Cigna CMM-311: Knee Replacement/Arthroplasty - V1.0.2026 - Effective 08/04/2026, S2"
+    },
+    "errors": []
+   },
+   "statistics": {
+    "label": "27% (3 of 11 similar claims; same payer and denial code), small sample",
+    "level": "payer+carc",
+    "recovered": 3,
+    "finished": 11,
+    "percent": 27,
+    "small_sample": true,
+    "levels_tried": [
+     [
+      "payer+carc+cpt",
+      2
+     ],
+     [
+      "payer+carc",
+      11
+     ]
+    ]
+   },
+   "explanation": {
+    "text": "**Reason for denial**: The claim was denied under CARC 50 as a non‑covered service because the payer did not consider the procedure medically necessary [C1]. The policy for total knee replacement due to osteoarthritis requires at least three months (≈13 weeks) of failed provider‑directed non‑surgical management and does not set a separate minimum for formal physical therapy [S2]. The claim shows exactly 13 weeks of conservative care and 5 weeks of formal PT, satisfying the conservative‑care threshold and meeting the “no formal PT required” condition. Because the documented treatment history aligns with the policy, the denial appears to be a payer error.",
+    "status": "ok",
+    "removed_citations": [],
+    "unsupported_numbers": []
+   },
+   "recommended_actions": [
+    "Appeal with the treatment history and the policy criteria.",
+    "Submit an appeal that includes the treatment history, the policy criteria from S2, and the denial notice [C1].",
+    "Attach all relevant medical records and operative reports supporting medical necessity.",
+    "Call Cigna Customer Service to attempt a quick resolution before filing the formal appeal, as suggested in the appeal process [S5]."
+   ],
+   "sources": [
+    {
+     "id": "C1",
+     "kind": "code_list",
+     "title": "CARC/RARC code list",
+     "section": null,
+     "page": null,
+     "text": "CARC 50: These are non-covered services because this is not deemed a 'medical necessity' by the payer."
+    },
+    {
+     "id": "S1",
+     "kind": "passage",
+     "label": "CLINICAL CRITERIA (Cigna CMM-311: Knee Replacement/Arthroplasty - V1.0.2026 - Effective 08/04/2026)",
+     "title": "Cigna CMM-311: Knee Replacement/Arthroplasty - V1.0.2026 - Effective 08/04/2026",
+     "section": "Total Knee Replacement",
+     "page": 14,
+     "source_file": "cigna__coverage__knee.pdf",
+     "chunk_id": "cigna__coverage__knee#0013",
+     "rerank_score": 5.36,
+     "text": "Cigna CMM-311: Knee Replacement/Arthroplasty - V1.0.2026 - Effective 08/04/2026 > Total Knee Replacement\n\nGuideline Page\nTotal Knee Replacement Indications > CMM.JT.IN.311\nv1.0.2026\nTotal knee replacement is considered medically necessary for ANY of the following conditions when ALL of the associated criteria have been met:\nTotal Knee Replacement Indications > CMM.JT.IN.311 > Fracture of Distal Femur\n• Imaging shows a fracture of the distal femur (trochlea, condyles). • Conservative management or surgical fixation is not considered a reasonable option."
+    },
+    {
+     "id": "S2",
+     "kind": "passage",
+     "label": "CLINICAL CRITERIA (Cigna CMM-311: Knee Replacement/Arthroplasty - V1.0.2026 - Effective 08/04/2026)",
+     "title": "Cigna CMM-311: Knee Replacement/Arthroplasty - V1.0.2026 - Effective 08/04/2026",
+     "section": "Total Knee Replacement > Total Knee Replacement Indications > CMM.JT.IN.311 > Osteoarthritis (OA) or Avascular Necrosis (AVN)",
+     "page": 15,
+     "source_file": "cigna__coverage__knee.pdf",
+     "chunk_id": "cigna__coverage__knee#0014",
+     "rerank_score": 4.35,
+     "text": "Cigna CMM-311: Knee Replacement/Arthroplasty - V1.0.2026 - Effective 08/04/2026 > Total Knee Replacement Indications > CMM.JT.IN.311 > Osteoarthritis (OA) or Avascular Necrosis (AVN)\n\n• Imaging or arthroscopic findings show EITHER of the following: ◦ severe unicompartmental (medial, lateral, or patellofemoral), bicompartmental, or tricompartmental osteoarthritis as evidenced by ANY of the following: ▪ Kellgren-Lawrence Grade III or IV radiographic findings ▪ Outerbridge Classification Grade IV arthroscopic findings AND not a candidate for joint sparing procedure ▪ Modified Outerbridge Classification Grade IV MRI findings AND not a candidate for joint sparing procedure ◦ avascular necrosis of the femoral condyles and/or proximal tibia • Symptoms include BOTH of the following: ◦ function-limiting pain at short distances (e.g., walking less than one-quarter mile, limiting activity to two [2] city blocks, the equivalent to walking the length of a shopping mall) for at least three (3) months duration ◦ loss of knee function which interferes with the ability to carry out age-appropriate activities of daily living and/or demands of employment • Failure of provider-directed non-surgical management for at least three (3) months' duration ◦ Criteria exception: Provider-directed non-surgical management may be inappropriate. The medical record must clearly document why provider-directed non-surgical management is not appropriate. ◦ Note: It is incumbent on the surgeon to preoperatively optimize reasonably modifiable medical and behavioral health comorbidities."
+    },
+    {
+     "id": "S3",
+     "kind": "passage",
+     "label": "CLINICAL CRITERIA (Cigna CMM-311: Knee Replacement/Arthroplasty - V1.0.2026 - Effective 08/04/2026)",
+     "title": "Cigna CMM-311: Knee Replacement/Arthroplasty - V1.0.2026 - Effective 08/04/2026",
+     "section": "Partial Knee Replacement > Partial Knee Replacement Indications > CMM.JT.IN.311 > Patellofemoral Unicompartmental Replacement Following a Total Knee Replacement",
+     "page": 11,
+     "source_file": "cigna__coverage__knee.pdf",
+     "chunk_id": "cigna__coverage__knee#0010",
+     "rerank_score": 4.29,
+     "text": "Cigna CMM-311: Knee Replacement/Arthroplasty - V1.0.2026 - Effective 08/04/2026 > Partial Knee Replacement Indications > CMM.JT.IN.311 > Patellofemoral Unicompartmental Replacement Following a Total Knee Replacement\n\nPatellofemoral unicompartmental replacement is considered medically necessary when ALL of the following criteria have been met:\n• Procedure is performed to manage protracted anterior knee pain and/or mechanical symptoms attributed to the patellofemoral joint following a total knee replacement, during which patellar replacement was NOT performed at the time of the index knee replacement • Physical exam demonstrates BOTH of the following findings: ◦ intact, stable ligaments ◦ knee arc of motion (full extension to full flexion) >90º • Symptoms include BOTH of the following: ◦ function-limiting pain at short distances (e.g., walking less than one-quarter mile, limiting activity to two [2] city blocks, the equivalent to walking the length of a shopping mall) ◦ loss of knee function which interferes with the ability to carry out age-appropriate activities of daily living and/or demands of employment • Failure of provider-directed non-surgical management for at least three (3) months' duration ◦ Criteria exception: Provider-directed non-surgical management may be inappropriate. The medical record must clearly document why provider-directed non-surgical management is not appropriate. ◦ Note: It is incumbent on the surgeon to preoperatively optimize reasonably modifiable medical and behavioral health comorbidities."
+    },
+    {
+     "id": "S4",
+     "kind": "passage",
+     "label": "APPEAL PROCESS (2025 Cigna Healthcare Medicare Advantage Participating Provider Manual; Cigna: Appeals and Disputes Policy and Procedures)",
+     "title": "2025 Cigna Healthcare Medicare Advantage Participating Provider Manual",
+     "section": "IN-NETWORK PROVIDER MANUAL > Provider Claims Dispute Process and Appeals > Provider Claims Dispute Process",
+     "page": 19,
+     "source_file": "cigna__manual.pdf",
+     "chunk_id": "cigna__manual#0048",
+     "rerank_score": 3.24,
+     "text": "2025 Cigna Healthcare Medicare Advantage Participating Provider Manual > IN-NETWORK PROVIDER MANUAL > Provider Claims Dispute Process and Appeals > Provider Claims Dispute Process\n\nAn appeal is a request for Cigna Healthcare to review a previously made decision related to medical necessity, clinical guidelines, or prior authorization and referral requirements. Cigna Healthcare offers participating providers one level of appeal. The following should be considered when requesting an appeal:\n• You must receive a notice of denial or remittance advice before you can submit an appeal. • Do not submit your initial claim in the form of an appeal. • An appeal must be submitted within 65 days of the original decision unless otherwise stated in your provider agreement. • With your appeal request, you must include an explanation of what you are appealing along with the rationale for appealing, a copy of your denial, any medical records that would support the medical necessity for the service, hospital stay, or office visit, and a copy of the insurance verification completed on the date of service. If necessary medical records are not submitted, the request will be returned without action until the medical records are submitted. They must be received within the time frame for which the provider must submit their request for appeal. • Appeals can take up to 60 days for review and determination. • Timely filing requirements are not affected or changed by the appeal process or by the appeal outcome. • If an appeal decision results in approval of payment contingent on the filing of a corrected claim, the time frame is not automatically extended and will remain consistent with the timely filing provision in your Cigna Healthcare agreement. • You may appeal a previous decision not to pay for a service. For example, you may appeal claims denied for no prior authorization or no referral, including a decision to pay for a different level of care. This includes both complete and partial denials. Examples of partial denials include denials of certain levels of care, isolated claim line items not related to claims reconsideration issues, or a decreased quantity of office or therapy visits not related to claims reconsideration issues. • Total and partial denials of payment may be appealed using the same appeal process.\nYour appeal will receive an independent review by a Cigna Healthcare representative not involved with the initial decision."
+    },
+    {
+     "id": "S5",
+     "kind": "passage",
+     "label": "APPEAL PROCESS (2025 Cigna Healthcare Medicare Advantage Participating Provider Manual; Cigna: Appeals and Disputes Policy and Procedures)",
+     "title": "Cigna: Appeals and Disputes Policy and Procedures",
+     "section": "Why Submit an Appeal",
+     "page": null,
+     "source_file": "cigna__manual__appeals.html",
+     "chunk_id": "cigna__manual__appeals#0002",
+     "rerank_score": 1.98,
+     "text": "Cigna: Appeals and Disputes Policy and Procedures > Why Submit an Appeal\n\nThe payment appeal process is different from routine requests for follow-up inquiries on claim processing errors or missing claim information. Most claim issues can be remedied quickly by providing requested information to a claim service center or contacting us.\nBefore beginning the appeals process, please call Cigna Healthcare Customer Service at 1 (800) 882-4462 to try to resolve the issue. Many issues, including denials related to timely filing, incomplete claim submissions, and contract and fee schedule disputes may be quickly resolved through a real-time adjustment by providing requested or additional information.\nIf our Customer Service team cannot adjust the issue during that call, then our appeal process can be initiated through a written request [PDF].2\nThe following services can be appealed:\nScenario | Appeal Path\nPrecertification (authorization) denial (for services not yet rendered) | Customer appeal\nPrecertification (authorization) not obtained – services denied | Health care provider appeal\nClaim reimbursement denial (including mutually exclusive, incidental, or bundling denials, and modifier reimbursements) | Health care provider appeal\nExperimental or investigational procedure denial | Either\nBenefit denials (e.g., exclusion, limitation, administration [e.g., copay, deductible, etc.]) | Customer appeal\nMaximum reimbursable amount | Customer appeal\nInpatient facility denial (e.g., level of care, length of stay, delayed treatment day) | Either\nMedical necessity denial | Either"
+    },
+    {
+     "id": "S6",
+     "kind": "passage",
+     "label": "APPEAL PROCESS (2025 Cigna Healthcare Medicare Advantage Participating Provider Manual; Cigna: Appeals and Disputes Policy and Procedures)",
+     "title": "Cigna: Appeals and Disputes Policy and Procedures",
+     "section": "How to Submit an Appeal",
+     "page": null,
+     "source_file": "cigna__manual__appeals.html",
+     "chunk_id": "cigna__manual__appeals#0004",
+     "rerank_score": 1.23,
+     "text": "Cigna: Appeals and Disputes Policy and Procedures > How to Submit an Appeal\n\nFill out the Request for Health Care Provider Payment Review form [PDF]. The form will help to fully document the circumstances around the appeal request and will also help to ensure a timely review of the appeal. All forms should be fully completed, including selecting the appropriate check box for the reason for the appeal. Appeal Types are available in the National Reference Guide on the Cigna for Health Care Professionals portal.\nWith the form, you'll need to submit:\nThe original explanation of benefits (EOB), explanation of payment (EOP), or letter sent to the health care provider requesting additional information3\nDocumentation that supports why the decision should be overturned (e.g., operative reports or medical records)\nSubmit the appeal within 180 calendar days of the date of the initial payment or denial notice or, if the appeal relates to a payment that was adjusted by Cigna Healthcare, within 180 calendar days from the date of the last payment adjustment, to the following address:\nIf the ID card includes the “GWH-Cigna” or “G” indicators:\nCigna Healthcare Inc. National Appeals Unit (NAO)\nPO Box 188062\nChattanooga, TN 37422\nFor appeals relating to EviCore Services:\nClaim Appeals\nEviCore Claim Appeals\nP.O. Box 5620\nHartford, CT 06102\nFor appeals relating to Express Scripts:\nExpress Scripts\nAttn: Clinical Appeals Department\nPO Box 66588\nSt. Louis, MO 63166-6588\nFax: 877-852-4070\nFor all other appeals:\nCigna Healthcare Inc. National Appeals Unit (NAO)\nPO Box 188011\nChattanooga, TN 37422\nThe review will be completed in 60 days and the health care provider will receive notification of the dispute resolution within 75 business days of receipt of the original dispute. If a decision is made to uphold the decision, an appeal denial letter will be sent to the health care provider outlining any additional appeal rights, if applicable. An appeal determination that overturns the initial decision will be communicated through the explanation of payment with the reprocessed claim. Time periods are subject to applicable law and the health care provider agreement.\nFor additional questions about pharmacy appeals, please call 1 (800) 753-2851."
+    }
+   ],
+   "retrieval_gaps": [
+    "No cms_manual documents for Cigna in the corpus."
+   ],
+   "appeal_letter": {
+    "generated": true,
+    "note": "",
+    "kind": "a first-level appeal (request for reconsideration)",
+    "text": "[DATE]\nCigna Healthcare Inc.\nNational Appeals Unit (NAO)\nPO Box 188011\nChattanooga, TN 37422\n\nRe: Claim BLD-1F86409A4C – Request for Reconsideration (CARC 50)\nPatient: Grace Nguyen\nMember ID: MBR100000078\nProvider NPI: 1310341316\n\nDear Appeals Reviewer,\n\nWe are submitting this appeal to request reconsideration of the denial of CPT 27447 (Total Knee Replacement) performed on 2026-02-24. The denial was issued on the basis that the service was not deemed medically necessary (CARC 50).\n\nThe Cigna Clinical Management Manual (CMM‑311: Knee Replacement/Arthroplasty – V1.0.2026) specifies that for osteoarthritis, total knee replacement is medically necessary when **“Failure of provider‑directed non‑surgical management for at least three (3) months' duration”** is documented (see “Total Knee Replacement Indications – Osteoarthritis (OA) or Avascular Necrosis (AVN)” section). The patient completed **13 weeks of conservative care** (exactly three months) prior to surgery, satisfying and exceeding the required minimum. The policy does not impose a separate minimum duration for formal physical therapy, and therefore the five weeks of formal PT documented are acceptable but not required.\n\nSummary of documented conservative management:\n- First conservative visit: 2025‑11‑25\n- Total conservative visits: 12 (spanning 13 weeks)\n- Formal physical therapy: 5 weeks (not a required criterion)\n\nBecause the patient met the stipulated three‑month non‑surgical management requirement, the service meets the medical necessity criteria outlined in CMM‑311. Accordingly, we request that the denial be reversed and that payment be processed for the claim.\n\nWe are submitting this appeal within the 65‑day window required by Cigna’s Provider Claims Dispute Process (see Provider Claims Dispute Process and Appeals). All supporting documentation of the conservative treatment course is available and will be provided upon request.\n\nThank you for your prompt review of this appeal.\n\nSincerely,\n[ SIGNATURE ]\n[Provider Name]\n[Provider Title]\n",
+    "verify_before_sending": false,
+    "cited_source_ids": [
+     "S2",
+     "S4"
+    ],
+    "unsupported_numbers": []
+   },
+   "usage": {
+    "llm_calls": 3,
+    "prompt_tokens": 9647,
+    "completion_tokens": 2427,
+    "failed_calls": 0,
+    "seconds_by_step": {
+     "facts": 0.0,
+     "retrieval": 1.86,
+     "extraction": 1.89,
+     "statistics": 0.01,
+     "explanation": 1.85,
+     "appeal_letter": 3.5,
+     "total": 9.11
+    },
+    "total_seconds": 9.11
+   },
+   "build_notes": [
+    "service date taken from the patient's existing claim SYN-26-001106",
+    "received date defaulted to 30 days after the existing claim SYN-26-001106 was received (2026-03-04)",
+    "authorization number assumed present by default"
+   ]
+  }
+ },
+ {
+  "case": "Page 1 · new Medicare patient, CARC 29 with the pre-filled dates",
+  "endpoint": "/analysis/build",
+  "request": {
+   "patient_id": "new",
+   "payer": "MEDICARE",
+   "cpt": "97140",
+   "carc": "29",
+   "service_date": "2025-08-01",
+   "received_date": "2026-09-05",
+   "delay_reason": null
+  },
+  "response": {
+   "claim": {
+    "claim_id": "BLD-AC9632154E",
+    "payer": "MEDICARE",
+    "insurance_type": "Medicare",
+    "cpt": "97140",
+    "procedure": "physical therapy, manual therapy",
+    "diagnosis": "Z00.00",
+    "carc": "29",
+    "carc_description": "The time limit for filing has expired.",
+    "rarcs": [],
+    "amount": 150.0,
+    "service_from": "2025-08-01",
+    "received_date": "2026-09-05",
+    "subscriber_id": "MBR-NEW-PATIENT"
+   },
+   "category": "timely_filing",
+   "verdict": {
+    "verdict": "valid_denial",
+    "reason": "filed 400 days after service; limit 365 days (Medicare Claims Processing Manual, Chapter 1 - General Billing Requirements, S1)",
+    "line": "valid_denial — filed 400 days after service; limit 365 days (Medicare Claims Processing Manual, Chapter 1 - General Billing Requirements, S1)",
+    "actions": [
+     "Write off unless there is proof of timely filing (e.g. a clearinghouse acceptance report)."
+    ],
+    "caveats": [
+     "If this claim is secondary, the filing clock may start from the primary payer's response date rather than the service date. Verify before writing off."
+    ]
+   },
+   "facts": {
+    "service_from": "2025-08-01",
+    "received_date": "2026-09-05",
+    "days_to_file": 400,
+    "delay_reason": null,
+    "category": "timely_filing",
+    "needs": [
+     "filing_limit_days"
+    ]
+   },
+   "rules": {
+    "status": "ok",
+    "pt_status": null,
+    "summary": "The 12‑month filing limit is stated in the Medicare Claims Processing Manual, Chapter 1, section on Time Limitations for Filing Part A and Part B Claims.",
+    "values": [
+     {
+      "name": "filing_limit",
+      "value": 12.0,
+      "unit": "months",
+      "quote": "must be filed to the appropriate Medicare claims processing contractor no later than 12 months, or 1 calendar year, after the date the services were furnished.",
+      "source_id": "S1",
+      "accepted": true,
+      "converted": 365,
+      "reason": "12 months = 365 days"
+     }
+    ],
+    "applied": {
+     "coverage_found": false,
+     "filing_limit_days": 365,
+     "min_weeks": null,
+     "min_formal_pt_weeks": null,
+     "pt_rule_known": true,
+     "source": "Medicare Claims Processing Manual, Chapter 1 - General Billing Requirements, S1"
+    },
+    "errors": []
+   },
+   "statistics": {
+    "label": "12% (2 of 17 similar claims; same payer and denial code), small sample",
+    "level": "payer+carc",
+    "recovered": 2,
+    "finished": 17,
+    "percent": 12,
+    "small_sample": true,
+    "levels_tried": [
+     [
+      "payer+carc+cpt",
+      4
+     ],
+     [
+      "payer+carc",
+      17
+     ]
+    ]
+   },
+   "explanation": {
+    "text": "The claim was denied because it was filed 400 days after the service date. Medicare requires claims to be submitted within 12 months (365 days) of service [S1]. The filing limit is 365 days, and the claim exceeds that by 35 days. No delay reason was provided, so no good cause applies under the exceptions for providers [S3] or beneficiaries [S2]. Therefore the denial matches CARC 29, “time limit for filing has expired” [C1]. If the claim is a secondary claim, the filing clock might start from the primary payer’s response, which should be verified before writing off.",
+    "status": "ok",
+    "removed_citations": [],
+    "unsupported_numbers": [
+     "35"
+    ]
+   },
+   "recommended_actions": [
+    "Write off unless there is proof of timely filing (e.g. a clearinghouse acceptance report).",
+    "Obtain any documentation that proves timely filing, such as a clearinghouse acceptance report.",
+    "Confirm whether the claim is secondary and, if so, determine the correct filing start date."
+   ],
+   "sources": [
+    {
+     "id": "C1",
+     "kind": "code_list",
+     "title": "CARC/RARC code list",
+     "section": null,
+     "page": null,
+     "text": "CARC 29: The time limit for filing has expired."
+    },
+    {
+     "id": "S1",
+     "kind": "passage",
+     "label": "FILING RULES (Medicare Claims Processing Manual, Chapter 1 - General Billing Requirements; Medicare Claims Processing Manual, Chapter 29 - Appeals of Claims Decisions)",
+     "title": "Medicare Claims Processing Manual, Chapter 1 - General Billing Requirements",
+     "section": "Medicare Claims Processing Manual > Chapter 1 - General Billing Requirements > 70 - Time Limitations for Filing Part A and Part B Claims",
+     "page": 183,
+     "source_file": "cms__manual__ch01-billing.pdf",
+     "chunk_id": "cms__manual__ch01-billing#0326",
+     "rerank_score": 2.8,
+     "text": "Medicare Claims Processing Manual, Chapter 1 - General Billing Requirements > Medicare Claims Processing Manual > Chapter 1 - General Billing Requirements > 70 - Time Limitations for Filing Part A and Part B Claims\n\n(Rev. 2140, Issued: 01-21-11, Effective: 01-01-10, Implementation: 02-22-11) Medicare regulations at 42 CFR 424.44 define the timely filing period for Medicare fee for service claims. In general, such claims must be filed to the appropriate Medicare claims processing contractor no later than 12 months, or 1 calendar year, after the date the services were furnished. (See section §70.7 below for details of the exceptions to the 12 month timely filing limit.)"
+    },
+    {
+     "id": "S2",
+     "kind": "passage",
+     "label": "FILING RULES (Medicare Claims Processing Manual, Chapter 1 - General Billing Requirements; Medicare Claims Processing Manual, Chapter 29 - Appeals of Claims Decisions)",
+     "title": "Medicare Claims Processing Manual, Chapter 29 - Appeals of Claims Decisions",
+     "section": "Medicare Claims Processing Manual > Chapter 29 - Appeals of Claims Decisions > 240 - Time Limits for Filing Appeals & Good Cause for Extension of the Time Limit for Filing Appeals > 240.2 - Conditions and Examples That May Establish Good Cause for Late Filing by Beneficiaries > A. Conditions",
+     "page": 16,
+     "source_file": "cms__manual__ch29-appeals.pdf",
+     "chunk_id": "cms__manual__ch29-appeals#0029",
+     "rerank_score": 2.78,
+     "text": "Medicare Claims Processing Manual, Chapter 29 - Appeals of Claims Decisions > 240 - Time Limits for Filing Appeals & Good Cause for Extension of the Time Limit for Filing Appeals > 240.2 - Conditions and Examples That May Establish Good Cause for Late Filing by Beneficiaries > A. Conditions\n\nGood cause may be found when the record clearly shows, or the beneficiary alleges, that the delay in filing was due to one of the following:\n• Circumstances beyond the beneficiary’s control, including mental or physical impairment (e.g., disability, extended illness) or significant communication difficulties; • Incorrect or incomplete information about the subject claim and/or appeal was furnished by official sources (CMS, the contractor, or the Social Security Administration) to the beneficiary (e.g., a party is not notified of her appeal rights or a party receives inaccurate information regarding a filing deadline);\nNOTE: Whenever a beneficiary is not notified of his/her appeal rights or of the time limits for filing, good cause must be found.\n• Delay resulting from efforts by the beneficiary to secure supporting evidence, where the beneficiary did not realize that the evidence could be submitted after filing the request; • When destruction of or other damage to the beneficiary’s records was responsible for the delay in filing (e.g., a fire, natural disaster); • Unusual or unavoidable circumstances, the nature of which demonstrates that the beneficiary could not reasonably be expected to have been aware of the need to file timely; • Serious illness which prevented the party from contacting the contractor in person, in writing, or through a friend, relative, or other person; • A death or serious illness in his or her immediate family; • A request was sent to a Government agency in good faith within the time limit, and the request did not reach the appropriate contractor until after the time period to file a request expired; or • Delay due to additional time required to produce the beneficiary’s Medicare documents (such as an MSN) in an accessible format (e.g., large print, Braille, etc.); • Delay as the result of an individual having sought and received help from an auxiliary resource (such as a SHIP or senior center), due to his or her disability, in order to be able to file the appeal."
+    },
+    {
+     "id": "S3",
+     "kind": "passage",
+     "label": "FILING RULES (Medicare Claims Processing Manual, Chapter 1 - General Billing Requirements; Medicare Claims Processing Manual, Chapter 29 - Appeals of Claims Decisions)",
+     "title": "Medicare Claims Processing Manual, Chapter 29 - Appeals of Claims Decisions",
+     "section": "Medicare Claims Processing Manual > Chapter 29 - Appeals of Claims Decisions > 240 - Time Limits for Filing Appeals & Good Cause for Extension of the Time Limit for Filing Appeals > 240.3 - Conditions and Examples That May Establish Good Cause for Late Filing by Providers, Physicians, or Other Suppliers",
+     "page": 17,
+     "source_file": "cms__manual__ch29-appeals.pdf",
+     "chunk_id": "cms__manual__ch29-appeals#0031",
+     "rerank_score": 2.52,
+     "text": "Medicare Claims Processing Manual, Chapter 29 - Appeals of Claims Decisions > Chapter 29 - Appeals of Claims Decisions > 240 - Time Limits for Filing Appeals & Good Cause for Extension of the Time Limit for Filing Appeals > 240.3 - Conditions and Examples That May Establish Good Cause for Late Filing by Providers, Physicians, or Other Suppliers\n\n(Rev. 4278, Issued: 04-12-19, Effective: 06-13-19, Implementation: 06-13-19)\nIn general, A/B MACs (A), (B), (HHH), and DME MACs should not routinely find good cause when a provider, physician or other supplier submits an untimely appeal request. However, good cause may be found when the record clearly shows, or the provider, physician or other supplier alleges and the record does not negate, that the delay in filing was due to one of the following:\n• Incorrect or incomplete information about the subject claim and/or appeal was furnished by official sources (CMS, the MACs, or the Social Security Administration) to the provider, physician, or other supplier; or • Unavoidable circumstances that prevented the provider, physician, or other supplier from timely filing a request for redetermination. Unavoidable circumstances encompass situations that are\nbeyond the provider, physician or supplier’s control, such as major floods, fires, tornados, and other natural catastrophes. NOTE: Failure of a billing company or other consultant (that the provider, physician, or other supplier has retained) to timely submit appeals or other information is NOT grounds for finding good cause for late filing. The MAC does not find good cause where the provider, physician, or other supplier claims that lack of business office management skills or expertise caused the late filing."
+    }
+   ],
+   "retrieval_gaps": [
+    "No payer_manual documents for Medicare (CMS) in the corpus."
+   ],
+   "appeal_letter": {
+    "generated": false,
+    "note": "No appeal letter for a valid denial; see the recommended actions."
+   },
+   "usage": {
+    "llm_calls": 2,
+    "prompt_tokens": 3634,
+    "completion_tokens": 1185,
+    "failed_calls": 0,
+    "seconds_by_step": {
+     "facts": 0.0,
+     "retrieval": 1.01,
+     "extraction": 1.06,
+     "statistics": 0.01,
+     "explanation": 1.88,
+     "total": 3.97
+    },
+    "total_seconds": 3.97
+   },
+   "build_notes": [
+    "diagnosis defaulted to Z00.00",
+    "authorization number left empty by default"
+   ]
+  }
+ },
+ {
+  "case": "Page 1 · example 'UHC medical-necessity denial' (stored claim)",
+  "endpoint": "/analysis/claim",
+  "request": {
+   "claim_id": "SYN-26-000243"
+  },
+  "response": {
+   "claim": {
+    "claim_id": "SYN-26-000243",
+    "payer": "UHC",
+    "insurance_type": "Commercial",
+    "cpt": "27447",
+    "procedure": "total knee replacement (knee arthroplasty)",
+    "diagnosis": "M17.0",
+    "carc": "50",
+    "carc_description": "These are non-covered services because this is not deemed a 'medical necessity' by the payer.",
+    "rarcs": [],
+    "amount": 26468.33,
+    "service_from": "2025-06-17",
+    "received_date": "2025-07-08",
+    "subscriber_id": "MBR100000017"
+   },
+   "category": "medical_necessity",
+   "verdict": {
+    "verdict": "needs_human_review",
+    "reason": "0 weeks of conservative care, 0 weeks of formal PT; the coverage policy text does not state a minimum duration of conservative care",
+    "line": "needs_human_review — 0 weeks of conservative care, 0 weeks of formal PT; the coverage policy text does not state a minimum duration of conservative care",
+    "actions": [
+     "Obtain the payer's clinical criteria for this procedure."
+    ],
+    "caveats": []
+   },
+   "facts": {
+    "cpt": "27447",
+    "procedure_family": "knee_replacement",
+    "procedure_date": "2025-06-17",
+    "visit_count": 1,
+    "first_visit": "2025-06-13",
+    "conservative_weeks": 0,
+    "formal_pt_weeks": 0,
+    "visit_claim_ids": [
+     "SYN-26-000242"
+    ],
+    "category": "medical_necessity",
+    "needs": [
+     "min_weeks",
+     "min_formal_pt_weeks"
+    ]
+   },
+   "rules": {
+    "status": "ok",
+    "pt_status": "not_found",
+    "summary": "The provided passage does not contain any specific conservative treatment duration or formal physical therapy requirements for total knee replacement (CPT 27447).",
+    "values": [],
+    "applied": {
+     "coverage_found": true,
+     "filing_limit_days": null,
+     "min_weeks": null,
+     "min_formal_pt_weeks": null,
+     "pt_rule_known": false,
+     "source": null
+    },
+    "errors": []
+   },
+   "statistics": {
+    "label": "36% (4 of 11 similar claims; same payer and denial code), small sample",
+    "level": "payer+carc",
+    "recovered": 4,
+    "finished": 11,
+    "percent": 36,
+    "small_sample": true,
+    "levels_tried": [
+     [
+      "payer+carc+cpt",
+      0
+     ],
+     [
+      "payer+carc",
+      11
+     ]
+    ]
+   },
+   "explanation": {
+    "text": "UnitedHealthcare’s knee surgery policy does not list a required number of weeks of conservative treatment or formal physical therapy for total knee replacement (CPT 27447) [S1]. The claim facts show zero weeks of both conservative care and formal PT [claim facts]. Because the policy provides no minimum duration, the automated rules cannot determine medical necessity and assign a denial. The system therefore flagged the claim for human review (needs_human_review) and applied CARC 50 for non‑covered services due to lack of demonstrated necessity [C1]. The denial is not based on a specific policy violation but on missing evidence of required pre‑operative therapy.",
+    "status": "ok",
+    "removed_citations": [],
+    "unsupported_numbers": []
+   },
+   "recommended_actions": [
+    "Obtain the payer's clinical criteria for this procedure.",
+    "Obtain UnitedHealthcare’s clinical criteria for total knee replacement",
+    "Submit a claim reconsideration with supporting documentation per the UnitedHealthcare appeal process [S2]"
+   ],
+   "sources": [
+    {
+     "id": "C1",
+     "kind": "code_list",
+     "title": "CARC/RARC code list",
+     "section": null,
+     "page": null,
+     "text": "CARC 50: These are non-covered services because this is not deemed a 'medical necessity' by the payer."
+    },
+    {
+     "id": "S1",
+     "kind": "passage",
+     "label": "CLINICAL CRITERIA (UnitedHealthcare: Surgery of the Knee – Commercial and Individual Exchange Medical Policy)",
+     "title": "UnitedHealthcare: Surgery of the Knee – Commercial and Individual Exchange Medical Policy",
+     "section": "Surgery of the Knee > Coverage Rationale",
+     "page": 1,
+     "source_file": "uhc__coverage__knee.pdf",
+     "chunk_id": "uhc__coverage__knee#0001",
+     "rerank_score": 3.49,
+     "text": "UnitedHealthcare: Surgery of the Knee – Commercial and Individual Exchange Medical Policy > Surgery of the Knee > Coverage Rationale\n\nSurgery of the knee is proven and medically necessary in certain circumstances. For medical necessity clinical coverage criteria, refer to the:\nInterQual® CP: Procedures: o Arthroscopy or Arthroscopically Assisted Surgery, Knee o Arthroscopy or Arthroscopically Assisted Surgery, Knee (Pediatric) o Arthroscopy, Diagnostic, +/- Synovial Biopsy, Knee o Arthrotomy, Knee (Pediatric)\nInterQual® Client Defined CP: Procedures: o Arthrotomy, Knee (AQS) (Custom) - UHG o Removal and Replacement, Total Joint Replacement (TJR), Knee (AQS) (Custom) - UHG o Total Joint Replacement (TJR), Knee (AQS) (Custom) - UHG o Unicondylar or Patellofemoral Knee Replacement (AQS) (Custom) - UHG Click here to view the InterQual® criteria. Articular cartilage repair is unproven and not medically necessary for treating individuals with any of the"
+    },
+    {
+     "id": "S2",
+     "kind": "passage",
+     "label": "APPEAL PROCESS (2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage)",
+     "title": "2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage",
+     "section": "Oxford commercial supplement > Radiology and cardiology procedures > Claims recovery, appeals, disputes and grievances > Claim reconsideration",
+     "page": 352,
+     "source_file": "uhc__manual.pdf",
+     "chunk_id": "uhc__manual#1125",
+     "rerank_score": 2.32,
+     "text": "2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage > Radiology and cardiology procedures > Claims recovery, appeals, disputes and grievances > Claim reconsideration\n\nSee Claim reconsideration and appeals process found in Chapter 10: Our claims process for general reconsideration requirements and submission steps. Continue for Oxford-specific requirements.\n1. Preappeal claim review Before requesting an appeal determination, contact us, verbally or in writing, and request a review of the claim’s payment. We make every effort to clarify or explain our actions. If we determine that additional payment is justified, we reprocess the claim and remit the additional payment.\n2. Who may submit a reconsideration or appeal\n• Participating health care providers appealing a decision on their own behalf, according to the terms of their Agreement with us\n• Any health care provider or practitioner when appealing on behalf of the member, with signed member consent. You must follow the process for member administrative claims appeals.\n3. Time frame for submitting a reconsideration or appeal\n• \u0007Claim reconsideration and appeal process If you disagree with the way a claim was processed, or need to submit corrected information, you must file your reconsideration and/or appeal request of an administrative claim determination within 12 months (or as required by law or your Agreement) from the date of the original EOB or PRA. You must include all relevant clinical documentation, along with a Participating Provider Review Request Form.\n• The 2-step process described here allows for a total of 12 months for timely filing — not 12 months for step 1 and 12 months for step 2. If an appeal is submitted after the time frame has expired, we uphold the denial.\n• Exceptions: There are separate processes for New Jersey Participating Providers and Unilateral Coding Adjustments for New York Hospitals. Refer to the New Jersey participating provider appeal process and Unilateral coding adjustments for New York hospitals sections for additional information.\n– Step 1 – Reconsideration level: Submit the reconsideration using the UnitedHealthcare Provider Portal:\nUHCprovider.com > Sign In > Claims & Payments. If after reconsideration we do not overturn our decision, the EOB or response letter includes next-level rights and how to submit a request for further review. – Step 2 – Appeal level: Participating health care provider and practitioner appeals must be submitted in"
+    },
+    {
+     "id": "S3",
+     "kind": "passage",
+     "label": "APPEAL PROCESS (2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage)",
+     "title": "2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage",
+     "section": "Oxford commercial supplement > Radiology and cardiology procedures > Claims recovery, appeals, disputes and grievances > Claim reconsideration",
+     "page": 352,
+     "source_file": "uhc__manual.pdf",
+     "chunk_id": "uhc__manual#1126",
+     "rerank_score": 1.57,
+     "text": "2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage > Radiology and cardiology procedures > Claims recovery, appeals, disputes and grievances > Claim reconsideration\n\n... > Sign In > Claims & Payments. If after reconsideration we do not overturn our decision, the EOB or response letter includes next-level rights and how to submit a request for further review. – Step 2 – Appeal level: Participating health care provider and practitioner appeals must be submitted in\nwriting within the same 12-month time frame. The appeal must include all relevant documentation, including a letter requesting a formal appeal and a Single Claim Reconsideration Form. If the appeal does not result in an overturned decision, the health care provider must review their contract for further dispute resolution steps.\n• \u0007New Jersey participating provider appeal process New Jersey (NJ) participating health care providers are subject to the NJ state-regulated appeal process. If a NJ participating health care provider has a dispute relating to payment of a claim involving a NJ commercial member, the dispute is eligible for an individual 2-step process.\n– \u0007First level: The first-level appeal is made through the Oxford internal appeals process. A written request for\nappeal must be submitted by the Health Care Provider Application to Appeal a Claims Determination Form created by the NJ Department of Banking and Insurance. This appeal must be submitted within 90 days of the date on our initial determination notice to:\nOxford Health Plans P.O. Box 29136 Hot Springs, AZ 71903\nWe conduct the review and communicate the results to the health care provider in a written decision within 30 calendar days of receipt of all material necessary for such appeal.\n– \u0007Second level: The second-level appeal must be made through the external dispute resolution process. If a\nNJ participating health care provider completed the internal appeal process and is not satisfied with the results of that internal appeal, the health care provider had the right under their Oxford contract to arbitrate the dispute with us. Health care providers should submit their request to:\nMAXIMUS, Inc. Attn: New Jersey, PICPA 50 Square Drive, Suite 210 Victor, NY 14564\nRequests may be submitted by fax to 1-585-425-5296. (MAXIMUS, Inc. requests that faxes be limited to 25 pages.)\nConsult your contract to determine the appropriate arbitration authority. Most such contracts provide for arbitration before the American Arbitration Association (AAA). The costs of arbitration are borne equally by the participating health care provider and us, unless the arbitrator determines otherwise. The decision in such arbitration depends on the participating health care provider and us, pursuant to the terms of the Agreement. To commence arbitration, the health care provider must file a statement of claim with the AAA."
+    },
+    {
+     "id": "S4",
+     "kind": "passage",
+     "label": "APPEAL PROCESS (2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage)",
+     "title": "2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage",
+     "section": "Commercial UnitedHealthcare West supplement > Health care provider claims, appeals and disputes > Claim reconsideration requests",
+     "page": 463,
+     "source_file": "uhc__manual.pdf",
+     "chunk_id": "uhc__manual#1578",
+     "rerank_score": 0.04,
+     "text": "2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage > Commercial UnitedHealthcare West supplement > Health care provider claims, appeals and disputes > Claim reconsideration requests\n\nYou may request a reconsideration of a claim determination. These requests typically can be resolved with the appropriate documents to support claim payment or adjustments (i.e., sending a copy of the authorization for a claim denied for no authorization or proof of timely filing for a claim denied for untimely filing). All requests must be submitted within 365 calendar days following the date of the last action or inaction, unless your Agreement contains other filing guidelines. Submit your requests in the UnitedHealthcare Provider Portal by visiting UHCprovider.com > Sign In > Claims & Payments. If you believe there was an error with what we reimbursed you, you must complete the claim reconsideration and appeal process as set forth in this supplement before you can initiate the dispute resolution process set forth in your Agreement.\nTo mail your request, refer to the chart titled UnitedHealthcare West Provider Rework or Dispute Process Reference Table at the end of this section."
+    }
+   ],
+   "retrieval_gaps": [
+    "No cms_manual documents for UnitedHealthcare in the corpus."
+   ],
+   "appeal_letter": {
+    "generated": false,
+    "note": "Needs human review: a letter can be drafted on request, marked 'verify before sending'."
+   },
+   "usage": {
+    "llm_calls": 2,
+    "prompt_tokens": 4964,
+    "completion_tokens": 1485,
+    "failed_calls": 0,
+    "seconds_by_step": {
+     "facts": 0.0,
+     "retrieval": 1.91,
+     "extraction": 1.17,
+     "statistics": 0.01,
+     "explanation": 2.59,
+     "total": 5.68
+    },
+    "total_seconds": 5.68
+   }
+  }
+ },
+ {
+  "case": "Page 1 · same claim, 'Draft an appeal letter anyway'",
+  "endpoint": "/analysis/appeal-letter",
+  "request": {
+   "claim": {
+    "claim_id": "SYN-26-000243"
+   }
+  },
+  "response": {
+   "claim": {
+    "claim_id": "SYN-26-000243",
+    "payer": "UHC",
+    "insurance_type": "Commercial",
+    "cpt": "27447",
+    "procedure": "total knee replacement (knee arthroplasty)",
+    "diagnosis": "M17.0",
+    "carc": "50",
+    "carc_description": "These are non-covered services because this is not deemed a 'medical necessity' by the payer.",
+    "rarcs": [],
+    "amount": 26468.33,
+    "service_from": "2025-06-17",
+    "received_date": "2025-07-08",
+    "subscriber_id": "MBR100000017"
+   },
+   "category": "medical_necessity",
+   "verdict": {
+    "verdict": "needs_human_review",
+    "reason": "0 weeks of conservative care, 0 weeks of formal PT; the coverage policy text does not state a minimum duration of conservative care",
+    "line": "needs_human_review — 0 weeks of conservative care, 0 weeks of formal PT; the coverage policy text does not state a minimum duration of conservative care",
+    "actions": [
+     "Obtain the payer's clinical criteria for this procedure."
+    ],
+    "caveats": []
+   },
+   "facts": {
+    "cpt": "27447",
+    "procedure_family": "knee_replacement",
+    "procedure_date": "2025-06-17",
+    "visit_count": 1,
+    "first_visit": "2025-06-13",
+    "conservative_weeks": 0,
+    "formal_pt_weeks": 0,
+    "visit_claim_ids": [
+     "SYN-26-000242"
+    ],
+    "category": "medical_necessity",
+    "needs": [
+     "min_weeks",
+     "min_formal_pt_weeks"
+    ]
+   },
+   "rules": {
+    "status": "ok",
+    "pt_status": "not_found",
+    "summary": "The provided passage does not contain specific conservative treatment duration or formal physical therapy requirements for total knee replacement.",
+    "values": [],
+    "applied": {
+     "coverage_found": true,
+     "filing_limit_days": null,
+     "min_weeks": null,
+     "min_formal_pt_weeks": null,
+     "pt_rule_known": false,
+     "source": null
+    },
+    "errors": []
+   },
+   "statistics": {
+    "label": "36% (4 of 11 similar claims; same payer and denial code), small sample",
+    "level": "payer+carc",
+    "recovered": 4,
+    "finished": 11,
+    "percent": 36,
+    "small_sample": true,
+    "levels_tried": [
+     [
+      "payer+carc+cpt",
+      0
+     ],
+     [
+      "payer+carc",
+      11
+     ]
+    ]
+   },
+   "explanation": {
+    "text": "The claim was denied because the patient had 0 weeks of conservative care and 0 weeks of formal physical therapy before the total knee replacement. The policy text does not specify a required minimum duration for such care, so the automated rules could not confirm medical necessity. The coverage rationale refers to InterQual criteria but does not list a conservative‑care threshold for CPT 27447 [S1]. Because the policy lacks a clear rule, the claim was flagged for human review. The denial uses CARC 50, indicating the service is not deemed medically necessary [C1]. To resolve, the provider must supply the payer’s specific clinical criteria and any supporting documentation.",
+    "status": "ok",
+    "removed_citations": [],
+    "unsupported_numbers": []
+   },
+   "recommended_actions": [
+    "Obtain the payer's clinical criteria for this procedure.",
+    "Obtain UnitedHealthcare’s clinical criteria for total knee replacement (AQS) and submit with the claim",
+    "File a claim reconsideration using the UnitedHealthcare Provider Portal within the allowed time frame [S2]"
+   ],
+   "sources": [
+    {
+     "id": "C1",
+     "kind": "code_list",
+     "title": "CARC/RARC code list",
+     "section": null,
+     "page": null,
+     "text": "CARC 50: These are non-covered services because this is not deemed a 'medical necessity' by the payer."
+    },
+    {
+     "id": "S1",
+     "kind": "passage",
+     "label": "CLINICAL CRITERIA (UnitedHealthcare: Surgery of the Knee – Commercial and Individual Exchange Medical Policy)",
+     "title": "UnitedHealthcare: Surgery of the Knee – Commercial and Individual Exchange Medical Policy",
+     "section": "Surgery of the Knee > Coverage Rationale",
+     "page": 1,
+     "source_file": "uhc__coverage__knee.pdf",
+     "chunk_id": "uhc__coverage__knee#0001",
+     "rerank_score": 3.49,
+     "text": "UnitedHealthcare: Surgery of the Knee – Commercial and Individual Exchange Medical Policy > Surgery of the Knee > Coverage Rationale\n\nSurgery of the knee is proven and medically necessary in certain circumstances. For medical necessity clinical coverage criteria, refer to the:\nInterQual® CP: Procedures: o Arthroscopy or Arthroscopically Assisted Surgery, Knee o Arthroscopy or Arthroscopically Assisted Surgery, Knee (Pediatric) o Arthroscopy, Diagnostic, +/- Synovial Biopsy, Knee o Arthrotomy, Knee (Pediatric)\nInterQual® Client Defined CP: Procedures: o Arthrotomy, Knee (AQS) (Custom) - UHG o Removal and Replacement, Total Joint Replacement (TJR), Knee (AQS) (Custom) - UHG o Total Joint Replacement (TJR), Knee (AQS) (Custom) - UHG o Unicondylar or Patellofemoral Knee Replacement (AQS) (Custom) - UHG Click here to view the InterQual® criteria. Articular cartilage repair is unproven and not medically necessary for treating individuals with any of the"
+    },
+    {
+     "id": "S2",
+     "kind": "passage",
+     "label": "APPEAL PROCESS (2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage)",
+     "title": "2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage",
+     "section": "Oxford commercial supplement > Radiology and cardiology procedures > Claims recovery, appeals, disputes and grievances > Claim reconsideration",
+     "page": 352,
+     "source_file": "uhc__manual.pdf",
+     "chunk_id": "uhc__manual#1125",
+     "rerank_score": 2.32,
+     "text": "2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage > Radiology and cardiology procedures > Claims recovery, appeals, disputes and grievances > Claim reconsideration\n\nSee Claim reconsideration and appeals process found in Chapter 10: Our claims process for general reconsideration requirements and submission steps. Continue for Oxford-specific requirements.\n1. Preappeal claim review Before requesting an appeal determination, contact us, verbally or in writing, and request a review of the claim’s payment. We make every effort to clarify or explain our actions. If we determine that additional payment is justified, we reprocess the claim and remit the additional payment.\n2. Who may submit a reconsideration or appeal\n• Participating health care providers appealing a decision on their own behalf, according to the terms of their Agreement with us\n• Any health care provider or practitioner when appealing on behalf of the member, with signed member consent. You must follow the process for member administrative claims appeals.\n3. Time frame for submitting a reconsideration or appeal\n• \u0007Claim reconsideration and appeal process If you disagree with the way a claim was processed, or need to submit corrected information, you must file your reconsideration and/or appeal request of an administrative claim determination within 12 months (or as required by law or your Agreement) from the date of the original EOB or PRA. You must include all relevant clinical documentation, along with a Participating Provider Review Request Form.\n• The 2-step process described here allows for a total of 12 months for timely filing — not 12 months for step 1 and 12 months for step 2. If an appeal is submitted after the time frame has expired, we uphold the denial.\n• Exceptions: There are separate processes for New Jersey Participating Providers and Unilateral Coding Adjustments for New York Hospitals. Refer to the New Jersey participating provider appeal process and Unilateral coding adjustments for New York hospitals sections for additional information.\n– Step 1 – Reconsideration level: Submit the reconsideration using the UnitedHealthcare Provider Portal:\nUHCprovider.com > Sign In > Claims & Payments. If after reconsideration we do not overturn our decision, the EOB or response letter includes next-level rights and how to submit a request for further review. – Step 2 – Appeal level: Participating health care provider and practitioner appeals must be submitted in"
+    },
+    {
+     "id": "S3",
+     "kind": "passage",
+     "label": "APPEAL PROCESS (2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage)",
+     "title": "2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage",
+     "section": "Oxford commercial supplement > Radiology and cardiology procedures > Claims recovery, appeals, disputes and grievances > Claim reconsideration",
+     "page": 352,
+     "source_file": "uhc__manual.pdf",
+     "chunk_id": "uhc__manual#1126",
+     "rerank_score": 1.57,
+     "text": "2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage > Radiology and cardiology procedures > Claims recovery, appeals, disputes and grievances > Claim reconsideration\n\n... > Sign In > Claims & Payments. If after reconsideration we do not overturn our decision, the EOB or response letter includes next-level rights and how to submit a request for further review. – Step 2 – Appeal level: Participating health care provider and practitioner appeals must be submitted in\nwriting within the same 12-month time frame. The appeal must include all relevant documentation, including a letter requesting a formal appeal and a Single Claim Reconsideration Form. If the appeal does not result in an overturned decision, the health care provider must review their contract for further dispute resolution steps.\n• \u0007New Jersey participating provider appeal process New Jersey (NJ) participating health care providers are subject to the NJ state-regulated appeal process. If a NJ participating health care provider has a dispute relating to payment of a claim involving a NJ commercial member, the dispute is eligible for an individual 2-step process.\n– \u0007First level: The first-level appeal is made through the Oxford internal appeals process. A written request for\nappeal must be submitted by the Health Care Provider Application to Appeal a Claims Determination Form created by the NJ Department of Banking and Insurance. This appeal must be submitted within 90 days of the date on our initial determination notice to:\nOxford Health Plans P.O. Box 29136 Hot Springs, AZ 71903\nWe conduct the review and communicate the results to the health care provider in a written decision within 30 calendar days of receipt of all material necessary for such appeal.\n– \u0007Second level: The second-level appeal must be made through the external dispute resolution process. If a\nNJ participating health care provider completed the internal appeal process and is not satisfied with the results of that internal appeal, the health care provider had the right under their Oxford contract to arbitrate the dispute with us. Health care providers should submit their request to:\nMAXIMUS, Inc. Attn: New Jersey, PICPA 50 Square Drive, Suite 210 Victor, NY 14564\nRequests may be submitted by fax to 1-585-425-5296. (MAXIMUS, Inc. requests that faxes be limited to 25 pages.)\nConsult your contract to determine the appropriate arbitration authority. Most such contracts provide for arbitration before the American Arbitration Association (AAA). The costs of arbitration are borne equally by the participating health care provider and us, unless the arbitrator determines otherwise. The decision in such arbitration depends on the participating health care provider and us, pursuant to the terms of the Agreement. To commence arbitration, the health care provider must file a statement of claim with the AAA."
+    },
+    {
+     "id": "S4",
+     "kind": "passage",
+     "label": "APPEAL PROCESS (2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage)",
+     "title": "2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage",
+     "section": "Commercial UnitedHealthcare West supplement > Health care provider claims, appeals and disputes > Claim reconsideration requests",
+     "page": 463,
+     "source_file": "uhc__manual.pdf",
+     "chunk_id": "uhc__manual#1578",
+     "rerank_score": 0.04,
+     "text": "2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage > Commercial UnitedHealthcare West supplement > Health care provider claims, appeals and disputes > Claim reconsideration requests\n\nYou may request a reconsideration of a claim determination. These requests typically can be resolved with the appropriate documents to support claim payment or adjustments (i.e., sending a copy of the authorization for a claim denied for no authorization or proof of timely filing for a claim denied for untimely filing). All requests must be submitted within 365 calendar days following the date of the last action or inaction, unless your Agreement contains other filing guidelines. Submit your requests in the UnitedHealthcare Provider Portal by visiting UHCprovider.com > Sign In > Claims & Payments. If you believe there was an error with what we reimbursed you, you must complete the claim reconsideration and appeal process as set forth in this supplement before you can initiate the dispute resolution process set forth in your Agreement.\nTo mail your request, refer to the chart titled UnitedHealthcare West Provider Rework or Dispute Process Reference Table at the end of this section."
+    }
+   ],
+   "retrieval_gaps": [
+    "No cms_manual documents for UnitedHealthcare in the corpus."
+   ],
+   "appeal_letter": {
+    "generated": true,
+    "note": "",
+    "kind": "a first-level appeal (request for reconsideration)",
+    "text": "VERIFY BEFORE SENDING — the system could not confirm that this denial is wrong.\n\n[DATE]\n\nUnitedHealthcare Claims Review\n[ADDRESS LINE 1]\n[ADDRESS LINE 2]\n\nRe: Request for Reconsideration – Claim SYN-26-000243 – Patient Maria Sharma – Member ID MBR100000017\n\nDear Sir/Madam,\n\nWe are writing to request a reconsideration of the denial (CARC 50) for CPT 27447 (total knee replacement) performed on 2025-06-17. The denial states that the service is not medically necessary.\n\nClaim facts:\n- CPT: 27447\n- Procedure family: knee_replacement\n- Date of service: 2025-06-17\n- Visit count: 1 (first visit 2025-06-13)\n- Conservative care weeks: 0\n- Formal physical therapy weeks: 0\n- Related claim ID: SYN-26-000242\n\nUnitedHealthcare: Surgery of the Knee – Commercial and Individual Exchange Medical Policy, Coverage Rationale (Clinical Criteria) does not contain a specific requirement for a minimum duration of conservative care or formal physical therapy prior to total knee replacement. Consequently, we are unable to determine which specific medical‑necessity criterion was applied to deny this claim.\n\nWe respectfully request that you identify the exact policy language, criteria, or section that was used to determine the service was not medically necessary so that we may provide any additional documentation if required.\n\nIn accordance with the 2026 UnitedHealthcare Care Provider Administrative Guide for Commercial, Individual Exchange, and Medicare Advantage claim reconsideration process, we are submitting this written request within the required time frame.\n\n[ENCLOSURES]\n\nThank you for your prompt review of this request. Please contact us at your earliest convenience to discuss any further information needed.\n\nSincerely,\n\n[ SIGNATURE ]\n1161559407\n[DATE]",
+    "verify_before_sending": true,
+    "cited_source_ids": [
+     "S1",
+     "S2"
+    ],
+    "unsupported_numbers": []
+   },
+   "usage": {
+    "llm_calls": 4,
+    "prompt_tokens": 10170,
+    "completion_tokens": 3211,
+    "failed_calls": 0,
+    "seconds_by_step": {
+     "facts": 0.0,
+     "retrieval": 1.97,
+     "extraction": 1.1,
+     "statistics": 0.01,
+     "explanation": 1.4,
+     "appeal_letter": 5.99,
+     "total": 10.47
+    },
+    "total_seconds": 10.47
+   },
+   "build_notes": []
+  }
+ },
+ {
+  "case": "Page 1 · free text (prior approval wording)",
+  "endpoint": "/analysis/free-text",
+  "request": {
+   "payer": "AETNA",
+   "cpt": "27447",
+   "patient_id": "new",
+   "text": "Services were provided without obtaining the required approval from the plan in advance."
+  },
+  "response": {
+   "mapping": {
+    "text": "Services were provided without obtaining the required approval from the plan in advance.",
+    "code": null,
+    "category": "other",
+    "reason": "The denial is for lack of prior authorization, which is not covered by the provided CARC codes.",
+    "status": "ok",
+    "candidates": [
+     {
+      "code": "297",
+      "description": "CARC 297: Claim received by the medical plan, but benefits not available under this plan."
+     },
+     {
+      "code": "291",
+      "description": "CARC 291: Claim received by the medical plan, but benefits not available under this plan."
+     },
+     {
+      "code": "298",
+      "description": "CARC 298: Claim received by the medical plan, but benefits not available under this plan."
+     },
+     {
+      "code": "280",
+      "description": "CARC 280: Claim received by the medical plan, but benefits not available under this plan."
+     },
+     {
+      "code": "292",
+      "description": "CARC 292: Claim received by the medical plan, but benefits not available under this plan."
+     }
+    ],
+    "tokens": 572
+   },
+   "analysis": null,
+   "note": "No candidate code fits the text: category 'other', needs human review."
+  }
+ },
+ {
+  "case": "Page 1 · free text (duplicate wording)",
+  "endpoint": "/analysis/free-text",
+  "request": {
+   "payer": "AETNA",
+   "cpt": "27447",
+   "patient_id": "new",
+   "text": "This claim duplicates a claim previously processed for the same service and date."
+  },
+  "response": {
+   "mapping": {
+    "text": "This claim duplicates a claim previously processed for the same service and date.",
+    "code": "18",
+    "category": "duplicate",
+    "reason": "The claim is an exact duplicate of a previously processed claim for the same service and date.",
+    "status": "ok",
+    "candidates": [
+     {
+      "code": "110",
+      "description": "CARC 110: Billing date predates service date."
+     },
+     {
+      "code": "D7",
+      "description": "CARC D7: Claim/service denied. Claim lacks date of patient's most recent physician visit."
+     },
+     {
+      "code": "18",
+      "description": "CARC 18: Exact duplicate claim/service"
+     },
+     {
+      "code": "267",
+      "description": "CARC 267: Claim/service spans multiple months."
+     },
+     {
+      "code": "107",
+      "description": "CARC 107: The related or qualifying claim/service was not identified on this claim."
+     }
+    ],
+    "tokens": 470
+   },
+   "analysis": {
+    "claim": {
+     "claim_id": "BLD-766253A88B",
+     "payer": "AETNA",
+     "insurance_type": "Commercial",
+     "cpt": "27447",
+     "procedure": "total knee replacement (knee arthroplasty)",
+     "diagnosis": "M17.11",
+     "carc": "18",
+     "carc_description": "Exact duplicate claim/service",
+     "rarcs": [],
+     "amount": 33000.0,
+     "service_from": "2026-10-01",
+     "received_date": "2026-10-15",
+     "subscriber_id": "MBR-NEW-PATIENT"
+    },
+    "category": "duplicate",
+    "verdict": {
+     "verdict": "probable_payer_error",
+     "reason": "no earlier claim with the same member, procedure, service date and rendering provider",
+     "line": "probable_payer_error — no earlier claim with the same member, procedure, service date and rendering provider",
+     "actions": [
+      "Appeal: there is no original claim for this to duplicate."
+     ],
+     "caveats": []
+    },
+    "facts": {
+     "frequency": "1",
+     "missing_keys": [],
+     "prior_claim_id": null,
+     "prior_received": null,
+     "category": "duplicate",
+     "needs": []
+    },
+    "rules": {
+     "status": "not_needed",
+     "pt_status": null,
+     "summary": "",
+     "values": [],
+     "applied": {
+      "coverage_found": false,
+      "filing_limit_days": null,
+      "min_weeks": null,
+      "min_formal_pt_weeks": null,
+      "pt_rule_known": true,
+      "source": null
+     },
+     "errors": []
+    },
+    "statistics": {
+     "label": "30% (13 of 43 similar claims; same payer and denial code)",
+     "level": "payer+carc",
+     "recovered": 13,
+     "finished": 43,
+     "percent": 30,
+     "small_sample": false,
+     "levels_tried": [
+      [
+       "payer+carc+cpt",
+       0
+      ],
+      [
+       "payer+carc",
+       43
+      ]
+     ]
+    },
+    "explanation": {
+     "text": "The claim was denied as a **probable payer error** under CARC 18 for an exact duplicate claim/service [C1]. The policy text offers no specific guidance for this situation. The code analysis found **frequency: 1**, **no prior claim ID**, and **no earlier claim** with the same member, procedure, service date, and rendering provider. Because the system flagged the claim as a duplicate despite there being no original claim, the payer treated it as an error. Historical data shows **30% (13 of 43)** similar claims were denied for the same reason, reinforcing the payer’s stance. Consequently, the denial is based on the lack of an existing claim to duplicate, not on missing information or coding errors.",
+     "status": "ok",
+     "removed_citations": [],
+     "unsupported_numbers": []
+    },
+    "recommended_actions": [
+     "Appeal: there is no original claim for this to duplicate.",
+     "Submit a corrected claim clearly indicating it is not a duplicate",
+     "Contact Aetna to verify that no prior claim exists for this service"
+    ],
+    "sources": [
+     {
+      "id": "C1",
+      "kind": "code_list",
+      "title": "CARC/RARC code list",
+      "section": null,
+      "page": null,
+      "text": "CARC 18: Exact duplicate claim/service"
+     }
+    ],
+    "retrieval_gaps": [
+     "No specific guidance found in Aetna's documents (payer_manual)."
+    ],
+    "appeal_letter": {
+     "generated": true,
+     "note": "",
+     "kind": "a first-level appeal (request for reconsideration)",
+     "text": "[DATE]\nAetna Health Insurance\nAppeals Department\n[ADDRESS LINE]\n\nRe: Request for Reconsideration – Claim BLD-766253A88B\nMember: New Patient\nMember ID: MBR-NEW-PATIENT\nProvider NPI: 1999999999\n\nTo Whom It May Concern,\n\nWe are writing to formally request a reconsideration of the denial of claim BLD-766253A88B, which was denied under CARC 18 – Exact duplicate claim/service. The claim pertains to CPT 27447 (total knee replacement) performed on 2026-10-01.\n\nOur review of the claim history shows that this is the first submission for this member, procedure, service date, and rendering provider. The claim frequency is recorded as 1, and there are no prior claim identifiers or previous submissions that would constitute a duplicate. Consequently, the basis for the CARC 18 denial does not apply.\n\nWe respectfully request that the claim be reprocessed and payment issued in accordance with the contracted rates for the services rendered.\n\nThank you for your prompt attention to this matter. Please contact us if additional information is required.\n\nSincerely,\n[SIGNATURE]",
+     "verify_before_sending": false,
+     "cited_source_ids": [],
+     "unsupported_numbers": []
+    },
+    "usage": {
+     "llm_calls": 2,
+     "prompt_tokens": 1101,
+     "completion_tokens": 1213,
+     "failed_calls": 0,
+     "seconds_by_step": {
+      "facts": 0.0,
+      "retrieval": 0.93,
+      "extraction": 0.0,
+      "statistics": 0.0,
+      "explanation": 1.58,
+      "appeal_letter": 1.89,
+      "total": 4.42
+     },
+     "total_seconds": 4.42
+    },
+    "build_notes": [
+     "service date defaulted to 2026-10-01",
+     "received date defaulted to 14 days after service",
+     "diagnosis defaulted to M17.11",
+     "authorization number assumed present by default"
+    ]
+   }
+  }
+ },
+ {
+  "case": "Page 2 · batch triage, sample 100, seed 2026",
+  "endpoint": "/batch/triage",
+  "request": {
+   "sample": 100,
+   "seed": 2026
+  },
+  "response": {
+   "n_claims": 100,
+   "skipped_not_denied": [],
+   "total_amount": 657884.68,
+   "expected_recovery": 181074.92,
+   "claims_without_estimate": 0,
+   "k": 5,
+   "elbow": [
+    {
+     "k": 2,
+     "inertia": 1095.462
+    },
+    {
+     "k": 3,
+     "inertia": 892.966
+    },
+    {
+     "k": 4,
+     "inertia": 714.413
+    },
+    {
+     "k": 5,
+     "inertia": 581.897
+    },
+    {
+     "k": 6,
+     "inertia": 494.093
+    },
+    {
+     "k": 7,
+     "inertia": 460.487
+    },
+    {
+     "k": 8,
+     "inertia": 432.23
+    },
+    {
+     "k": 9,
+     "inertia": 400.551
+    },
+    {
+     "k": 10,
+     "inertia": 377.229
+    }
+   ],
+   "summary": {
+    "text": "Start with the top‑ranked cluster, **mixed payers (most common: Aetna, 38%) · CARC 197 (prior_auth) · mixed procedures (most common: 27447 total knee replacement (knee arthroplasty), 38%)**. It contains 16 claims, $352,770 billed and an expected recovery of $103,900. The next important group is **Medicare (CMS) · CARC 50 (medical_necessity) · mixed procedures (most common: 72148 MRI of the lower spine without contrast, 27%)**. It has 11 claims, $255,694 billed and $66,801 expected recovery. The remaining three mixed‑payer clusters have lower recoveries: **CARC 18 (duplicate)** – 28 claims, $41,409 billed, $6,938 expected; **CARC 16 (missing_information)** – 21 claims, $3,974 billed, $2,636 expected; **CARC 29 (timely_filing)** – 24 claims, $4,038 billed, $799 expected. No claims lack a recovery estimate. Expected recovery is an estimate from past recovery rates of similar claims, not a promise.",
+    "status": "ok",
+    "unsupported_numbers": []
+   },
+   "clusters": [
+    {
+     "rank": 1,
+     "label": "mixed payers (most common: Aetna, 38%) · CARC 197 (prior_auth) · mixed procedures (most common: 27447 total knee replacement (knee arthroplasty), 38%)",
+     "payer": "AETNA",
+     "carc": "197",
+     "cpt": "27447",
+     "count": 16,
+     "total_amount": 352770.22,
+     "expected_recovery": 103900.17,
+     "claims_without_estimate": 0,
+     "purity": {
+      "payer": 0.375,
+      "carc": 1.0,
+      "cpt": 0.375,
+      "all": 0.125
+     },
+     "payer_breakdown": [
+      {
+       "payer": "AETNA",
+       "name": "Aetna",
+       "count": 6,
+       "share": 0.375,
+       "expected_recovery": 16005.69
+      },
+      {
+       "payer": "UHC",
+       "name": "UnitedHealthcare",
+       "count": 6,
+       "share": 0.375,
+       "expected_recovery": 67346.79
+      },
+      {
+       "payer": "CIGNA",
+       "name": "Cigna",
+       "count": 4,
+       "share": 0.25,
+       "expected_recovery": 20547.68
+      }
+     ],
+     "claims": [
+      {
+       "claim_id": "SYN-26-005606",
+       "payer": "UHC",
+       "carc": "197",
+       "cpt": "27447",
+       "amount": 37926.69,
+       "recovery": "44% (8 of 18 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 16856.31
+      },
+      {
+       "claim_id": "SYN-26-004333",
+       "payer": "UHC",
+       "carc": "197",
+       "cpt": "27447",
+       "amount": 30737.47,
+       "recovery": "44% (8 of 18 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 13661.1
+      },
+      {
+       "claim_id": "SYN-26-003639",
+       "payer": "UHC",
+       "carc": "197",
+       "cpt": "27132",
+       "amount": 40215.28,
+       "recovery": "34% (19 of 56 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 13644.47
+      },
+      {
+       "claim_id": "SYN-26-001085",
+       "payer": "UHC",
+       "carc": "197",
+       "cpt": "27447",
+       "amount": 31662.64,
+       "recovery": "39% (7 of 18 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 12313.25
+      },
+      {
+       "claim_id": "SYN-26-002429",
+       "payer": "CIGNA",
+       "carc": "197",
+       "cpt": "27447",
+       "amount": 27122.82,
+       "recovery": "44% (4 of 9 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 12054.59
+      },
+      {
+       "claim_id": "SYN-26-003603",
+       "payer": "UHC",
+       "carc": "197",
+       "cpt": "27446",
+       "amount": 28515.92,
+       "recovery": "35% (19 of 55 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 9850.95
+      },
+      {
+       "claim_id": "SYN-26-004416",
+       "payer": "CIGNA",
+       "carc": "197",
+       "cpt": "27130",
+       "amount": 31533.02,
+       "recovery": "25% (9 of 36 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 7883.26
+      },
+      {
+       "claim_id": "SYN-26-004756",
+       "payer": "AETNA",
+       "carc": "197",
+       "cpt": "27130",
+       "amount": 35950.04,
+       "recovery": "20% (9 of 46 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 7033.7
+      },
+      {
+       "claim_id": "SYN-26-004638",
+       "payer": "AETNA",
+       "carc": "197",
+       "cpt": "27447",
+       "amount": 41020.28,
+       "recovery": "9% (1 of 11 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 3729.12
+      },
+      {
+       "claim_id": "SYN-26-000974",
+       "payer": "AETNA",
+       "carc": "197",
+       "cpt": "27447",
+       "amount": 35634.21,
+       "recovery": "9% (1 of 11 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 3239.47
+      },
+      {
+       "claim_id": "SYN-26-003107",
+       "payer": "UHC",
+       "carc": "197",
+       "cpt": "72148",
+       "amount": 2954.7,
+       "recovery": "35% (19 of 55 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 1020.71
+      },
+      {
+       "claim_id": "SYN-26-000829",
+       "payer": "AETNA",
+       "carc": "197",
+       "cpt": "72148",
+       "amount": 3038.63,
+       "recovery": "33% (4 of 12 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 1012.88
+      },
+      {
+       "claim_id": "SYN-26-003086",
+       "payer": "AETNA",
+       "carc": "197",
+       "cpt": "72148",
+       "amount": 1916.19,
+       "recovery": "33% (4 of 12 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 638.73
+      },
+      {
+       "claim_id": "SYN-26-004251",
+       "payer": "CIGNA",
+       "carc": "197",
+       "cpt": "72149",
+       "amount": 1615.93,
+       "recovery": "22% (8 of 36 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 359.1
+      },
+      {
+       "claim_id": "SYN-26-004296",
+       "payer": "AETNA",
+       "carc": "197",
+       "cpt": "72158",
+       "amount": 1798.04,
+       "recovery": "20% (9 of 46 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 351.79
+      },
+      {
+       "claim_id": "SYN-26-005328",
+       "payer": "CIGNA",
+       "carc": "197",
+       "cpt": "72158",
+       "amount": 1128.36,
+       "recovery": "22% (8 of 36 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 250.75
+      }
+     ]
+    },
+    {
+     "rank": 2,
+     "label": "Medicare (CMS) · CARC 50 (medical_necessity) · mixed procedures (most common: 72148 MRI of the lower spine without contrast, 27%)",
+     "payer": "MEDICARE",
+     "carc": "50",
+     "cpt": "72148",
+     "count": 11,
+     "total_amount": 255694.11,
+     "expected_recovery": 66801.42,
+     "claims_without_estimate": 0,
+     "purity": {
+      "payer": 0.636,
+      "carc": 1.0,
+      "cpt": 0.273,
+      "all": 0.091
+     },
+     "payer_breakdown": [
+      {
+       "payer": "MEDICARE",
+       "name": "Medicare (CMS)",
+       "count": 7,
+       "share": 0.636,
+       "expected_recovery": 53311.74
+      },
+      {
+       "payer": "UHC",
+       "name": "UnitedHealthcare",
+       "count": 2,
+       "share": 0.182,
+       "expected_recovery": 1051.92
+      },
+      {
+       "payer": "AETNA",
+       "name": "Aetna",
+       "count": 1,
+       "share": 0.091,
+       "expected_recovery": 2305.58
+      },
+      {
+       "payer": "CIGNA",
+       "name": "Cigna",
+       "count": 1,
+       "share": 0.091,
+       "expected_recovery": 10132.19
+      }
+     ],
+     "claims": [
+      {
+       "claim_id": "SYN-26-004822",
+       "payer": "MEDICARE",
+       "carc": "50",
+       "cpt": "27447",
+       "amount": 40414.65,
+       "recovery": "38% (3 of 8 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 15155.49
+      },
+      {
+       "claim_id": "SYN-26-005208",
+       "payer": "CIGNA",
+       "carc": "50",
+       "cpt": "27446",
+       "amount": 33773.96,
+       "recovery": "30% (3 of 10 similar claims; same payer and denial code), small sample",
+       "has_estimate": true,
+       "expected_recovery": 10132.19
+      },
+      {
+       "claim_id": "SYN-26-000877",
+       "payer": "MEDICARE",
+       "carc": "50",
+       "cpt": "27130",
+       "amount": 33521.16,
+       "recovery": "28% (9 of 32 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 9427.83
+      },
+      {
+       "claim_id": "SYN-26-004202",
+       "payer": "MEDICARE",
+       "carc": "50",
+       "cpt": "27447",
+       "amount": 29687.61,
+       "recovery": "25% (2 of 8 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 7421.9
+      },
+      {
+       "claim_id": "SYN-26-002457",
+       "payer": "MEDICARE",
+       "carc": "50",
+       "cpt": "27447",
+       "amount": 28389.39,
+       "recovery": "25% (2 of 8 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 7097.35
+      },
+      {
+       "claim_id": "SYN-26-003446",
+       "payer": "MEDICARE",
+       "carc": "50",
+       "cpt": "27130",
+       "amount": 27693.12,
+       "recovery": "25% (8 of 32 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 6923.28
+      },
+      {
+       "claim_id": "SYN-26-000660",
+       "payer": "MEDICARE",
+       "carc": "50",
+       "cpt": "27446",
+       "amount": 26374.55,
+       "recovery": "25% (8 of 32 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 6593.64
+      },
+      {
+       "claim_id": "SYN-26-003928",
+       "payer": "AETNA",
+       "carc": "50",
+       "cpt": "27132",
+       "amount": 29972.52,
+       "recovery": "8% (1 of 13 similar claims; same payer and denial code), small sample",
+       "has_estimate": true,
+       "expected_recovery": 2305.58
+      },
+      {
+       "claim_id": "SYN-26-004916",
+       "payer": "MEDICARE",
+       "carc": "50",
+       "cpt": "72148",
+       "amount": 2461.33,
+       "recovery": "28% (9 of 32 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 692.25
+      },
+      {
+       "claim_id": "SYN-26-000745",
+       "payer": "UHC",
+       "carc": "50",
+       "cpt": "72148",
+       "amount": 2052.16,
+       "recovery": "27% (3 of 11 similar claims; same payer and denial code), small sample",
+       "has_estimate": true,
+       "expected_recovery": 559.68
+      },
+      {
+       "claim_id": "SYN-26-004349",
+       "payer": "UHC",
+       "carc": "50",
+       "cpt": "72148",
+       "amount": 1353.66,
+       "recovery": "36% (4 of 11 similar claims; same payer and denial code), small sample",
+       "has_estimate": true,
+       "expected_recovery": 492.24
+      }
+     ]
+    },
+    {
+     "rank": 3,
+     "label": "mixed payers (most common: UnitedHealthcare, 43%) · CARC 18 (duplicate) · mixed procedures (most common: 97140 physical therapy, manual therapy, 29%)",
+     "payer": "UHC",
+     "carc": "18",
+     "cpt": "97140",
+     "count": 28,
+     "total_amount": 41408.94,
+     "expected_recovery": 6938.36,
+     "claims_without_estimate": 0,
+     "purity": {
+      "payer": 0.429,
+      "carc": 0.714,
+      "cpt": 0.286,
+      "all": 0.071
+     },
+     "payer_breakdown": [
+      {
+       "payer": "UHC",
+       "name": "UnitedHealthcare",
+       "count": 12,
+       "share": 0.429,
+       "expected_recovery": 5780.91
+      },
+      {
+       "payer": "CIGNA",
+       "name": "Cigna",
+       "count": 8,
+       "share": 0.286,
+       "expected_recovery": 390.79
+      },
+      {
+       "payer": "AETNA",
+       "name": "Aetna",
+       "count": 5,
+       "share": 0.179,
+       "expected_recovery": 325.38
+      },
+      {
+       "payer": "MEDICARE",
+       "name": "Medicare (CMS)",
+       "count": 3,
+       "share": 0.107,
+       "expected_recovery": 441.29
+      }
+     ],
+     "claims": [
+      {
+       "claim_id": "SYN-26-006077",
+       "payer": "UHC",
+       "carc": "18",
+       "cpt": "27132",
+       "amount": 35322.72,
+       "recovery": "15% (5 of 34 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 5194.52
+      },
+      {
+       "claim_id": "SYN-26-006020",
+       "payer": "MEDICARE",
+       "carc": "18",
+       "cpt": "72148",
+       "amount": 1218.97,
+       "recovery": "27% (8 of 30 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 325.06
+      },
+      {
+       "claim_id": "SYN-26-004037",
+       "payer": "AETNA",
+       "carc": "4",
+       "cpt": "99214",
+       "amount": 245.03,
+       "recovery": "56% (5 of 9 similar claims; same payer and denial code), small sample",
+       "has_estimate": true,
+       "expected_recovery": 136.13
+      },
+      {
+       "claim_id": "SYN-26-006060",
+       "payer": "CIGNA",
+       "carc": "18",
+       "cpt": "20610",
+       "amount": 428.22,
+       "recovery": "28% (8 of 29 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 118.13
+      },
+      {
+       "claim_id": "SYN-26-005288",
+       "payer": "UHC",
+       "carc": "4",
+       "cpt": "99214",
+       "amount": 242.87,
+       "recovery": "44% (4 of 9 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 107.94
+      },
+      {
+       "claim_id": "SYN-26-000757",
+       "payer": "UHC",
+       "carc": "4",
+       "cpt": "99214",
+       "amount": 231.56,
+       "recovery": "44% (4 of 9 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 102.92
+      },
+      {
+       "claim_id": "SYN-26-000090",
+       "payer": "UHC",
+       "carc": "4",
+       "cpt": "99214",
+       "amount": 195.16,
+       "recovery": "44% (4 of 9 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 86.74
+      },
+      {
+       "claim_id": "SYN-26-000397",
+       "payer": "MEDICARE",
+       "carc": "4",
+       "cpt": "99213",
+       "amount": 153.06,
+       "recovery": "55% (22 of 40 similar claims; same denial code, all payers)",
+       "has_estimate": true,
+       "expected_recovery": 84.18
+      },
+      {
+       "claim_id": "SYN-26-004911",
+       "payer": "UHC",
+       "carc": "4",
+       "cpt": "99213",
+       "amount": 139.43,
+       "recovery": "53% (9 of 17 similar claims; same payer and denial code), small sample",
+       "has_estimate": true,
+       "expected_recovery": 73.82
+      },
+      {
+       "claim_id": "SYN-26-006049",
+       "payer": "AETNA",
+       "carc": "18",
+       "cpt": "99213",
+       "amount": 168.73,
+       "recovery": "42% (5 of 12 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 70.3
+      },
+      {
+       "claim_id": "SYN-26-006002",
+       "payer": "AETNA",
+       "carc": "18",
+       "cpt": "99213",
+       "amount": 139.43,
+       "recovery": "42% (5 of 12 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 58.1
+      },
+      {
+       "claim_id": "SYN-26-006052",
+       "payer": "CIGNA",
+       "carc": "18",
+       "cpt": "97110",
+       "amount": 196.45,
+       "recovery": "28% (8 of 29 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 54.19
+      },
+      {
+       "claim_id": "SYN-26-006085",
+       "payer": "CIGNA",
+       "carc": "18",
+       "cpt": "99214",
+       "amount": 201.06,
+       "recovery": "24% (7 of 29 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 48.53
+      },
+      {
+       "claim_id": "SYN-26-005987",
+       "payer": "AETNA",
+       "carc": "18",
+       "cpt": "97140",
+       "amount": 147.55,
+       "recovery": "31% (13 of 42 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 45.67
+      },
+      {
+       "claim_id": "SYN-26-005966",
+       "payer": "CIGNA",
+       "carc": "18",
+       "cpt": "97140",
+       "amount": 201.01,
+       "recovery": "22% (2 of 9 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 44.67
+      },
+      {
+       "claim_id": "SYN-26-005981",
+       "payer": "CIGNA",
+       "carc": "18",
+       "cpt": "97140",
+       "amount": 199.65,
+       "recovery": "22% (2 of 9 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 44.37
+      },
+      {
+       "claim_id": "SYN-26-005986",
+       "payer": "CIGNA",
+       "carc": "18",
+       "cpt": "99213",
+       "amount": 164.63,
+       "recovery": "27% (8 of 30 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 43.9
+      },
+      {
+       "claim_id": "SYN-26-006004",
+       "payer": "UHC",
+       "carc": "18",
+       "cpt": "97110",
+       "amount": 225.23,
+       "recovery": "18% (6 of 34 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 39.75
+      },
+      {
+       "claim_id": "SYN-26-006009",
+       "payer": "UHC",
+       "carc": "18",
+       "cpt": "97110",
+       "amount": 218.56,
+       "recovery": "18% (6 of 34 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 38.57
+      },
+      {
+       "claim_id": "SYN-26-006080",
+       "payer": "CIGNA",
+       "carc": "18",
+       "cpt": "97140",
+       "amount": 184.97,
+       "recovery": "20% (2 of 10 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 36.99
+      },
+      {
+       "claim_id": "SYN-26-006067",
+       "payer": "UHC",
+       "carc": "18",
+       "cpt": "97140",
+       "amount": 196.01,
+       "recovery": "18% (6 of 34 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 34.59
+      },
+      {
+       "claim_id": "SYN-26-006032",
+       "payer": "MEDICARE",
+       "carc": "18",
+       "cpt": "97140",
+       "amount": 120.17,
+       "recovery": "27% (8 of 30 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 32.05
+      },
+      {
+       "claim_id": "SYN-26-006090",
+       "payer": "UHC",
+       "carc": "18",
+       "cpt": "99214",
+       "amount": 181.17,
+       "recovery": "17% (6 of 35 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 31.06
+      },
+      {
+       "claim_id": "SYN-26-006042",
+       "payer": "UHC",
+       "carc": "18",
+       "cpt": "99213",
+       "amount": 174.84,
+       "recovery": "18% (6 of 34 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 30.85
+      },
+      {
+       "claim_id": "SYN-26-006013",
+       "payer": "UHC",
+       "carc": "18",
+       "cpt": "97140",
+       "amount": 115.0,
+       "recovery": "18% (6 of 34 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 20.29
+      },
+      {
+       "claim_id": "SYN-26-006054",
+       "payer": "UHC",
+       "carc": "18",
+       "cpt": "99213",
+       "amount": 112.57,
+       "recovery": "18% (6 of 34 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 19.87
+      },
+      {
+       "claim_id": "SYN-26-005178",
+       "payer": "AETNA",
+       "carc": "97",
+       "cpt": "97140",
+       "amount": 113.9,
+       "recovery": "13% (2 of 15 similar claims; same denial code, all payers), small sample",
+       "has_estimate": true,
+       "expected_recovery": 15.19
+      },
+      {
+       "claim_id": "SYN-26-005338",
+       "payer": "CIGNA",
+       "carc": "27",
+       "cpt": "99214",
+       "amount": 170.99,
+       "recovery": "0% (0 of 8 similar claims; same payer and denial code), small sample",
+       "has_estimate": true,
+       "expected_recovery": 0.0
+      }
+     ]
+    },
+    {
+     "rank": 4,
+     "label": "mixed payers (most common: Medicare (CMS), 38%) · CARC 16 (missing_information) · mixed procedures (most common: 97110 physical therapy, therapeutic exercise, 38%)",
+     "payer": "MEDICARE",
+     "carc": "16",
+     "cpt": "97110",
+     "count": 21,
+     "total_amount": 3973.73,
+     "expected_recovery": 2636.36,
+     "claims_without_estimate": 0,
+     "purity": {
+      "payer": 0.381,
+      "carc": 1.0,
+      "cpt": 0.381,
+      "all": 0.238
+     },
+     "payer_breakdown": [
+      {
+       "payer": "MEDICARE",
+       "name": "Medicare (CMS)",
+       "count": 8,
+       "share": 0.381,
+       "expected_recovery": 1224.66
+      },
+      {
+       "payer": "CIGNA",
+       "name": "Cigna",
+       "count": 5,
+       "share": 0.238,
+       "expected_recovery": 421.1
+      },
+      {
+       "payer": "AETNA",
+       "name": "Aetna",
+       "count": 4,
+       "share": 0.19,
+       "expected_recovery": 467.76
+      },
+      {
+       "payer": "UHC",
+       "name": "UnitedHealthcare",
+       "count": 4,
+       "share": 0.19,
+       "expected_recovery": 522.83
+      }
+     ],
+     "claims": [
+      {
+       "claim_id": "SYN-26-004864",
+       "payer": "MEDICARE",
+       "carc": "16",
+       "cpt": "20610",
+       "amount": 395.92,
+       "recovery": "67% (20 of 30 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 263.95
+      },
+      {
+       "claim_id": "SYN-26-004861",
+       "payer": "MEDICARE",
+       "carc": "16",
+       "cpt": "97110",
+       "amount": 219.28,
+       "recovery": "88% (7 of 8 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 191.87
+      },
+      {
+       "claim_id": "SYN-26-005956",
+       "payer": "UHC",
+       "carc": "16",
+       "cpt": "97140",
+       "amount": 207.15,
+       "recovery": "88% (7 of 8 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 181.26
+      },
+      {
+       "claim_id": "SYN-26-002764",
+       "payer": "MEDICARE",
+       "carc": "16",
+       "cpt": "97110",
+       "amount": 247.81,
+       "recovery": "66% (19 of 29 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 162.36
+      },
+      {
+       "claim_id": "SYN-26-005925",
+       "payer": "AETNA",
+       "carc": "16",
+       "cpt": "97110",
+       "amount": 205.16,
+       "recovery": "72% (26 of 36 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 148.17
+      },
+      {
+       "claim_id": "SYN-26-005796",
+       "payer": "MEDICARE",
+       "carc": "16",
+       "cpt": "20610",
+       "amount": 222.16,
+       "recovery": "66% (19 of 29 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 145.55
+      },
+      {
+       "claim_id": "SYN-26-005800",
+       "payer": "MEDICARE",
+       "carc": "16",
+       "cpt": "99214",
+       "amount": 204.83,
+       "recovery": "66% (19 of 29 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 134.2
+      },
+      {
+       "claim_id": "SYN-26-001921",
+       "payer": "AETNA",
+       "carc": "16",
+       "cpt": "99213",
+       "amount": 167.62,
+       "recovery": "80% (8 of 10 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 134.1
+      },
+      {
+       "claim_id": "SYN-26-003034",
+       "payer": "MEDICARE",
+       "carc": "16",
+       "cpt": "97110",
+       "amount": 188.24,
+       "recovery": "66% (19 of 29 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 123.33
+      },
+      {
+       "claim_id": "SYN-26-003253",
+       "payer": "UHC",
+       "carc": "16",
+       "cpt": "97110",
+       "amount": 241.92,
+       "recovery": "50% (5 of 10 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 120.96
+      },
+      {
+       "claim_id": "SYN-26-005009",
+       "payer": "CIGNA",
+       "carc": "16",
+       "cpt": "97110",
+       "amount": 241.33,
+       "recovery": "50% (5 of 10 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 120.67
+      },
+      {
+       "claim_id": "SYN-26-001279",
+       "payer": "UHC",
+       "carc": "16",
+       "cpt": "97140",
+       "amount": 144.78,
+       "recovery": "78% (7 of 9 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 112.61
+      },
+      {
+       "claim_id": "SYN-26-000019",
+       "payer": "UHC",
+       "carc": "16",
+       "cpt": "99213",
+       "amount": 157.1,
+       "recovery": "69% (11 of 16 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 108.01
+      },
+      {
+       "claim_id": "SYN-26-002684",
+       "payer": "MEDICARE",
+       "carc": "16",
+       "cpt": "97110",
+       "amount": 161.77,
+       "recovery": "66% (19 of 29 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 105.99
+      },
+      {
+       "claim_id": "SYN-26-003440",
+       "payer": "MEDICARE",
+       "carc": "16",
+       "cpt": "97110",
+       "amount": 148.69,
+       "recovery": "66% (19 of 29 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 97.42
+      },
+      {
+       "claim_id": "SYN-26-002179",
+       "payer": "AETNA",
+       "carc": "16",
+       "cpt": "99213",
+       "amount": 135.62,
+       "recovery": "70% (7 of 10 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 94.93
+      },
+      {
+       "claim_id": "SYN-26-005926",
+       "payer": "AETNA",
+       "carc": "16",
+       "cpt": "97140",
+       "amount": 120.75,
+       "recovery": "75% (27 of 36 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 90.56
+      },
+      {
+       "claim_id": "SYN-26-005550",
+       "payer": "CIGNA",
+       "carc": "16",
+       "cpt": "99213",
+       "amount": 176.29,
+       "recovery": "50% (4 of 8 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 88.14
+      },
+      {
+       "claim_id": "SYN-26-004420",
+       "payer": "CIGNA",
+       "carc": "16",
+       "cpt": "99213",
+       "amount": 176.07,
+       "recovery": "50% (4 of 8 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 88.03
+      },
+      {
+       "claim_id": "SYN-26-000691",
+       "payer": "CIGNA",
+       "carc": "16",
+       "cpt": "97140",
+       "amount": 135.82,
+       "recovery": "59% (20 of 34 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 79.89
+      },
+      {
+       "claim_id": "SYN-26-005858",
+       "payer": "CIGNA",
+       "carc": "16",
+       "cpt": "80053",
+       "amount": 75.42,
+       "recovery": "59% (20 of 34 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 44.36
+      }
+     ]
+    },
+    {
+     "rank": 5,
+     "label": "mixed payers (most common: Medicare (CMS), 33%) · CARC 29 (timely_filing) · mixed procedures (most common: 97140 physical therapy, manual therapy, 25%)",
+     "payer": "MEDICARE",
+     "carc": "29",
+     "cpt": "97140",
+     "count": 24,
+     "total_amount": 4037.68,
+     "expected_recovery": 798.61,
+     "claims_without_estimate": 0,
+     "purity": {
+      "payer": 0.333,
+      "carc": 1.0,
+      "cpt": 0.25,
+      "all": 0.125
+     },
+     "payer_breakdown": [
+      {
+       "payer": "MEDICARE",
+       "name": "Medicare (CMS)",
+       "count": 8,
+       "share": 0.333,
+       "expected_recovery": 154.64
+      },
+      {
+       "payer": "AETNA",
+       "name": "Aetna",
+       "count": 7,
+       "share": 0.292,
+       "expected_recovery": 269.9
+      },
+      {
+       "payer": "CIGNA",
+       "name": "Cigna",
+       "count": 5,
+       "share": 0.208,
+       "expected_recovery": 121.29
+      },
+      {
+       "payer": "UHC",
+       "name": "UnitedHealthcare",
+       "count": 4,
+       "share": 0.167,
+       "expected_recovery": 252.78
+      }
+     ],
+     "claims": [
+      {
+       "claim_id": "SYN-26-003833",
+       "payer": "UHC",
+       "carc": "29",
+       "cpt": "97110",
+       "amount": 257.29,
+       "recovery": "38% (5 of 13 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 98.96
+      },
+      {
+       "claim_id": "SYN-26-002901",
+       "payer": "UHC",
+       "carc": "29",
+       "cpt": "97140",
+       "amount": 165.36,
+       "recovery": "45% (5 of 11 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 75.16
+      },
+      {
+       "claim_id": "SYN-26-005019",
+       "payer": "AETNA",
+       "carc": "29",
+       "cpt": "20610",
+       "amount": 267.91,
+       "recovery": "19% (6 of 32 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 50.23
+      },
+      {
+       "claim_id": "SYN-26-004531",
+       "payer": "CIGNA",
+       "carc": "29",
+       "cpt": "99213",
+       "amount": 163.38,
+       "recovery": "27% (10 of 37 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 44.16
+      },
+      {
+       "claim_id": "SYN-26-001932",
+       "payer": "AETNA",
+       "carc": "29",
+       "cpt": "97110",
+       "amount": 173.18,
+       "recovery": "25% (2 of 8 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 43.3
+      },
+      {
+       "claim_id": "SYN-26-004381",
+       "payer": "UHC",
+       "carc": "29",
+       "cpt": "97140",
+       "amount": 115.89,
+       "recovery": "36% (4 of 11 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 42.14
+      },
+      {
+       "claim_id": "SYN-26-000203",
+       "payer": "AETNA",
+       "carc": "29",
+       "cpt": "99214",
+       "amount": 220.52,
+       "recovery": "19% (6 of 32 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 41.35
+      },
+      {
+       "claim_id": "SYN-26-004650",
+       "payer": "AETNA",
+       "carc": "29",
+       "cpt": "97110",
+       "amount": 164.47,
+       "recovery": "25% (2 of 8 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 41.12
+      },
+      {
+       "claim_id": "SYN-26-004593",
+       "payer": "UHC",
+       "carc": "29",
+       "cpt": "99213",
+       "amount": 129.23,
+       "recovery": "28% (13 of 46 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 36.52
+      },
+      {
+       "claim_id": "SYN-26-001197",
+       "payer": "AETNA",
+       "carc": "29",
+       "cpt": "97161",
+       "amount": 184.11,
+       "recovery": "18% (6 of 33 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 33.47
+      },
+      {
+       "claim_id": "SYN-26-001840",
+       "payer": "AETNA",
+       "carc": "29",
+       "cpt": "99214",
+       "amount": 181.06,
+       "recovery": "18% (6 of 33 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 32.92
+      },
+      {
+       "claim_id": "SYN-26-003883",
+       "payer": "CIGNA",
+       "carc": "29",
+       "cpt": "99214",
+       "amount": 224.91,
+       "recovery": "13% (1 of 8 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 28.11
+      },
+      {
+       "claim_id": "SYN-26-003430",
+       "payer": "MEDICARE",
+       "carc": "29",
+       "cpt": "97110",
+       "amount": 234.96,
+       "recovery": "12% (2 of 17 similar claims; same payer and denial code), small sample",
+       "has_estimate": true,
+       "expected_recovery": 27.64
+      },
+      {
+       "claim_id": "SYN-26-005668",
+       "payer": "AETNA",
+       "carc": "29",
+       "cpt": "97110",
+       "amount": 220.12,
+       "recovery": "13% (1 of 8 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 27.52
+      },
+      {
+       "claim_id": "SYN-26-004260",
+       "payer": "MEDICARE",
+       "carc": "29",
+       "cpt": "99214",
+       "amount": 219.25,
+       "recovery": "12% (2 of 17 similar claims; same payer and denial code), small sample",
+       "has_estimate": true,
+       "expected_recovery": 25.79
+      },
+      {
+       "claim_id": "SYN-26-005119",
+       "payer": "MEDICARE",
+       "carc": "29",
+       "cpt": "97140",
+       "amount": 188.18,
+       "recovery": "13% (2 of 16 similar claims; same payer and denial code), small sample",
+       "has_estimate": true,
+       "expected_recovery": 23.52
+      },
+      {
+       "claim_id": "SYN-26-002973",
+       "payer": "CIGNA",
+       "carc": "29",
+       "cpt": "97140",
+       "amount": 179.37,
+       "recovery": "13% (1 of 8 similar claims; same payer, denial code and procedure), small sample",
+       "has_estimate": true,
+       "expected_recovery": 22.42
+      },
+      {
+       "claim_id": "SYN-26-001042",
+       "payer": "MEDICARE",
+       "carc": "29",
+       "cpt": "97140",
+       "amount": 172.74,
+       "recovery": "12% (2 of 17 similar claims; same payer and denial code), small sample",
+       "has_estimate": true,
+       "expected_recovery": 20.32
+      },
+      {
+       "claim_id": "SYN-26-002626",
+       "payer": "MEDICARE",
+       "carc": "29",
+       "cpt": "97140",
+       "amount": 158.81,
+       "recovery": "12% (2 of 17 similar claims; same payer and denial code), small sample",
+       "has_estimate": true,
+       "expected_recovery": 18.68
+      },
+      {
+       "claim_id": "SYN-26-002123",
+       "payer": "MEDICARE",
+       "carc": "29",
+       "cpt": "97110",
+       "amount": 145.01,
+       "recovery": "13% (2 of 16 similar claims; same payer and denial code), small sample",
+       "has_estimate": true,
+       "expected_recovery": 18.13
+      },
+      {
+       "claim_id": "SYN-26-002053",
+       "payer": "CIGNA",
+       "carc": "29",
+       "cpt": "80053",
+       "amount": 59.71,
+       "recovery": "26% (10 of 38 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 15.71
+      },
+      {
+       "claim_id": "SYN-26-003679",
+       "payer": "MEDICARE",
+       "carc": "29",
+       "cpt": "99213",
+       "amount": 114.27,
+       "recovery": "13% (2 of 16 similar claims; same payer and denial code), small sample",
+       "has_estimate": true,
+       "expected_recovery": 14.28
+      },
+      {
+       "claim_id": "SYN-26-004622",
+       "payer": "CIGNA",
+       "carc": "29",
+       "cpt": "83036",
+       "amount": 44.73,
+       "recovery": "24% (9 of 37 similar claims; same payer and denial code)",
+       "has_estimate": true,
+       "expected_recovery": 10.88
+      },
+      {
+       "claim_id": "SYN-26-003748",
+       "payer": "MEDICARE",
+       "carc": "29",
+       "cpt": "83036",
+       "amount": 53.22,
+       "recovery": "12% (2 of 17 similar claims; same payer and denial code), small sample",
+       "has_estimate": true,
+       "expected_recovery": 6.26
+      }
+     ]
+    }
+   ],
+   "out_of_scope": "Deadline urgency is not part of the ranking yet (planned add-on).",
+   "usage": {
+    "llm_calls": 1,
+    "prompt_tokens": 802,
+    "completion_tokens": 888
+   }
+  }
+ },
+ {
+  "case": "Page 2 → page 1 · open SYN-26-005606 from cluster #1",
+  "endpoint": "/analysis/claim",
+  "request": {
+   "claim_id": "SYN-26-005606"
+  },
+  "response": {
+   "claim": {
+    "claim_id": "SYN-26-005606",
+    "payer": "UHC",
+    "insurance_type": "Commercial",
+    "cpt": "27447",
+    "procedure": "total knee replacement (knee arthroplasty)",
+    "diagnosis": "M17.11",
+    "carc": "197",
+    "carc_description": "Precertification/authorization/notification/pre-treatment absent.",
+    "rarcs": [],
+    "amount": 37926.69,
+    "service_from": "2026-03-19",
+    "received_date": "2026-03-28",
+    "subscriber_id": "MBR100000376"
+   },
+   "category": "prior_auth",
+   "verdict": {
+    "verdict": "valid_denial",
+    "reason": "no authorization number on the claim",
+    "line": "valid_denial — no authorization number on the claim",
+    "actions": [
+     "Check whether an authorization exists on file; if so, resubmit a corrected claim with the number."
+    ],
+    "caveats": []
+   },
+   "facts": {
+    "auth_number": null,
+    "category": "prior_auth",
+    "needs": []
+   },
+   "rules": {
+    "status": "not_needed",
+    "pt_status": null,
+    "summary": "",
+    "values": [],
+    "applied": {
+     "coverage_found": false,
+     "filing_limit_days": null,
+     "min_weeks": null,
+     "min_formal_pt_weeks": null,
+     "pt_rule_known": true,
+     "source": null
+    },
+    "errors": []
+   },
+   "statistics": {
+    "label": "44% (8 of 18 similar claims; same payer, denial code and procedure), small sample",
+    "level": "payer+carc+cpt",
+    "recovered": 8,
+    "finished": 18,
+    "percent": 44,
+    "small_sample": true,
+    "levels_tried": [
+     [
+      "payer+carc+cpt",
+      18
+     ]
+    ]
+   },
+   "explanation": {
+    "text": "The claim was denied because it lacks an authorization number. UnitedHealthcare requires a precertification or authorization for the procedure. The policy does not provide specific guidance beyond the standard requirement that an authorization be present. The denial code CARC 197 indicates that precertification/authorization is absent [C1]. Since the claim facts show no auth_number, the requirement is not met, resulting in a valid denial. No other passages from the payer manual address this situation. The denial falls under the prior_auth category. Recovery data show that 44% of similar claims were denied for the same reason, indicating a common issue.",
+    "status": "ok",
+    "removed_citations": [],
+    "unsupported_numbers": []
+   },
+   "recommended_actions": [
+    "Check whether an authorization exists on file; if so, resubmit a corrected claim with the number."
+   ],
+   "sources": [
+    {
+     "id": "C1",
+     "kind": "code_list",
+     "title": "CARC/RARC code list",
+     "section": null,
+     "page": null,
+     "text": "CARC 197: Precertification/authorization/notification/pre-treatment absent."
+    }
+   ],
+   "retrieval_gaps": [
+    "No specific guidance found in UnitedHealthcare's documents (payer_manual)."
+   ],
+   "appeal_letter": {
+    "generated": false,
+    "note": "No appeal letter for a valid denial; see the recommended actions."
+   },
+   "usage": {
+    "llm_calls": 1,
+    "prompt_tokens": 562,
+    "completion_tokens": 799,
+    "failed_calls": 0,
+    "seconds_by_step": {
+     "facts": 0.0,
+     "retrieval": 0.97,
+     "extraction": 0.0,
+     "statistics": 0.0,
+     "explanation": 2.17,
+     "total": 3.15
+    },
+    "total_seconds": 3.15
+   }
+  }
+ }
+]
